@@ -8,8 +8,10 @@ export type CaseCardLabels = {
   status: string;
   problem: string;
   solution: string;
+  outcome: string;
   open: string;
   demo: string;
+  video: string;
 };
 
 type Props = {
@@ -21,7 +23,8 @@ type Props = {
 };
 
 /**
- * One tile on the case shelf: problem → solution → one accent figure.
+ * One tile on the case shelf: problem → solution → result (the pain gone,
+ * plus up to three figures).
  * Clicking it opens the full sheet (CaseSheetModal) in place.
  */
 export default function CaseCard({ sheet, labels, layoutId, onOpen }: Props) {
@@ -36,6 +39,12 @@ export default function CaseCard({ sheet, labels, layoutId, onOpen }: Props) {
       <div className={styles.cardTop}>
         <span className={styles.tag}>{sheet.kind}</span>
         <span className={styles.cardTopRight}>
+          {sheet.video && (
+            <span className={styles.videoChip}>
+              <span className={styles.videoPlay} aria-hidden="true" />
+              {labels.video}
+            </span>
+          )}
           {sheet.demo && <span className={styles.demoBadge}>{labels.demo}</span>}
           <span className={`${styles.status} ${styles[`status_${sheet.status}`]}`}>
             <span className={styles.statusDot} />
@@ -60,12 +69,18 @@ export default function CaseCard({ sheet, labels, layoutId, onOpen }: Props) {
         </div>
       </div>
 
-      {sheet.result && (
-        <div className={styles.result}>
-          <span className={styles.resultValue}>{sheet.result.value}</span>
-          <span className={styles.resultLabel}>{sheet.result.label}</span>
+      <div className={styles.outcome}>
+        <span className={styles.flowLabel}>{labels.outcome}</span>
+        <p className={styles.outcomeText}>{sheet.outcome}</p>
+        <div className={styles.figures}>
+          {(sheet.metrics.length > 0 ? sheet.metrics.slice(0, 3) : sheet.result ? [sheet.result] : []).map((m, i) => (
+            <div key={i} className={styles.figure}>
+              <span className={styles.figureValue}>{m.value}</span>
+              <span className={styles.figureLabel}>{m.label}</span>
+            </div>
+          ))}
         </div>
-      )}
+      </div>
 
       <div className={styles.cta}>
         <span>{labels.open}</span>

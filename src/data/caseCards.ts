@@ -13,6 +13,10 @@ export type CaseCardCopy = {
   problem: Loc;
   /** What we built or ran to fix it. */
   solution: Loc;
+  /** The pain gone: what changed for the client, one line. */
+  outcome: Loc;
+  /** Client video testimonial, when there is one (file in /public). */
+  video?: { src: string; poster?: string; author: Loc; quote?: Loc };
   /** One accent figure for the card; the qualifier sits in the label. */
   result?: { value: Loc; label: Loc };
 };
@@ -36,6 +40,11 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       ru: "Магазин с конфигуратором на 1 360 моделей, бренд, соцсети и реклама в Meta на два канала продаж.",
       en: "A store with a configurator for 1,360 models, a brand, social accounts and Meta ads for two sales channels.",
       uk: "Магазин із конфігуратором на 1 360 моделей, бренд, соцмережі й реклама в Meta на два канали продажу.",
+    },
+    outcome: {
+      ru: "Магазин продаёт: первый заказ пришёл через 6 дней после запуска рекламы.",
+      en: "The store sells: the first order came 6 days after the ads went live.",
+      uk: "Магазин продає: перше замовлення прийшло через 6 днів після запуску реклами.",
     },
     result: {
       value: { ru: "86", en: "86", uk: "86" },
@@ -64,6 +73,11 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       en: "A site scoring 99 on speed, a page for every service and city, 8 articles and a set-up Google profile.",
       uk: "Сайт зі швидкістю 99, сторінка під кожну послугу й місто, 8 статей і налаштований профіль Google.",
     },
+    outcome: {
+      ru: "Мастерскую теперь находят в Google сами: первое место в Картах по своему запросу.",
+      en: "People now find the shop on Google: first place in Maps for its own search.",
+      uk: "Майстерню тепер знаходять у Google самі: перше місце в Картах за своїм запитом.",
+    },
     result: {
       value: { ru: "#1", en: "#1", uk: "#1" },
       label: {
@@ -90,6 +104,11 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       ru: "Свой продукт: поиск компаний в Google Places, обогащение, AI-скоринг, черновики писем и CRM.",
       en: "Our own product: company search on Google Places, enrichment, AI scoring, outreach drafts and a CRM.",
       uk: "Власний продукт: пошук компаній у Google Places, збагачення, AI-скоринг, чернетки листів і CRM.",
+    },
+    outcome: {
+      ru: "Поиск и квалификация лидов идут сами, команде остаётся связаться с клиентом.",
+      en: "Finding and qualifying leads runs on its own; the team only has to reach out.",
+      uk: "Пошук і кваліфікація лідів ідуть самі, команді лишається зв'язатися з клієнтом.",
     },
     result: {
       value: { ru: "50", en: "50", uk: "50" },
@@ -118,6 +137,11 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       en: "Our own Meta creatives for each group of passengers, with booking right in the profile.",
       uk: "Власні креативи в Meta під кожну групу пасажирів і бронювання прямо в профілі.",
     },
+    outcome: {
+      ru: "Места продаются каждый день: 2–3 заявки из 10 становятся бронью.",
+      en: "Seats sell every day: 2–3 requests in 10 become a booking.",
+      uk: "Місця продаються щодня: 2–3 заявки з 10 стають бронюванням.",
+    },
     result: {
       value: { ru: "~$1", en: "~$1", uk: "~$1" },
       label: {
@@ -144,6 +168,11 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       ru: "Сезонные кампании в Meta с креативами из собственных съёмок курортов.",
       en: "Seasonal Meta campaigns with creatives made from the resorts' own footage.",
       uk: "Сезонні кампанії в Meta з креативами з власних зйомок курортів.",
+    },
+    outcome: {
+      ru: "Оба курорта вели сезон на своей рекламе, без шаблонных креативов.",
+      en: "Both resorts ran the season on their own ads, with no template creatives.",
+      uk: "Обидва курорти вели сезон на власній рекламі, без шаблонних креативів.",
     },
   },
 };

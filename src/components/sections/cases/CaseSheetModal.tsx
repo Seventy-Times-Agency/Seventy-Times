@@ -19,6 +19,9 @@ export type CaseSheetLabels = {
   close: string;
   demo: string;
   demoNote: string;
+  outcome: string;
+  video: string;
+  videoSoon: string;
 };
 
 type Props = {
@@ -134,6 +137,13 @@ export default function CaseSheetModal({ sheet, layoutId, labels, onClose }: Pro
                   <span className={styles.flowLabel}>{labels.solution}</span>
                   <p>{sheet.solution}</p>
                 </div>
+                <span className={styles.flowArrow} aria-hidden="true">
+                  →
+                </span>
+                <div className={`${styles.flowCard} ${styles.outcomeCard}`}>
+                  <span className={styles.flowLabel}>{labels.outcome}</span>
+                  <p>{sheet.outcome}</p>
+                </div>
               </motion.div>
 
               {(sheet.metrics.length > 0 || sheet.result) && (
@@ -146,6 +156,35 @@ export default function CaseSheetModal({ sheet, layoutId, labels, onClose }: Pro
                         <span className={styles.metricLabel}>{m.label}</span>
                       </div>
                     ))}
+                  </div>
+                </motion.section>
+              )}
+
+              {sheet.video && (
+                <motion.section className={styles.block} {...rise(4)}>
+                  <h3 className={styles.blockTitle}>{labels.video}</h3>
+                  <div className={styles.video}>
+                    {sheet.video.src ? (
+                      <video
+                        className={styles.videoFrame}
+                        src={sheet.video.src}
+                        poster={sheet.video.poster}
+                        controls
+                        playsInline
+                        preload="metadata"
+                      />
+                    ) : (
+                      <div className={`${styles.videoFrame} ${styles.videoEmpty}`}>
+                        <span className={styles.videoPlay} aria-hidden="true" />
+                        <span>{labels.videoSoon}</span>
+                      </div>
+                    )}
+                    <div className={styles.videoText}>
+                      {sheet.video.quote && (
+                        <p className={styles.videoQuote}>{sheet.video.quote}</p>
+                      )}
+                      <span className={styles.videoAuthor}>{sheet.video.author}</span>
+                    </div>
                   </div>
                 </motion.section>
               )}

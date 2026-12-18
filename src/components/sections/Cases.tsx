@@ -47,8 +47,10 @@ export default function Cases({ titleAs: Title = "h2" }: Props) {
     status: statusLabel[sheet.status],
     problem: t.casesProblem,
     solution: t.casesSolution,
+    outcome: t.casesOutcome,
     open: t.casesOpen,
     demo: t.casesDemo,
+    video: t.casesVideo,
   });
 
   // The "your project" card closes the loop.
@@ -133,6 +135,9 @@ export default function Cases({ titleAs: Title = "h2" }: Props) {
           close: t.caseSheetClose,
           demo: t.casesDemo,
           demoNote: t.caseSheetDemoNote,
+          outcome: t.casesOutcome,
+          video: t.caseSheetVideo,
+          videoSoon: t.caseSheetVideoSoon,
         }}
       />
     </section>

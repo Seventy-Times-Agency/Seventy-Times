@@ -20,7 +20,11 @@ export type CaseSheet = {
   title: string;
   problem: string;
   solution: string;
+  /** What changed for the client — the pain gone. */
+  outcome: string;
   result?: { value: string; label: string };
+  /** Client video testimonial. No `src` = a reserved slot (demo only). */
+  video?: { src?: string; poster?: string; author: string; quote?: string };
   status: CaseStatus;
   region: Region;
   regionLabel: string;
@@ -44,9 +48,11 @@ export function sheetFromCase(
   href: string,
 ): CaseSheet {
   const s = item.study;
+  // Headline stats are short figures; showcase details can be compound
+  // ("65 · $12,190"), so they are the fallback.
   const metrics =
-    s.showcase?.details.map((f) => ({ value: f.value[locale], label: f.label[locale] })) ??
     s.stats?.map((st) => ({ value: st.value, label: st.label[locale] })) ??
+    s.showcase?.details.map((f) => ({ value: f.value[locale], label: f.label[locale] })) ??
     [];
   const steps =
     s.deliverables?.items.map((x) => x[locale]) ??
@@ -61,6 +67,13 @@ export function sheetFromCase(
     title: copy.title[locale],
     problem: copy.problem[locale],
     solution: copy.solution[locale],
+    outcome: copy.outcome[locale],
+    video: copy.video && {
+      src: copy.video.src,
+      poster: copy.video.poster,
+      author: copy.video.author[locale],
+      quote: copy.video.quote?.[locale],
+    },
     result: copy.result && {
       value: copy.result.value[locale],
       label: copy.result.label[locale],
@@ -97,6 +110,17 @@ const DEMO = {
     "Meta ads for bookings and an AI bot that replies in seconds 24/7 and puts the visit in the calendar itself.",
     "Реклама в Meta на запис і AI-бот, який відповідає за секунди 24/7 і сам ставить візит у календар.",
   ),
+  outcome: l(
+    "Ни одной потерянной заявки: бот отвечает ночью и в выходные, запись идёт круглосуточно.",
+    "Not one enquiry lost: the bot answers at night and at weekends, bookings run around the clock.",
+    "Жодної втраченої заявки: бот відповідає вночі й на вихідних, запис іде цілодобово.",
+  ),
+  videoQuote: l(
+    "Раньше мы каждое утро разбирали пропущенные звонки. Теперь пациенты уже записаны, когда мы приходим.",
+    "We used to start every morning with missed calls. Now patients are already booked when we come in.",
+    "Раніше ми щоранку розбирали пропущені дзвінки. Тепер пацієнти вже записані, коли ми приходимо.",
+  ),
+  videoAuthor: l("Анна, управляющая клиникой", "Anna, clinic manager", "Анна, керівниця клініки"),
   result: {
     value: l("×2.4", "×2.4", "×2.4"),
     label: l("записей за 60 дней", "bookings in 60 days", "записів за 60 днів"),
@@ -139,6 +163,8 @@ export function demoSheet(locale: Locale): CaseSheet {
     title: DEMO.title[locale],
     problem: DEMO.problem[locale],
     solution: DEMO.solution[locale],
+    outcome: DEMO.outcome[locale],
+    video: { author: DEMO.videoAuthor[locale], quote: DEMO.videoQuote[locale] },
     result: { value: DEMO.result.value[locale], label: DEMO.result.label[locale] },
     status: "live",
     region: "usa",
