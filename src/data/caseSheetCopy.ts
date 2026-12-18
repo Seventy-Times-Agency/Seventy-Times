@@ -52,14 +52,19 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
         "Meta Pixel, Google-тег, SEO й каталоги товарів у Google та Meta. Замовлення приходять із Google Shopping і пошуку, а не лише з реклами.",
       ),
       l(
-        "Реклама в Meta: 1 841 диалог, в среднем по $3,2. Американцы покупают на сайте, украино- и русскоязычные клиенты пишут в директ, поэтому кампании разделили.",
-        "Meta ads: 1,841 conversations at about $3.20 each. Americans buy on the site and Ukrainian- and Russian-speaking buyers message the shop, so the campaigns are split.",
-        "Реклама в Meta: 1 841 діалог, у середньому по $3,2. Американці купують на сайті, україно- й російськомовні клієнти пишуть у директ, тому кампанії розділили.",
+        "Реклама в Meta: 1 841 диалог, в среднем по $3,2, примерно каждый семнадцатый закончился покупкой. Американцы покупают на сайте, украино- и русскоязычные клиенты пишут в директ, поэтому кампании разделили.",
+        "Meta ads: 1,841 conversations at about $3.20 each, roughly one in seventeen ending in a purchase. Americans buy on the site and Ukrainian- and Russian-speaking buyers message the shop, so the campaigns are split.",
+        "Реклама в Meta: 1 841 діалог, у середньому по $3,2, приблизно кожен сімнадцятий закінчився покупкою. Американці купують на сайті, україно- й російськомовні клієнти пишуть у директ, тому кампанії розділили.",
       ),
       l(
         "Магазин на Etsy как ещё один канал продаж: в первый же месяц 3 заказа на $600.",
         "An Etsy shop as one more sales channel: 3 orders for $600 in its first month.",
         "Магазин на Etsy як ще один канал продажів: уже в перший місяць 3 замовлення на $600.",
+      ),
+      l(
+        "Ещё около $3 000 первых заказов прошли до того, как владелец начал вести учёт. В цифры выше они не вошли.",
+        "About $3,000 of the very first orders came in before the owner started tracking them; they are not in the figures above.",
+        "Ще близько $3 000 перших замовлень пройшли до того, як власник почав вести облік. У цифри вище вони не ввійшли.",
       ),
     ],
     metrics: [
@@ -68,16 +73,16 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
         label: l("заказов с июля по декабрь 2026: директ, сайт и Etsy", "orders from July to December 2026: DMs, site and Etsy", "замовлень з липня по грудень 2026: директ, сайт і Etsy"),
       },
       {
-        value: l("$20.4K", "$20.4K", "$20.4K"),
-        label: l("выручки только из директа", "revenue from DMs alone", "виручки лише з директу"),
+        value: l("$27.9K", "$27.9K", "$27.9K"),
+        label: l("выручки по CRM, админке сайта и Etsy", "revenue across the CRM, site admin and Etsy", "виручки за CRM, адмінкою сайту та Etsy"),
+      },
+      {
+        value: l("×4,7", "4.7×", "×4,7"),
+        label: l("выручка ко всему бюджету Meta ($5.9K)", "revenue to the whole Meta budget ($5.9K)", "виручка до всього бюджету Meta ($5.9K)"),
       },
       {
         value: l("1 841", "1,841", "1 841"),
         label: l("диалог из рекламы в среднем по $3,2", "ad conversations at about $3.20 each", "діалог із реклами в середньому по $3,2"),
-      },
-      {
-        value: same("~$191"),
-        label: l("средний чек", "average order", "середній чек"),
       },
       {
         value: same("$600"),

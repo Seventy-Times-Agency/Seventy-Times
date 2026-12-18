@@ -31,7 +31,7 @@ export type CaseSheet = {
   regionLabel: string;
   /** Figures for the sheet's result grid (at most five). */
   metrics: { value: string; label: string }[];
-  /** "What we did", in order (at most six). */
+  /** "What we did", in order (at most seven). */
   steps: string[];
   stack: string[];
   /** Gallery next to the review: site, ad account, cabinet. No `src` =
@@ -45,7 +45,7 @@ export type CaseSheet = {
 };
 
 const MAX_METRICS = 5;
-const MAX_STEPS = 6;
+const MAX_STEPS = 7;
 
 export function sheetFromCase(
   item: CaseItem,
