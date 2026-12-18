@@ -23,13 +23,14 @@ export function GET() {
   const now = new Date().toUTCString();
 
   const items = CASES.map((c) => {
-    const url = `${siteConfig.url}/${DEFAULT_LOCALE}/cases/${c.id}`;
+    // Cases have no page of their own: every item opens the shelf.
+    const url = `${siteConfig.url}/${DEFAULT_LOCALE}/cases`;
     const { title, summary } = caseCardContent(c, DEFAULT_LOCALE);
     return `
     <item>
       <title>${escape(title)}</title>
       <link>${escape(url)}</link>
-      <guid isPermaLink="true">${escape(url)}</guid>
+      <guid isPermaLink="false">case-${escape(c.id)}</guid>
       <pubDate>${now}</pubDate>
       <description>${escape(summary)}</description>
     </item>`;

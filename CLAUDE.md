@@ -53,8 +53,8 @@ src/
 │   │   ├── not-found.tsx         Branded localized 404
 │   │   ├── about/                /<locale>/about
 │   │   ├── team/                 /<locale>/team
-│   │   ├── cases/[slug]/         /<locale>/cases/<id> — per-case page
-│   │   │                         (renders CaseStudyDetail from sections/cases)
+│   │   │                         /<locale>/cases/<id> 308s to /cases
+│   │   │                         (next.config redirects): no per-case pages
 │   │   ├── services/[slug]/      /<locale>/services/<id> — per-service page
 │   │   ├── go/{audit,brief}/     /<locale>/go/<variant> — A/B entry-offer
 │   │   │                         landings for ad traffic. Outside the nav
@@ -108,7 +108,6 @@ src/
 │   │   │                         promised figures), FAQ, CTA
 │   │   ├── cases/                Sub-components used by Cases + case pages
 │   │   │   ├── CaseCard.tsx        Landing card (status pill + region badge)
-│   │   │   ├── CaseStudyDetail.tsx Rich per-case detail layout
 │   │   │   └── PlaceholderCard.tsx
 │   │   └── services/
 │   │       ├── ServiceVisual.tsx Live drawings; unfold on card hover
@@ -316,7 +315,7 @@ bootstrap; nonces would force every page dynamic and kill SSG) but
 
 ## SEO playbook (what the site does and why)
 
-The whole point of the locale-prefixed routing + per-case + per-service
+The whole point of the locale-prefixed routing + per-service
 pages is to give Google distinct, indexable URLs for every meaningful
 concept on the site.
 
@@ -329,7 +328,6 @@ concept on the site.
 | FAQ | `/<locale>/faq` | Questions and answers |
 | About | `/<locale>/about` | Team / mission |
 | Team | `/<locale>/team` | Team bios |
-| Case study | `/<locale>/cases/<slug>` | Each portfolio project |
 | Service | `/<locale>/services/<slug>` | Each service offering |
 | Legal | `/<locale>/{privacy,terms}` | Trust signals |
 
@@ -346,9 +344,9 @@ concept on the site.
   (`[locale]/layout.tsx`, server-rendered)
 - `FAQPage` (`FaqStructuredData.tsx`, client-rendered, on /faq)
 - `Service` on the landing + per-page `Service` on each `/services/<slug>`
-- `BreadcrumbList` on every case + service page
+- `BreadcrumbList` on every service page
 
-**Sitemap (`app/sitemap.ts`):** every (locale × page) and (locale × case)
+**Sitemap (`app/sitemap.ts`):** every (locale × page)
 and (locale × service) URL with `hreflang` alternates and `x-default`
 pointing to the English version.
 
@@ -413,11 +411,15 @@ All optional except `ANTHROPIC_API_KEY`. See `.env.example` for full setup.
    (`live` / `progress` / `soon`), `region` (`usa` / `europe`), optional
    `url`, and an inline-localized `study`. Add its card to `data/caseCards.ts`. Translate every `Loc` field
    across en/ru/uk; wrap non-translatable tokens in `u("…")`.
+   The opened sheet on the landing (`CaseSheetModal`) reads its short
+   "what we did" steps, figures and screenshot gallery from
+   `data/caseSheetCopy.ts` (`CASE_SHEETS[id]`); anything missing there
+   falls back to the case file. Screenshots go in `public/cases/<slug>/`.
 2. Register it in `data/cases/index.ts` (import + add to `CASES` in the
    order you want — the landing grid re-sorts by status anyway).
-3. Sitemap, RSS and the `[slug]` route pick it up automatically —
-   `generateStaticParams` iterates `CASES`. No i18n dictionary keys or
-   JSON-LD edits are needed (case copy lives in the `study` object).
+3. RSS picks it up automatically (items link to `/cases`). There are no
+   per-case pages: `/<locale>/cases/<slug>` redirects to the shelf, and
+   cases stay out of the sitemap.
 
 ### Add a new service
 1. Append to `SERVICES` in `data/services.ts` with key + slug + i18n

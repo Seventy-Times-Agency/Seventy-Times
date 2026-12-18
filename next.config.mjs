@@ -58,9 +58,22 @@ const nextConfig = {
   poweredByHeader: false,
   // Lets a phone on the same Wi-Fi load the dev server's /_next assets.
   allowedDevOrigins: ["192.168.*.*"],
+  // The made-up demo case (data/demoCase.ts) is for design review only:
+  // it shows on previews and locally, never on the production site.
+  env: {
+    NEXT_PUBLIC_SHOW_DEMO_CASE:
+      process.env.VERCEL_ENV === "production" ? "" : "1",
+  },
   // The paid audit offer was retired; keep old ad links alive.
   async redirects() {
     return [
+      // Per-case pages were retired: a case now lives only on the shelf
+      // (card + opened sheet). Old links and indexed URLs land on /cases.
+      {
+        source: "/:locale(en|ru|uk|ua)/cases/:slug",
+        destination: "/:locale/cases",
+        permanent: true,
+      },
       {
         source: "/:locale(en|ru|uk|ua)/go/audit",
         destination: "/:locale/go/brief",

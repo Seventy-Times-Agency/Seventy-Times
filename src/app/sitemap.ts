@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/siteConfig";
 import { LOCALES } from "@/i18n/config";
 import { languageAlternates } from "@/lib/localizedMeta";
-import { CASES } from "@/data/cases";
 import { SERVICES } from "@/data/services";
 
 const PAGES = [
@@ -48,12 +47,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const page of PAGES) {
     push(page.path, page.priority, page.changeFrequency);
-  }
-  // "soon" cases are teaser/thin-content placeholders — keep them out of
-  // the sitemap (and noindexed on their own page) until they ship.
-  for (const item of CASES) {
-    if (item.status === "soon") continue;
-    push(`/cases/${item.id}`, 0.6, "monthly");
   }
   for (const service of SERVICES) {
     push(`/services/${service.slug}`, 0.7, "monthly");

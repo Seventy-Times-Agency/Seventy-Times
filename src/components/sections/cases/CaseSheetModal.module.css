@@ -1,0 +1,738 @@
+/* Opened case sheet. Mobile-first: a full-height sheet on phones, a
+   centred panel from 768px up. */
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 5, 9, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  max-height: 94vh;
+  max-height: 94dvh;
+  border-radius: 22px 22px 0 0;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(var(--accent-rgb), 0.08), transparent 60%),
+    linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ── Head ─────────────────────────────────────────────────── */
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.kind {
+  font-family: ui-monospace, "SF Mono", "Roboto Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.dotSep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--text-dim);
+}
+
+.region {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 8px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+  color: rgb(var(--st-rgb));
+  border: 1px solid rgba(var(--st-rgb), 0.38);
+  background: rgba(var(--st-rgb), 0.08);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px rgba(var(--st-rgb), 0.6);
+}
+
+.status_live {
+  --st-rgb: var(--st-live-rgb);
+}
+.status_progress {
+  --st-rgb: var(--st-progress-rgb);
+}
+.status_soon {
+  --st-rgb: var(--st-later-rgb);
+}
+
+.demoBadge {
+  padding: 4px 9px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+  color: var(--black);
+  background: var(--st-progress);
+}
+
+.close {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.3s var(--ease);
+}
+
+.close:hover,
+.close:focus-visible {
+  background: var(--accent);
+  color: var(--black);
+  transform: rotate(90deg);
+}
+
+.title {
+  font-size: clamp(30px, 8vw, 56px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--white);
+  margin-top: -6px;
+}
+
+.demoNote {
+  margin-top: -10px;
+  font-size: 13px;
+  color: var(--st-progress);
+}
+
+/* ── Problem → solution ───────────────────────────────────── */
+.flow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.flowCard {
+  position: relative;
+  padding: 18px 18px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(var(--tone), 0.28);
+  background: linear-gradient(160deg, rgba(var(--tone), 0.1), rgba(var(--tone), 0.02) 70%);
+}
+
+.flowCard p {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.problem {
+  --tone: var(--signal-rgb);
+}
+
+.solution {
+  --tone: var(--accent-rgb);
+}
+
+.outcomeCard {
+  --tone: var(--accent-rgb);
+  border-color: var(--line-hi);
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(var(--accent-rgb), 0.12), transparent 60%),
+    rgba(255, 255, 255, 0.04);
+}
+
+.outcomeCard p {
+  font-weight: 600;
+  color: var(--white);
+}
+
+.outcomeCard .flowLabel {
+  color: var(--white);
+}
+
+/* ── Review + screenshots ─────────────────────────────────── */
+.proof {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.proofSide {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.shots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 1;
+  column-gap: 14px;
+}
+
+.shots li {
+  break-inside: avoid;
+  margin-bottom: 14px;
+}
+
+.shot {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--black);
+  cursor: zoom-in;
+  transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shot:hover,
+.shot:focus-visible {
+  border-color: var(--line-hi);
+  transform: translateY(-2px);
+}
+
+.shotBar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.shotBar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.22);
+}
+
+.shotBar span {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shotImg {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.shotImg img {
+  /* The box takes the screenshot's own ratio, so nothing is cut. */
+  object-fit: contain;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shot:hover .shotImg img {
+  transform: scale(1.03);
+}
+
+.shotZoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--black);
+  background: var(--white);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.shot:hover .shotZoom,
+.shot:focus-visible .shotZoom {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .shotZoom {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.shotEmpty {
+  cursor: default;
+  border-style: dashed;
+}
+
+.shotEmpty .shotImg {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  background:
+    radial-gradient(70% 60% at 50% 40%, rgba(var(--accent-rgb), 0.07), transparent 70%),
+    var(--black);
+}
+
+/* Full-size screenshot over the sheet. */
+.zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(4, 5, 9, 0.94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: zoom-out;
+}
+
+.zoomFigure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: min(1400px, 100%);
+}
+
+.zoomImg {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 82vh;
+  max-height: 82dvh;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+}
+
+.zoomFigure figcaption {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.videoFrame {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 9 / 16;
+  justify-self: center;
+  border-radius: 18px;
+  background: #000;
+  border: 1px solid var(--line-strong);
+  object-fit: cover;
+}
+
+.videoEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  background:
+    radial-gradient(80% 60% at 50% 40%, rgba(var(--accent-rgb), 0.1), transparent 70%),
+    var(--black);
+  border-style: dashed;
+}
+
+.videoPlay {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0.1);
+}
+
+.videoPlay::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 18px;
+  border-left: 16px solid var(--black);
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+}
+
+.videoText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.videoQuote {
+  font-size: clamp(18px, 4.6vw, 24px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.videoQuote::before {
+  content: "\201C";
+  display: block;
+  font-size: 48px;
+  line-height: 0.6;
+  color: var(--accent-deep);
+}
+
+.videoAuthor {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.flowLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(var(--tone));
+}
+
+.flowLabel::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.flowArrow {
+  justify-self: center;
+  font-size: 18px;
+  color: var(--text-dim);
+  transform: rotate(90deg);
+}
+
+/* ── Blocks ───────────────────────────────────────────────── */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.blockTitle {
+  font-family: ui-monospace, "SF Mono", "Roboto Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.metric[data-lead] {
+  border-color: var(--line-hi);
+  background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.12), rgba(var(--accent-rgb), 0.02));
+}
+
+.metricValue {
+  font-size: clamp(26px, 6vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric[data-lead] .metricValue {
+  color: var(--accent-strong);
+}
+
+.metricLabel {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  counter-reset: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+/* Vertical rail linking the numbers. */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 40px;
+  bottom: -4px;
+  width: 1px;
+  background: linear-gradient(var(--line-strong), transparent);
+}
+
+.stepNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  font-family: ui-monospace, "SF Mono", "Roboto Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.step p {
+  padding-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.stack {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack li {
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    transform 0.25s var(--ease),
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--black);
+}
+
+.primary:hover,
+.primary:focus-visible {
+  background: var(--accent-strong);
+  transform: translateY(-2px);
+}
+
+.secondary {
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+
+.secondary:hover,
+.secondary:focus-visible {
+  border-color: var(--line-hi);
+  transform: translateY(-2px);
+}
+
+/* ── Tablet and up ────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .root {
+    align-items: center;
+    padding: 32px;
+  }
+  .panel {
+    max-width: 960px;
+    max-height: 88vh;
+    border-radius: 28px;
+  }
+  .scroll {
+    padding: 34px 40px 38px;
+    gap: 28px;
+  }
+  .proof[data-video] {
+    grid-template-columns: 240px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .shots {
+    columns: 2;
+  }
+  .proof[data-video] > .videoFrame {
+    position: sticky;
+    top: 0;
+  }
+  .zoom {
+    padding: 40px;
+  }
+  .flow {
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .flowCard {
+    height: 100%;
+    padding: 24px 24px 26px;
+  }
+  .flowArrow {
+    transform: none;
+    font-size: 22px;
+  }
+  .metrics {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+  .foot {
+    flex-direction: row;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .close:hover,
+  .close:focus-visible,
+  .shot:hover,
+  .shot:focus-visible,
+  .shot:hover .shotImg img {
+    transform: none;
+  }
+}
+
+.visitHost {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--text-muted);
+}
