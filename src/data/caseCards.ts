@@ -5,7 +5,7 @@ type Loc = Record<Locale, string>;
 export type CaseCardCopy = {
   /** What was done, in a couple of words. */
   kind: Loc;
-  /** The niche, not the client: the name stays on the case page. */
+  /** The brand name. The niche goes into `kind`. */
   title: Loc;
   /** One line about the task. Figures with their qualifiers live on the case page. */
   task: Loc;
@@ -24,27 +24,27 @@ export type CaseCardCopy = {
 /** Cards on the shelf, in display order. The shelf closes with "your project". */
 export const CASE_CARDS: Record<string, CaseCardCopy> = {
   elitecarmats: {
-    kind: { ru: "Разработка", en: "Development", uk: "Розробка" },
-    title: { ru: "Магазин автоковриков", en: "Car mat store", uk: "Магазин автокилимків" },
+    kind: { ru: "Автоковрики · магазин и реклама", en: "Car mats · store & ads", uk: "Автокилимки · магазин і реклама" },
+    title: { ru: "Elite Car Mats", en: "Elite Car Mats", uk: "Elite Car Mats" },
     task: {
       ru: "Витрина и конфигуратор под сотни моделей авто, оплата через Stripe.",
       en: "A storefront and configurator for hundreds of car models, with Stripe checkout.",
       uk: "Вітрина й конфігуратор під сотні моделей авто, оплата через Stripe.",
     },
     problem: {
-      ru: "Производитель EVA-ковриков из Рочестера всё делал сам и не знал, как продвигаться: ни сайта, ни рекламы, ни продаж.",
-      en: "An EVA mat maker in Rochester, NY did everything himself and didn't know how to get found: no site, no ads, no sales.",
-      uk: "Виробник EVA-килимків із Рочестера все робив сам і не знав, як просуватися: ні сайту, ні реклами, ні продажів.",
+      ru: "Виталик сам делает EVA-коврики в Рочестере. Товар хороший, а продавать было негде: ни сайта, ни рекламы.",
+      en: "Vitalik makes EVA car mats himself in Rochester, NY. Great product, but nowhere to sell it: no website, no ads.",
+      uk: "Віталік сам робить EVA-килимки в Рочестері. Товар добрий, а продавати було ніде: ні сайту, ні реклами.",
     },
     solution: {
-      ru: "Всё под ключ: магазин с конфигуратором, админка с аналитикой, оплата, каталоги в Google и Meta, SEO и реклама.",
-      en: "The whole setup: a store with a configurator, an admin with analytics, checkout, Google and Meta catalogs, SEO and ads.",
-      uk: "Усе під ключ: магазин із конфігуратором, адмінка з аналітикою, оплата, каталоги в Google і Meta, SEO та реклама.",
+      ru: "Сделали магазин, где коврик собираешь под свою машину и сразу видишь, как он будет выглядеть. Потом запустили рекламу и вывели товары в Google.",
+      en: "We built a store where you pick your car and see the mat in your colors before you buy. Then we launched ads and got the products into Google.",
+      uk: "Зробили магазин, де килимок збираєш під своє авто й одразу бачиш, який він буде. Потім запустили рекламу й вивели товари в Google.",
     },
     outcome: {
-      ru: "Продажи идут каждый месяц: больше 140 заказов с лета, директ, сайт и Etsy продают вместе.",
-      en: "Sales come in every month: over 140 orders since summer, with DMs, the site and Etsy selling side by side.",
-      uk: "Продажі йдуть щомісяця: понад 140 замовлень з літа, директ, сайт і Etsy продають разом.",
+      ru: "С лета больше 140 заказов. Покупают на сайте, в директе и на Etsy.",
+      en: "Over 140 orders since summer, through the site, DMs and Etsy.",
+      uk: "З літа понад 140 замовлень. Купують на сайті, в директі й на Etsy.",
     },
     result: {
       value: { ru: "146+", en: "146+", uk: "146+" },
@@ -56,27 +56,27 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
     },
   },
   lantana: {
-    kind: { ru: "Сайт · SEO", en: "Website · SEO", uk: "Сайт · SEO" },
-    title: { ru: "Мастерская перетяжки", en: "Upholstery shop", uk: "Майстерня перетяжки" },
+    kind: { ru: "Перетяжка мебели · сайт и SEO", en: "Upholstery · website & SEO", uk: "Перетяжка меблів · сайт і SEO" },
+    title: { ru: "Lantana Upholstery", en: "Lantana Upholstery", uk: "Lantana Upholstery" },
     task: {
       ru: "Сайт, страницы услуг, блог и карточка Google для бизнеса на сарафане.",
       en: "A website, service pages, a blog and a Google profile for a referral-only business.",
       uk: "Сайт, сторінки послуг, блог і картка Google для бізнесу на сарафанному радіо.",
     },
     problem: {
-      ru: "Много лет работы и клиенты только по знакомым: ни сайта, ни карточки в Google.",
-      en: "Years of craft and clients only through referrals: no website, no Google profile.",
-      uk: "Багато років роботи й клієнти лише через знайомих: ні сайту, ні картки в Google.",
+      ru: "Дима годами перетягивал мебель для знакомых и знакомых знакомых. В интернете его просто не было.",
+      en: "For years Dima reupholstered furniture for friends and friends of friends. Online, he simply didn't exist.",
+      uk: "Діма роками перетягував меблі для знайомих і знайомих знайомих. В інтернеті його просто не було.",
     },
     solution: {
-      ru: "Вместо рекламы сайт, страница под каждую услугу и город, статьи и оптимизированная карточка Google.",
-      en: "Instead of ads: a website, a page for every service and city, articles and an optimized Google profile.",
-      uk: "Замість реклами сайт, сторінка під кожну послугу й місто, статті та оптимізована картка Google.",
+      ru: "От рекламы мы его отговорили: сотни заявок ему не нужны, хватает пары крупных заказов в месяц. Вместо этого сделали сайт под поиск и привели в порядок карточку в Google.",
+      en: "We talked him out of ads: he doesn't need hundreds of leads, a couple of big jobs a month is plenty. Instead we built a site for search and sorted out his Google profile.",
+      uk: "Від реклами ми його відмовили: сотні заявок йому не потрібні, вистачає пари великих замовлень на місяць. Натомість зробили сайт під пошук і впорядкували картку в Google.",
     },
     outcome: {
-      ru: "Клиенты приходят из Google сами: работа расписана на два месяца вперёд.",
-      en: "Clients now come from Google on their own: work is booked two months ahead.",
-      uk: "Клієнти приходять із Google самі: робота розписана на два місяці вперед.",
+      ru: "Теперь его находят в Google сами, и работы у Димы на два месяца вперёд.",
+      en: "Now people find him on Google on their own, and Dima is booked two months out.",
+      uk: "Тепер його знаходять у Google самі, і роботи в Діми на два місяці вперед.",
     },
     result: {
       value: { ru: "2 мес.", en: "2 mo", uk: "2 міс." },
@@ -88,8 +88,8 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
     },
   },
   convioo: {
-    kind: { ru: "Продукт", en: "Product", uk: "Продукт" },
-    title: { ru: "Платформа лидогенерации", en: "Lead generation platform", uk: "Платформа лідогенерації" },
+    kind: { ru: "Продукт · лидогенерация", en: "Product · lead generation", uk: "Продукт · лідогенерація" },
+    title: { ru: "Convioo", en: "Convioo", uk: "Convioo" },
     task: {
       ru: "Наш продукт для агентств: поиск компаний, AI-скоринг и лёгкая CRM.",
       en: "Our own product for agencies: company search, AI scoring and a light CRM.",
