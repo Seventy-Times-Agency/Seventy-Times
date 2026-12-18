@@ -153,9 +153,14 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
   lantana: {
     steps: [
       l(
-        "Рекламу отложили: бюджет минимальный, поэтому сначала сделали так, чтобы мастерскую находили сами.",
-        "Ads went on hold: the budget was minimal, so first we made the shop findable on its own.",
-        "Рекламу відклали: бюджет мінімальний, тому спершу зробили так, щоб майстерню знаходили самі.",
+        "Дима много лет перетягивает мебель и работал только по знакомым: ни сайта, ни карточки в Google.",
+        "Dima has upholstered furniture for years on referrals alone: no website, no Google profile.",
+        "Діма багато років перетягує меблі й працював лише через знайомих: ні сайту, ні картки в Google.",
+      ),
+      l(
+        "На консультации отговорили от рекламы. Средний заказ $4–5K, а один мастер берёт 2–3 заказа в месяц: ему нужен ровный поток из поиска, а не сотни заявок.",
+        "On the consultation we talked him out of ads. An average order is $4–5K and one craftsman takes 2–3 a month: he needs a steady flow from search, not hundreds of leads.",
+        "На консультації відмовили від реклами. Середнє замовлення $4–5K, а один майстер бере 2–3 замовлення на місяць: йому потрібен рівний потік із пошуку, а не сотні заявок.",
       ),
       l(
         "Сделали сайт, подключили домен и разогнали его до 99 баллов в Lighthouse.",
@@ -163,20 +168,38 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
         "Зробили сайт, підключили домен і розігнали його до 99 балів у Lighthouse.",
       ),
       l(
-        "Отдельная страница под каждую услугу и город: 18 страниц вместо одной.",
-        "A separate page for every service and city: 18 pages instead of one.",
-        "Окрема сторінка під кожну послугу й місто: 18 сторінок замість однієї.",
+        "Отдельная страница под каждую услугу и город: 18 страниц вместо одной, плюс 8 статей от имени владельца на вопросы, которые люди задают в Google.",
+        "A separate page for every service and city, 18 pages instead of one, plus 8 articles in the owner's name answering what people ask Google.",
+        "Окрема сторінка під кожну послугу й місто, 18 сторінок замість однієї, плюс 8 статей від імені власника на питання, які люди ставлять у Google.",
       ),
       l(
-        "8 статей от имени владельца на вопросы, которые люди задают в Google.",
-        "8 articles in the owner's name, answering what people ask Google.",
-        "8 статей від імені власника на питання, які люди ставлять у Google.",
+        "Оптимизировали карточку Google: привязали к сайту, расширили зону с одного города до 15 и описали все 12 услуг.",
+        "Optimized the Google profile: linked it to the site, widened the area from one city to 15 and described all 12 services.",
+        "Оптимізували картку Google: прив'язали до сайту, розширили зону з одного міста до 15 і описали всі 12 послуг.",
       ),
       l(
-        "Привязали карточку Google к сайту, расширили зону с одного города до 15 и описали все 12 услуг.",
-        "Linked the Google profile to the site, widened the area from one city to 15 and described all 12 services.",
-        "Прив'язали картку Google до сайту, розширили зону з одного міста до 15 і описали всі 12 послуг.",
+        "Сейчас у Димы работа расписана на два месяца вперёд. Реклама подключится, когда он решит расти.",
+        "Today Dima is booked two months ahead. Ads come in when he decides to grow.",
+        "Зараз у Діми робота розписана на два місяці вперед. Реклама підключиться, коли він вирішить рости.",
       ),
+    ],
+    metrics: [
+      {
+        value: l("2 мес.", "2 mo", "2 міс."),
+        label: l("работы наперёд, без рекламы", "of work booked ahead, no ads", "роботи наперед, без реклами"),
+      },
+      {
+        value: same("#1"),
+        label: l("в Google Картах по «upholstery Lantana FL»", "in Google Maps for “upholstery Lantana FL”", "у Google Картах за «upholstery Lantana FL»"),
+      },
+      {
+        value: l("+1 500%", "+1,500%", "+1 500%"),
+        label: l("действий с карточкой Google: ноябрь 2026 к ноябрю 2025", "Google profile interactions, Nov 2026 vs Nov 2025", "дій з карткою Google: листопад 2026 до листопада 2025"),
+      },
+      {
+        value: same("$0"),
+        label: l("на рекламу: всё пришло из поиска", "on ads: everything came from search", "на рекламу: все прийшло з пошуку"),
+      },
     ],
     shots: [
       {
@@ -188,6 +211,28 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
           "Главная страница сайта Lantana Upholstery",
           "Lantana Upholstery website home page",
           "Головна сторінка сайту Lantana Upholstery",
+        ),
+      },
+      {
+        src: "/cases/lantana/gbp-interactions.webp",
+        width: 2272,
+        height: 786,
+        caption: l("Карточка Google: ноябрь 2026", "Google profile: November 2026", "Картка Google: листопад 2026"),
+        alt: l(
+          "Google Business Profile: 16 действий с карточкой, +1500% к ноябрю 2025",
+          "Google Business Profile: 16 profile interactions, +1,500% vs November 2025",
+          "Google Business Profile: 16 дій з карткою, +1500% до листопада 2025",
+        ),
+      },
+      {
+        src: "/cases/lantana/gbp-site-clicks.webp",
+        width: 2268,
+        height: 590,
+        caption: l("Переходы на сайт из карточки Google", "Website visits from the Google profile", "Переходи на сайт із картки Google"),
+        alt: l(
+          "График переходов на сайт из карточки Google: от нуля до 13 в ноябре 2026",
+          "Chart of website visits from the Google profile: from zero to 13 in November 2026",
+          "Графік переходів на сайт із картки Google: від нуля до 13 у листопаді 2026",
         ),
       },
       {
