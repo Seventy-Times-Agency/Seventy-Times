@@ -180,8 +180,10 @@ src/
                                   sets x-locale header (read by not-found),
                                   refreshes cookie, blocks scanner UAs.
 public/
-├── vanessa-avatar.png            Vanessa avatar illustration (she is an AI —
-│                                 no human photo by policy; next/image, fixed size)
+├── vanessa/                      Vanessa character assets: avatar.webp,
+│                                 avatar-smile.webp, avatar-header.webp, wave +
+│                                 blink clips (webm/mp4). Rendered by
+│                                 components/ui/VanessaAvatar.tsx
 ├── sw.js                         Static fallback service worker
 └── favicon.svg
 ```
@@ -506,9 +508,13 @@ than adding a new `max-width` block.
   fill it → server returns 200 and silently drops, one warn line in
   logs. Don't add a visible field named `website` without renaming the
   honeypot.
-- **Next-image + vanessa-avatar.png**: rendered with explicit width/height.
-  Vanessa is an AI assistant — keep the avatar an illustration, never a
-  human photo (honesty principle).
+- **Vanessa avatar** (`components/ui/VanessaAvatar.tsx`): the chat button
+  uses `animated` (breathing, blink every 4-6 s, wave clip once every 60 s,
+  smile + tilt on hover, nod when the chat opens; held while the panel is
+  open, off under prefers-reduced-motion). Header and the landing band use
+  the still portrait. Vanessa is an AI assistant: keep her an illustrated
+  character, never a human photo (honesty principle). Source pack with poses
+  for social content is outside the repo (Seventy times Hub).
 - **Middleware** runs on every page route (locale routing) and `/api/*`.
   Static assets and the file-based prerender outputs are excluded by
   the `matcher`.

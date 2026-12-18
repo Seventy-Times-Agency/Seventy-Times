@@ -40,9 +40,7 @@
 
 .toggleImg {
   position: absolute;
-  inset: 6px;
-  width: calc(100% - 12px);
-  height: calc(100% - 12px);
+  inset: 0;
 }
 
 .toggleFallback {

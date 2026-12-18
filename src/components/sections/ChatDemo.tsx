@@ -1,6 +1,6 @@
 "use client";
 
-import VanessaMark from "@/components/ui/VanessaMark";
+import VanessaAvatar from "@/components/ui/VanessaAvatar";
 import Reveal from "@/components/ui/Reveal";
 import { useT } from "@/i18n/context";
 import styles from "@/components/sections/ChatDemo.module.css";
@@ -17,7 +17,7 @@ export default function ChatDemo() {
       <Reveal>
         <div className={styles.band}>
           <div className={styles.avatar}>
-            <VanessaMark title={t.chatAlt} />
+            <VanessaAvatar title={t.chatAlt} />
             <span className={styles.dot} aria-hidden="true" />
           </div>
 
