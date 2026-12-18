@@ -62,22 +62,22 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
         "Магазин на Etsy як ще один канал продажів: уже в перший місяць 3 замовлення на $600.",
       ),
       l(
-        "Ещё около $3 000 первых заказов прошли до того, как владелец начал вести учёт. В цифры выше они не вошли.",
-        "About $3,000 of the very first orders came in before the owner started tracking them; they are not in the figures above.",
-        "Ще близько $3 000 перших замовлень пройшли до того, як власник почав вести облік. У цифри вище вони не ввійшли.",
+        "Первые заказы, примерно на $3 000, пришли с рекламы ещё до того, как их начали вносить в CRM. Они учтены в общей выручке.",
+        "The first orders, about $3,000, came from the ads before anyone logged them in the CRM. They are included in total revenue.",
+        "Перші замовлення, приблизно на $3 000, прийшли з реклами ще до того, як їх почали вносити в CRM. Вони враховані в загальній виручці.",
       ),
     ],
     metrics: [
       {
-        value: same("146"),
-        label: l("заказов с июля по декабрь 2026: директ, сайт и Etsy", "orders from July to December 2026: DMs, site and Etsy", "замовлень з липня по грудень 2026: директ, сайт і Etsy"),
+        value: same("146+"),
+        label: l("заказов с лета 2026: директ, сайт и Etsy", "orders since summer 2026: DMs, site and Etsy", "замовлень з літа 2026: директ, сайт і Etsy"),
       },
       {
-        value: l("$27.9K", "$27.9K", "$27.9K"),
-        label: l("выручки по CRM, админке сайта и Etsy", "revenue across the CRM, site admin and Etsy", "виручки за CRM, адмінкою сайту та Etsy"),
+        value: l("~$30.9K", "~$30.9K", "~$30.9K"),
+        label: l("выручки: директ, сайт, Etsy и первые заказы", "revenue: DMs, site, Etsy and the first orders", "виручки: директ, сайт, Etsy і перші замовлення"),
       },
       {
-        value: l("×4,7", "4.7×", "×4,7"),
+        value: l("×5,2", "5.2×", "×5,2"),
         label: l("выручка ко всему бюджету Meta ($5.9K)", "revenue to the whole Meta budget ($5.9K)", "виручка до всього бюджету Meta ($5.9K)"),
       },
       {

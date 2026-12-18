@@ -47,11 +47,11 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       uk: "Продажі йдуть щомісяця: понад 140 замовлень з літа, директ, сайт і Etsy продають разом.",
     },
     result: {
-      value: { ru: "146", en: "146", uk: "146" },
+      value: { ru: "146+", en: "146+", uk: "146+" },
       label: {
-        ru: "заказов с июля по декабрь 2026",
-        en: "orders from July to December 2026",
-        uk: "замовлень з липня по грудень 2026",
+        ru: "заказов с лета 2026",
+        en: "orders since summer 2026",
+        uk: "замовлень з літа 2026",
       },
     },
   },
