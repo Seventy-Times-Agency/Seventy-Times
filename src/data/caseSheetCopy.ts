@@ -72,8 +72,8 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
         label: l("выручки только из директа", "revenue from DMs alone", "виручки лише з директу"),
       },
       {
-        value: l("×3,4", "3.4×", "×3,4"),
-        label: l("выручка директа к бюджету рекламы", "DM revenue to the whole ad budget", "виручка директу до бюджету реклами"),
+        value: l("1 841", "1,841", "1 841"),
+        label: l("диалог из рекламы в среднем по $3,2", "ad conversations at about $3.20 each", "діалог із реклами в середньому по $3,2"),
       },
       {
         value: same("~$191"),
