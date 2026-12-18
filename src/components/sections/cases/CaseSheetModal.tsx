@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import type { CaseSheet } from "@/data/caseSheet";
 import styles from "@/components/sections/cases/CaseSheetModal.module.css";
@@ -15,7 +14,6 @@ export type CaseSheetLabels = {
   results: string;
   steps: string;
   stack: string;
-  full: string;
   discuss: string;
   close: string;
   demo: string;
@@ -303,12 +301,6 @@ export default function CaseSheetModal({ sheet, layoutId, labels, onClose }: Pro
                     <span className={styles.visitHost}>{sheet.url.replace(/^https?:\/\//, "")}</span>
                     <span aria-hidden="true">↗</span>
                   </a>
-                )}
-                {sheet.href && (
-                  <Link href={sheet.href} className={styles.secondary}>
-                    {labels.full}
-                    <span aria-hidden="true">↗</span>
-                  </Link>
                 )}
               </motion.footer>
             </div>

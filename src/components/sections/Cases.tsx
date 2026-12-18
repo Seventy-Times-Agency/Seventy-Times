@@ -129,7 +129,6 @@ export default function Cases({ titleAs: Title = "h2" }: Props) {
           results: t.caseSheetResults,
           steps: t.caseSheetSteps,
           stack: t.caseSheetStack,
-          full: t.caseSheetFull,
           discuss: t.caseSheetDiscuss,
           close: t.caseSheetClose,
           demo: t.casesDemo,

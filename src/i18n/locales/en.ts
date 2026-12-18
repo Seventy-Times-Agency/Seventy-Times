@@ -230,7 +230,6 @@ const strings = {
   caseSheetResults: "In numbers",
   caseSheetSteps: "What we did",
   caseSheetStack: "Stack",
-  caseSheetFull: "Full case study",
   caseSheetDiscuss: "I want the same",
   caseSheetClose: "Close",
   caseSheetDemoNote: "A made-up case for design review. It does not show on the live site.",

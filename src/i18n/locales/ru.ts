@@ -230,7 +230,6 @@ const strings = {
   caseSheetResults: "В цифрах",
   caseSheetSteps: "Что сделали",
   caseSheetStack: "Стек",
-  caseSheetFull: "Полный кейс",
   caseSheetDiscuss: "Хочу так же",
   caseSheetClose: "Закрыть",
   caseSheetDemoNote: "Выдуманный кейс для проверки дизайна. На боевом сайте его нет.",
