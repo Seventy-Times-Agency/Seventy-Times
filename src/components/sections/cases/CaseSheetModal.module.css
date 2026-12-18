@@ -297,6 +297,17 @@
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.shotImg[data-wide] {
+  display: grid;
+  place-items: center;
+  background: #fff;
+}
+
+.shotImg[data-wide] img {
+  object-fit: contain;
+  object-position: center;
+}
+
 .shot:hover .shotImg img {
   transform: scale(1.03);
 }
@@ -730,4 +741,11 @@
   .shot:hover .shotImg img {
     transform: none;
   }
+}
+
+.visitHost {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--text-muted);
 }

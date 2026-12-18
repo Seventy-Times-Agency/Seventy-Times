@@ -226,6 +226,7 @@ const strings = {
   caseSheetShots: "Screenshots",
   caseSheetShotSoon: "Screenshot goes here",
   caseSheetZoom: "Enlarge screenshot",
+  caseSheetVisit: "Visit site",
   caseSheetResults: "In numbers",
   caseSheetSteps: "What we did",
   caseSheetStack: "Stack",

@@ -27,6 +27,7 @@ export type CaseSheetLabels = {
   shots: string;
   shotSoon: string;
   zoom: string;
+  visit: string;
 };
 
 type Props = {
@@ -224,7 +225,10 @@ export default function CaseSheetModal({ sheet, layoutId, labels, onClose }: Pro
                                     <i />
                                     <span>{sh.caption}</span>
                                   </span>
-                                  <span className={styles.shotImg}>
+                                  <span
+                                    className={styles.shotImg}
+                                    data-wide={sh.width / sh.height > 2 ? "true" : undefined}
+                                  >
                                     <Image
                                       src={sh.src}
                                       alt=""
@@ -288,6 +292,18 @@ export default function CaseSheetModal({ sheet, layoutId, labels, onClose }: Pro
                   {labels.discuss}
                   <span aria-hidden="true">→</span>
                 </a>
+                {sheet.url && (
+                  <a
+                    href={sheet.url}
+                    className={styles.secondary}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {labels.visit}
+                    <span className={styles.visitHost}>{sheet.url.replace(/^https?:\/\//, "")}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
                 {sheet.href && (
                   <Link href={sheet.href} className={styles.secondary}>
                     {labels.full}

@@ -37,6 +37,8 @@ export type CaseSheet = {
   /** Gallery next to the review: site, ad account, cabinet. No `src` =
    *  a reserved slot (demo only). */
   shots: { src?: string; width: number; height: number; caption: string; alt: string }[];
+  /** The client's live site, when it can be shown. */
+  url?: string;
   /** Full case page; absent for the demo case. */
   href?: string;
   demo?: boolean;
@@ -90,6 +92,7 @@ export function sheetFromCase(
     regionLabel: REGION_LABELS[item.region][locale],
     metrics: metrics.slice(0, MAX_METRICS),
     steps: steps.slice(0, MAX_STEPS),
+    url: item.url,
     stack: extra.stack ?? s.stack ?? [],
     shots: (extra.shots ?? []).map((sh) => ({
       src: sh.src,
