@@ -9,6 +9,12 @@ export type CaseCardCopy = {
   title: Loc;
   /** One line about the task. Figures with their qualifiers live on the case page. */
   task: Loc;
+  /** Where the client was before us — the first thing the card says. */
+  problem: Loc;
+  /** What we built or ran to fix it. */
+  solution: Loc;
+  /** One accent figure for the card; the qualifier sits in the label. */
+  result?: { value: Loc; label: Loc };
 };
 
 /** Cards on the shelf, in display order. The shelf closes with "your project". */
@@ -21,6 +27,24 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       en: "A storefront and configurator for hundreds of car models, with Stripe checkout.",
       uk: "Вітрина й конфігуратор під сотні моделей авто, оплата через Stripe.",
     },
+    problem: {
+      ru: "Первый бизнес с нуля: ни сайта, ни рекламы, ни соцсетей, ни одной продажи.",
+      en: "A first business from zero: no website, no ads, no social accounts, not a single sale.",
+      uk: "Перший бізнес з нуля: ні сайту, ні реклами, ні соцмереж, жодного продажу.",
+    },
+    solution: {
+      ru: "Магазин с конфигуратором на 1 360 моделей, бренд, соцсети и реклама в Meta на два канала продаж.",
+      en: "A store with a configurator for 1,360 models, a brand, social accounts and Meta ads for two sales channels.",
+      uk: "Магазин із конфігуратором на 1 360 моделей, бренд, соцмережі й реклама в Meta на два канали продажу.",
+    },
+    result: {
+      value: { ru: "86", en: "86", uk: "86" },
+      label: {
+        ru: "оплаченных заказов за 3 месяца рекламы",
+        en: "paid orders in 3 months of ads",
+        uk: "оплачених замовлень за 3 місяці реклами",
+      },
+    },
   },
   lantana: {
     kind: { ru: "Сайт · SEO", en: "Website · SEO", uk: "Сайт · SEO" },
@@ -29,6 +53,24 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       ru: "Сайт, страницы услуг, блог и карточка Google для бизнеса на сарафане.",
       en: "A website, service pages, a blog and a Google profile for a referral-only business.",
       uk: "Сайт, сторінки послуг, блог і картка Google для бізнесу на сарафанному радіо.",
+    },
+    problem: {
+      ru: "20 лет опыта и клиенты только по сарафану: пустой профиль Google и сайт, которого нет в поиске.",
+      en: "20 years of craft, referrals only: an empty Google profile and a site Google couldn't find.",
+      uk: "20 років досвіду й клієнти лише за рекомендаціями: порожній профіль Google і сайт, якого немає в пошуку.",
+    },
+    solution: {
+      ru: "Сайт со скоростью 99, страница под каждую услугу и город, 8 статей и настроенный профиль Google.",
+      en: "A site scoring 99 on speed, a page for every service and city, 8 articles and a set-up Google profile.",
+      uk: "Сайт зі швидкістю 99, сторінка під кожну послугу й місто, 8 статей і налаштований профіль Google.",
+    },
+    result: {
+      value: { ru: "#1", en: "#1", uk: "#1" },
+      label: {
+        ru: "в Google Maps по «upholstery Lantana FL», октябрь 2026",
+        en: "in Google Maps for “upholstery Lantana FL”, Oct 2026",
+        uk: "у Google Maps за «upholstery Lantana FL», жовтень 2026",
+      },
     },
   },
   convioo: {
@@ -39,6 +81,24 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       en: "Our own product for agencies: company search, AI scoring and a light CRM.",
       uk: "Наш продукт для агенцій: пошук компаній, AI-скоринг і легка CRM.",
     },
+    problem: {
+      ru: "Агентству нужен поток B2B-клиентов, а искать и квалифицировать их вручную долго.",
+      en: "An agency needs a steady flow of B2B clients, and finding and qualifying them by hand is slow.",
+      uk: "Агенції потрібен потік B2B-клієнтів, а шукати й кваліфікувати їх вручну довго.",
+    },
+    solution: {
+      ru: "Свой продукт: поиск компаний в Google Places, обогащение, AI-скоринг, черновики писем и CRM.",
+      en: "Our own product: company search on Google Places, enrichment, AI scoring, outreach drafts and a CRM.",
+      uk: "Власний продукт: пошук компаній у Google Places, збагачення, AI-скоринг, чернетки листів і CRM.",
+    },
+    result: {
+      value: { ru: "50", en: "50", uk: "50" },
+      label: {
+        ru: "лидов обогащаются за один поиск, максимум",
+        en: "leads enriched per search, at most",
+        uk: "лідів збагачуються за один пошук, максимум",
+      },
+    },
   },
   "passenger-transport": {
     kind: { ru: "Реклама", en: "Ads", uk: "Реклама" },
@@ -48,6 +108,24 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       en: "Meta ads for booking requests, nine months running. 2020–2021.",
       uk: "Реклама в Meta для заявок на бронювання, дев'ять місяців поспіль. 2020–2021.",
     },
+    problem: {
+      ru: "Автобусные рейсы из Украины по Европе: места нужно продавать каждую неделю на маленьком бюджете.",
+      en: "Bus routes from Ukraine across Europe: seats have to sell every week on a small budget.",
+      uk: "Автобусні рейси з України Європою: місця треба продавати щотижня на малому бюджеті.",
+    },
+    solution: {
+      ru: "Свои креативы в Meta под каждую группу пассажиров и бронь прямо в профиле.",
+      en: "Our own Meta creatives for each group of passengers, with booking right in the profile.",
+      uk: "Власні креативи в Meta під кожну групу пасажирів і бронювання прямо в профілі.",
+    },
+    result: {
+      value: { ru: "~$1", en: "~$1", uk: "~$1" },
+      label: {
+        ru: "за заявку, ~10 заявок в день на перевозчика",
+        en: "per request, ~10 requests a day per carrier",
+        uk: "за заявку, ~10 заявок на день на перевізника",
+      },
+    },
   },
   bukovel: {
     kind: { ru: "Реклама", en: "Ads", uk: "Реклама" },
@@ -56,6 +134,16 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       ru: "Сезонные кампании в Meta для двух курортов. 2020–2021.",
       en: "Seasonal Meta campaigns for two resorts. 2020–2021.",
       uk: "Сезонні кампанії в Meta для двох курортів. 2020–2021.",
+    },
+    problem: {
+      ru: "Короткий зимний сезон: номера двух курортов нужно продать до весны.",
+      en: "A short winter season: two resorts have to sell their rooms before spring.",
+      uk: "Короткий зимовий сезон: номери двох курортів треба продати до весни.",
+    },
+    solution: {
+      ru: "Сезонные кампании в Meta с креативами из собственных съёмок курортов.",
+      en: "Seasonal Meta campaigns with creatives made from the resorts' own footage.",
+      uk: "Сезонні кампанії в Meta з креативами з власних зйомок курортів.",
     },
   },
 };

@@ -3,12 +3,20 @@
 import Reveal from "@/components/ui/Reveal";
 import AnimatedText from "@/components/ui/AnimatedText";
 import SectionWatermark from "@/components/decor/SectionWatermark";
-import { CASES, caseCardContent, type CaseStatus } from "@/data/cases";
+import { useCallback, useState } from "react";
+import { CASES, type CaseStatus } from "@/data/cases";
 import { CASE_CARDS } from "@/data/caseCards";
+import {
+  SHOW_DEMO_CASE,
+  demoSheet,
+  sheetFromCase,
+  type CaseSheet,
+} from "@/data/caseSheet";
 import { useT } from "@/i18n/context";
 import CaseCard from "@/components/sections/cases/CaseCard";
 import PlaceholderCard from "@/components/sections/cases/PlaceholderCard";
 import CaseCarousel from "@/components/sections/cases/CaseCarousel";
+import CaseSheetModal from "@/components/sections/cases/CaseSheetModal";
 import styles from "@/components/sections/Cases.module.css";
 
 type Props = {
@@ -25,9 +33,26 @@ export default function Cases({ titleAs: Title = "h2" }: Props) {
     soon: t.casesStatusSoon,
   };
 
-  const cases = Object.keys(CASE_CARDS)
-    .map((id) => CASES.find((c) => c.id === id))
-    .filter((c) => c !== undefined);
+  const sheets: CaseSheet[] = Object.entries(CASE_CARDS).flatMap(([id, copy]) => {
+    const item = CASES.find((c) => c.id === id);
+    return item ? [sheetFromCase(item, copy, locale, localePath(`/cases/${id}`))] : [];
+  });
+  if (SHOW_DEMO_CASE) sheets.unshift(demoSheet(locale));
+
+  // The opened case and the layout id of the card it grew from.
+  const [open, setOpen] = useState<{ sheet: CaseSheet; layoutId: string } | null>(null);
+  const close = useCallback(() => setOpen(null), []);
+
+  const cardLabels = (sheet: CaseSheet) => ({
+    status: statusLabel[sheet.status],
+    problem: t.casesProblem,
+    solution: t.casesSolution,
+    open: t.casesOpen,
+    demo: t.casesDemo,
+  });
+
+  // The "your project" card closes the loop.
+  const slideCount = sheets.length + 1;
 
   return (
     <section id="cases" className={styles.section}>
@@ -61,36 +86,55 @@ export default function Cases({ titleAs: Title = "h2" }: Props) {
 
       <Reveal>
         <CaseCarousel
+          count={slideCount}
           label={t.casesCarousel}
           prevLabel={t.casesPrev}
           nextLabel={t.casesNext}
-          // Open on the last case so the "your project" card sits on the right.
-          initialIndex={Math.max(0, cases.length - 1)}
-        >
-        {cases.map((item) => {
-          const copy = CASE_CARDS[item.id];
-          return (
+          initialIndex={0}
+          paused={open !== null}
+          renderSlide={(i, copy) => {
+            if (i === sheets.length) {
+              return (
+                <PlaceholderCard
+                  href="#lead"
+                  title={t.casesPlaceholderTitle}
+                  summary={t.casesPlaceholderSummary}
+                  ctaLabel={t.casesPlaceholderCta}
+                />
+              );
+            }
+            const sheet = sheets[i];
+            const layoutId = `case-${sheet.id}-${copy}`;
+            return (
               <CaseCard
-                key={item.id}
-                kind={copy.kind[locale]}
-                title={copy.title[locale]}
-                task={copy.task[locale]}
-                status={item.status}
-                statusLabel={statusLabel[item.status]}
-                location={caseCardContent(item, locale).regionLabel}
-                ctaLabel={t.casesCta}
-                href={localePath(`/cases/${item.id}`)}
+                sheet={sheet}
+                labels={cardLabels(sheet)}
+                layoutId={layoutId}
+                onOpen={() => setOpen({ sheet, layoutId })}
               />
-          );
-        })}
-          <PlaceholderCard
-            href="#lead"
-            title={t.casesPlaceholderTitle}
-            summary={t.casesPlaceholderSummary}
-            ctaLabel={t.casesPlaceholderCta}
-          />
-        </CaseCarousel>
+            );
+          }}
+        />
       </Reveal>
+
+      <CaseSheetModal
+        sheet={open?.sheet ?? null}
+        layoutId={open?.layoutId ?? null}
+        onClose={close}
+        labels={{
+          status: open ? statusLabel[open.sheet.status] : "",
+          problem: t.casesProblem,
+          solution: t.casesSolution,
+          results: t.caseSheetResults,
+          steps: t.caseSheetSteps,
+          stack: t.caseSheetStack,
+          full: t.caseSheetFull,
+          discuss: t.caseSheetDiscuss,
+          close: t.caseSheetClose,
+          demo: t.casesDemo,
+          demoNote: t.caseSheetDemoNote,
+        }}
+      />
     </section>
   );
 }

@@ -1,0 +1,439 @@
+/* Opened case sheet. Mobile-first: a full-height sheet on phones, a
+   centred panel from 768px up. */
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 5, 9, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  max-height: 94vh;
+  max-height: 94dvh;
+  border-radius: 22px 22px 0 0;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(var(--accent-rgb), 0.08), transparent 60%),
+    linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ── Head ─────────────────────────────────────────────────── */
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.kind {
+  font-family: ui-monospace, "SF Mono", "Roboto Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.dotSep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--text-dim);
+}
+
+.region {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 8px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+  color: rgb(var(--st-rgb));
+  border: 1px solid rgba(var(--st-rgb), 0.38);
+  background: rgba(var(--st-rgb), 0.08);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px rgba(var(--st-rgb), 0.6);
+}
+
+.status_live {
+  --st-rgb: var(--st-live-rgb);
+}
+.status_progress {
+  --st-rgb: var(--st-progress-rgb);
+}
+.status_soon {
+  --st-rgb: var(--st-later-rgb);
+}
+
+.demoBadge {
+  padding: 4px 9px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+  color: var(--black);
+  background: var(--st-progress);
+}
+
+.close {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.3s var(--ease);
+}
+
+.close:hover,
+.close:focus-visible {
+  background: var(--accent);
+  color: var(--black);
+  transform: rotate(90deg);
+}
+
+.title {
+  font-size: clamp(30px, 8vw, 56px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--white);
+  margin-top: -6px;
+}
+
+.demoNote {
+  margin-top: -10px;
+  font-size: 13px;
+  color: var(--st-progress);
+}
+
+/* ── Problem → solution ───────────────────────────────────── */
+.flow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.flowCard {
+  position: relative;
+  padding: 18px 18px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(var(--tone), 0.28);
+  background: linear-gradient(160deg, rgba(var(--tone), 0.1), rgba(var(--tone), 0.02) 70%);
+}
+
+.flowCard p {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.problem {
+  --tone: var(--st-later-rgb);
+}
+
+.solution {
+  --tone: var(--st-live-rgb);
+}
+
+.flowLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(var(--tone));
+}
+
+.flowLabel::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.flowArrow {
+  justify-self: center;
+  font-size: 18px;
+  color: var(--text-dim);
+  transform: rotate(90deg);
+}
+
+/* ── Blocks ───────────────────────────────────────────────── */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.blockTitle {
+  font-family: ui-monospace, "SF Mono", "Roboto Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.metric[data-lead] {
+  border-color: rgba(var(--st-live-rgb), 0.4);
+  background: linear-gradient(160deg, rgba(var(--st-live-rgb), 0.14), rgba(var(--st-live-rgb), 0.02));
+}
+
+.metricValue {
+  font-size: clamp(26px, 6vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric[data-lead] .metricValue {
+  color: var(--st-live);
+}
+
+.metricLabel {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  counter-reset: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+/* Vertical rail linking the numbers. */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 40px;
+  bottom: -4px;
+  width: 1px;
+  background: linear-gradient(var(--line-strong), transparent);
+}
+
+.stepNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  font-family: ui-monospace, "SF Mono", "Roboto Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.step p {
+  padding-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.stack {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack li {
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    transform 0.25s var(--ease),
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--black);
+}
+
+.primary:hover,
+.primary:focus-visible {
+  background: var(--accent-strong);
+  transform: translateY(-2px);
+}
+
+.secondary {
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+
+.secondary:hover,
+.secondary:focus-visible {
+  border-color: var(--line-hi);
+  transform: translateY(-2px);
+}
+
+/* ── Tablet and up ────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .root {
+    align-items: center;
+    padding: 32px;
+  }
+  .panel {
+    max-width: 960px;
+    max-height: 88vh;
+    border-radius: 28px;
+  }
+  .scroll {
+    padding: 34px 40px 38px;
+    gap: 28px;
+  }
+  .flow {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .flowCard {
+    height: 100%;
+    padding: 24px 24px 26px;
+  }
+  .flowArrow {
+    transform: none;
+    font-size: 22px;
+  }
+  .metrics {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .foot {
+    flex-direction: row;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .close:hover,
+  .close:focus-visible {
+    transform: none;
+  }
+}

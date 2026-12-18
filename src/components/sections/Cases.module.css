@@ -213,7 +213,7 @@
   flex-direction: column;
   gap: 12px;
   height: 100%;
-  min-height: 248px;
+  min-height: 430px;
   padding: 24px 24px 20px;
   border-radius: var(--radius-lg);
   background: rgba(255, 255, 255, 0.018);
@@ -251,6 +251,12 @@
 
 .cardLink {
   cursor: pointer;
+  /* The card is a <button> (it opens the sheet): reset UA button styles. */
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .cardLink:hover,
@@ -268,9 +274,10 @@
 
 .cardTop {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
 }
 
 .cardTopLeft {
@@ -299,6 +306,7 @@
 
 /* ── Status pill ──────────────────────────────────────────── */
 .status {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -361,6 +369,7 @@
 
 /* ── Body text ────────────────────────────────────────────── */
 .tag {
+  white-space: nowrap;
   font-family: ui-monospace, "SF Mono", "Roboto Mono", monospace;
   font-size: 10px;
   font-weight: 700;
@@ -447,6 +456,106 @@
   color: var(--black);
   border-color: var(--accent);
   transform: translate(2px, -2px);
+}
+
+/* ── Problem → solution ───────────────────────────────────── */
+.cardTopRight {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.demoBadge {
+  padding: 4px 9px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+  color: var(--black);
+  background: var(--st-progress);
+}
+
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.flowStep {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 13px;
+  border-radius: 14px;
+  border: 1px solid rgba(var(--tone), 0.22);
+  background: linear-gradient(160deg, rgba(var(--tone), 0.09), rgba(var(--tone), 0.015) 75%);
+}
+
+.flowProblem {
+  --tone: var(--st-later-rgb);
+}
+
+.flowSolution {
+  --tone: var(--st-live-rgb);
+}
+
+.flowLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(var(--tone));
+}
+
+.flowLabel::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.flowText {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.flowArrow {
+  align-self: center;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--text-dim);
+}
+
+.result {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.resultValue {
+  flex: none;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+
+.resultLabel {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-muted);
 }
 
 /* ── Placeholder card ─────────────────────────────────────── */

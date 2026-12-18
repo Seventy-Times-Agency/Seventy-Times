@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Children,
   useCallback,
   useEffect,
   useRef,
@@ -14,39 +13,62 @@ import {
 import styles from "@/components/sections/Cases.module.css";
 
 type Props = {
-  children: ReactNode;
+  /** Number of real slides. */
+  count: number;
+  /** Renders real slide `index`; `copy` (0-2) tells the looped copies
+   *  apart so their keys and layout ids stay unique. */
+  renderSlide: (index: number, copy: number) => ReactNode;
   label: string;
   prevLabel: string;
   nextLabel: string;
   /** Slide centred on first paint. */
   initialIndex?: number;
+  /** Stops the auto-advance, e.g. while a case is open. */
+  paused?: boolean;
 };
+
+/** Copies of the slide set; the middle one is "home". */
+const COPIES = 3;
+/** Auto-advance interval. */
+const AUTO_MS = 4500;
+/** Quiet time after the last scroll event before the loop re-centres. */
+const SETTLE_MS = 140;
 
 /** Side slides shrink and fade with their distance from the centre. */
 const SIDE_SCALE = 0.84;
 const SIDE_OPACITY = 0.55;
 
 /**
- * Horizontal case carousel. Native scroll + scroll-snap does the swiping
- * (touch, trackpad, shift+wheel); arrows, dots, keyboard and mouse drag
- * drive the same scroll. Scale/opacity are written to the slides directly
- * on every scroll frame (no React state in the loop), so the centre card
- * grows smoothly as it slides in.
+ * Endless horizontal case carousel. The slide set is rendered three times
+ * and the view lives in the middle copy: once a scroll settles in an outer
+ * copy, the track jumps by one set width (invisible — the copies are
+ * identical), so it turns forever in both directions. It also advances on
+ * its own every few seconds, pausing on hover, focus, drag, an open case,
+ * a hidden tab, while off-screen and for reduced motion.
+ *
+ * Native scroll + scroll-snap does the swiping (touch, trackpad,
+ * shift+wheel); arrows, dots, keyboard and mouse drag drive the same
+ * scroll. Scale/opacity are written to the slides directly on every
+ * scroll frame (no React state in the loop), so the centre card grows
+ * smoothly as it slides in.
  */
 export default function CaseCarousel({
-  children,
+  count,
+  renderSlide,
   label,
   prevLabel,
   nextLabel,
   initialIndex = 0,
+  paused = false,
 }: Props) {
-  const slides = Children.toArray(children);
-  const count = slides.length;
+  const total = count * COPIES;
+  const home = count + initialIndex;
 
   const trackRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [active, setActive] = useState(initialIndex);
-  const activeRef = useRef(initialIndex);
+  const [active, setActive] = useState(home);
+  const activeRef = useRef(home);
+  const drag = useRef({ on: false, x: 0, left: 0, moved: false });
 
   const reducedMotion = () =>
     typeof window !== "undefined" &&
@@ -64,14 +86,34 @@ export default function CaseCarousel({
     (i: number, smooth = true) => {
       const track = trackRef.current;
       if (!track) return;
-      const target = Math.max(0, Math.min(count - 1, i));
+      const target = Math.max(0, Math.min(total - 1, i));
       track.scrollTo({
         left: offsetFor(target),
         behavior: smooth && !reducedMotion() ? "smooth" : "auto",
       });
     },
-    [count],
+    [total],
   );
+
+  /** Jump from an outer copy back into the middle one, same picture. */
+  const recentre = useCallback(() => {
+    const track = trackRef.current;
+    const a = slideRefs.current[0];
+    const b = slideRefs.current[count];
+    if (!track || !a || !b || drag.current.on) return;
+    const i = activeRef.current;
+    let shift = 0;
+    if (i < count) shift = count;
+    else if (i >= count * 2) shift = -count;
+    if (!shift) return;
+    const setWidth = b.offsetLeft - a.offsetLeft;
+    const snap = track.style.scrollSnapType;
+    track.style.scrollSnapType = "none";
+    track.scrollLeft += shift > 0 ? setWidth : -setWidth;
+    track.style.scrollSnapType = snap;
+    activeRef.current = i + shift;
+    setActive(i + shift);
+  }, [count]);
 
   // Paint scale/opacity from the current scroll position.
   const paint = useCallback(() => {
@@ -102,27 +144,58 @@ export default function CaseCarousel({
     const track = trackRef.current;
     if (!track) return;
     let raf = 0;
+    let settle = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(paint);
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        recentre();
+        paint();
+      }, SETTLE_MS);
     };
     const onResize = () => {
       goTo(activeRef.current, false);
       onScroll();
     };
-    goTo(initialIndex, false);
+    goTo(home, false);
     paint();
     track.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(settle);
       track.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
     };
-  }, [goTo, paint, initialIndex]);
+  }, [goTo, paint, recentre, home]);
+
+  // ── Auto-advance ───────────────────────────────────────────
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), {
+      threshold: 0.35,
+    });
+    io.observe(root);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (paused || hovered || focused || !visible || reducedMotion()) return;
+    const id = window.setInterval(() => {
+      if (document.hidden || drag.current.on) return;
+      goTo(activeRef.current + 1);
+    }, AUTO_MS);
+    return () => window.clearInterval(id);
+  }, [paused, hovered, focused, visible, goTo]);
 
   // ── Mouse drag (touch already swipes natively) ─────────────
-  const drag = useRef({ on: false, x: 0, left: 0, moved: false });
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse" || e.button !== 0) return;
@@ -188,7 +261,14 @@ export default function CaseCarousel({
 
   return (
     <div
+      ref={rootRef}
       className={styles.carousel}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+      }}
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
@@ -204,7 +284,7 @@ export default function CaseCarousel({
         onClickCapture={onClickCapture}
         onDragStart={(e) => e.preventDefault()}
       >
-        {slides.map((child, i) => (
+        {Array.from({ length: total }, (_, i) => (
           <div
             key={i}
             ref={(el) => {
@@ -215,9 +295,10 @@ export default function CaseCarousel({
             data-active={i === active ? "true" : undefined}
             role="group"
             aria-roledescription="slide"
-            aria-label={`${i + 1} / ${count}`}
+            aria-label={`${(i % count) + 1} / ${count}`}
+            aria-hidden={Math.floor(i / count) === 1 ? undefined : true}
           >
-            {child}
+            {renderSlide(i % count, Math.floor(i / count))}
           </div>
         ))}
       </div>
@@ -227,31 +308,32 @@ export default function CaseCarousel({
           type="button"
           className={styles.navBtn}
           onClick={() => goTo(active - 1)}
-          disabled={active === 0}
           aria-label={prevLabel}
         >
           <span aria-hidden="true">←</span>
         </button>
 
         <div className={styles.dots}>
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              className={styles.dot}
-              data-active={i === active ? "true" : undefined}
-              onClick={() => goTo(i)}
-              aria-label={`${i + 1} / ${count}`}
-              aria-current={i === active ? "true" : undefined}
-            />
-          ))}
+          {Array.from({ length: count }, (_, i) => {
+            const on = i === active % count;
+            return (
+              <button
+                key={i}
+                type="button"
+                className={styles.dot}
+                data-active={on ? "true" : undefined}
+                onClick={() => goTo(active - (active % count) + i)}
+                aria-label={`${i + 1} / ${count}`}
+                aria-current={on ? "true" : undefined}
+              />
+            );
+          })}
         </div>
 
         <button
           type="button"
           className={styles.navBtn}
           onClick={() => goTo(active + 1)}
-          disabled={active === count - 1}
           aria-label={nextLabel}
         >
           <span aria-hidden="true">→</span>

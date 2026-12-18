@@ -58,6 +58,12 @@ const nextConfig = {
   poweredByHeader: false,
   // Lets a phone on the same Wi-Fi load the dev server's /_next assets.
   allowedDevOrigins: ["192.168.*.*"],
+  // The made-up demo case (data/demoCase.ts) is for design review only:
+  // it shows on previews and locally, never on the production site.
+  env: {
+    NEXT_PUBLIC_SHOW_DEMO_CASE:
+      process.env.VERCEL_ENV === "production" ? "" : "1",
+  },
   // The paid audit offer was retired; keep old ad links alive.
   async redirects() {
     return [
