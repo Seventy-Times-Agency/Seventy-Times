@@ -495,11 +495,11 @@
 }
 
 .flowProblem {
-  --tone: var(--st-later-rgb);
+  --tone: var(--signal-rgb);
 }
 
 .flowSolution {
-  --tone: var(--st-live-rgb);
+  --tone: var(--accent-rgb);
 }
 
 .flowLabel {
@@ -517,9 +517,8 @@
   content: "";
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 1px;
   background: currentColor;
-  box-shadow: 0 0 8px currentColor;
 }
 
 .flowText {

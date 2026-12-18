@@ -188,18 +188,18 @@
 }
 
 .problem {
-  --tone: var(--st-later-rgb);
+  --tone: var(--signal-rgb);
 }
 
 .solution {
-  --tone: var(--st-live-rgb);
+  --tone: var(--accent-rgb);
 }
 
 .outcomeCard {
   --tone: var(--accent-rgb);
   border-color: var(--line-hi);
   background:
-    radial-gradient(120% 100% at 100% 0%, rgba(var(--st-live-rgb), 0.16), transparent 60%),
+    radial-gradient(120% 100% at 100% 0%, rgba(var(--accent-rgb), 0.12), transparent 60%),
     rgba(255, 255, 255, 0.04);
 }
 
@@ -312,9 +312,8 @@
   content: "";
   width: 7px;
   height: 7px;
-  border-radius: 50%;
+  border-radius: 1px;
   background: currentColor;
-  box-shadow: 0 0 10px currentColor;
 }
 
 .flowArrow {
@@ -359,8 +358,8 @@
 }
 
 .metric[data-lead] {
-  border-color: rgba(var(--st-live-rgb), 0.4);
-  background: linear-gradient(160deg, rgba(var(--st-live-rgb), 0.14), rgba(var(--st-live-rgb), 0.02));
+  border-color: var(--line-hi);
+  background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.12), rgba(var(--accent-rgb), 0.02));
 }
 
 .metricValue {
@@ -373,7 +372,7 @@
 }
 
 .metric[data-lead] .metricValue {
-  color: var(--st-live);
+  color: var(--accent-strong);
 }
 
 .metricLabel {
