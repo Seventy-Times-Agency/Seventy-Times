@@ -411,6 +411,10 @@ All optional except `ANTHROPIC_API_KEY`. See `.env.example` for full setup.
    (`live` / `progress` / `soon`), `region` (`usa` / `europe`), optional
    `url`, and an inline-localized `study`. Add its card to `data/caseCards.ts`. Translate every `Loc` field
    across en/ru/uk; wrap non-translatable tokens in `u("…")`.
+   The opened sheet on the landing (`CaseSheetModal`) reads its short
+   "what we did" steps, figures and screenshot gallery from
+   `data/caseSheetCopy.ts` (`CASE_SHEETS[id]`); anything missing there
+   falls back to the case file. Screenshots go in `public/cases/<slug>/`.
 2. Register it in `data/cases/index.ts` (import + add to `CASES` in the
    order you want — the landing grid re-sorts by status anyway).
 3. Sitemap, RSS and the `[slug]` route pick it up automatically —

@@ -101,9 +101,9 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       uk: "Агенції потрібен потік B2B-клієнтів, а шукати й кваліфікувати їх вручну довго.",
     },
     solution: {
-      ru: "Свой продукт: поиск компаний в Google Places, обогащение, AI-скоринг, черновики писем и CRM.",
-      en: "Our own product: company search on Google Places, enrichment, AI scoring, outreach drafts and a CRM.",
-      uk: "Власний продукт: пошук компаній у Google Places, збагачення, AI-скоринг, чернетки листів і CRM.",
+      ru: "Свой продукт: поиск компаний в Google, OSM и Yelp, AI-скоринг, поиск ЛПР, CRM и звонки в одном окне.",
+      en: "Our own product: company search on Google, OSM and Yelp, AI scoring, decision makers, a CRM and calls in one place.",
+      uk: "Власний продукт: пошук компаній у Google, OSM і Yelp, AI-скоринг, пошук ОПР, CRM і дзвінки в одному вікні.",
     },
     outcome: {
       ru: "Поиск и квалификация лидов идут сами, команде остаётся связаться с клиентом.",
@@ -111,11 +111,11 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       uk: "Пошук і кваліфікація лідів ідуть самі, команді лишається зв'язатися з клієнтом.",
     },
     result: {
-      value: { ru: "50", en: "50", uk: "50" },
+      value: { ru: "3", en: "3", uk: "3" },
       label: {
-        ru: "лидов обогащаются за один поиск, максимум",
-        en: "leads enriched per search, at most",
-        uk: "лідів збагачуються за один пошук, максимум",
+        ru: "источника компаний в одном поиске",
+        en: "company sources in one search",
+        uk: "джерела компаній в одному пошуку",
       },
     },
   },

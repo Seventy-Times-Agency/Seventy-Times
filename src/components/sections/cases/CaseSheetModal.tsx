@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import type { CaseSheet } from "@/data/caseSheet";
@@ -22,6 +23,10 @@ export type CaseSheetLabels = {
   outcome: string;
   video: string;
   videoSoon: string;
+  reviewShots: string;
+  shots: string;
+  shotSoon: string;
+  zoom: string;
 };
 
 type Props = {
@@ -44,6 +49,11 @@ export default function CaseSheetModal({ sheet, layoutId, labels, onClose }: Pro
   const open = Boolean(sheet && layoutId);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  // Screenshot opened full size on top of the sheet; Escape closes it first.
+  const [zoom, setZoom] = useState<number | null>(null);
+  const zoomRef = useRef<number | null>(null);
+  zoomRef.current = zoom;
+  useEffect(() => setZoom(null), [sheet]);
 
   useEffect(() => {
     if (!open) return;
@@ -51,7 +61,9 @@ export default function CaseSheetModal({ sheet, layoutId, labels, onClose }: Pro
     document.body.style.overflow = "hidden";
     const opener = document.activeElement as HTMLElement | null;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key !== "Escape") return;
+      if (zoomRef.current !== null) setZoom(null);
+      else onClose();
     };
     window.addEventListener("keydown", onKey);
     const t = window.setTimeout(() => closeRef.current?.focus(), 60);
@@ -160,30 +172,87 @@ export default function CaseSheetModal({ sheet, layoutId, labels, onClose }: Pro
                 </motion.section>
               )}
 
-              {sheet.video && (
+              {(sheet.video || sheet.shots.length > 0) && (
                 <motion.section className={styles.block} {...rise(4)}>
-                  <h3 className={styles.blockTitle}>{labels.video}</h3>
-                  <div className={styles.video}>
-                    {sheet.video.src ? (
-                      <video
-                        className={styles.videoFrame}
-                        src={sheet.video.src}
-                        poster={sheet.video.poster}
-                        controls
-                        playsInline
-                        preload="metadata"
-                      />
-                    ) : (
-                      <div className={`${styles.videoFrame} ${styles.videoEmpty}`}>
-                        <span className={styles.videoPlay} aria-hidden="true" />
-                        <span>{labels.videoSoon}</span>
-                      </div>
-                    )}
-                    <div className={styles.videoText}>
-                      {sheet.video.quote && (
-                        <p className={styles.videoQuote}>{sheet.video.quote}</p>
+                  <h3 className={styles.blockTitle}>
+                    {sheet.video && sheet.shots.length > 0
+                      ? labels.reviewShots
+                      : sheet.video
+                        ? labels.video
+                        : labels.shots}
+                  </h3>
+                  <div className={styles.proof} data-video={sheet.video ? "true" : undefined}>
+                    {sheet.video &&
+                      (sheet.video.src ? (
+                        <video
+                          className={styles.videoFrame}
+                          src={sheet.video.src}
+                          poster={sheet.video.poster}
+                          controls
+                          playsInline
+                          preload="metadata"
+                        />
+                      ) : (
+                        <div className={`${styles.videoFrame} ${styles.videoEmpty}`}>
+                          <span className={styles.videoPlay} aria-hidden="true" />
+                          <span>{labels.videoSoon}</span>
+                        </div>
+                      ))}
+                    <div className={styles.proofSide}>
+                      {sheet.video && (
+                        <div className={styles.videoText}>
+                          {sheet.video.quote && (
+                            <p className={styles.videoQuote}>{sheet.video.quote}</p>
+                          )}
+                          <span className={styles.videoAuthor}>{sheet.video.author}</span>
+                        </div>
                       )}
-                      <span className={styles.videoAuthor}>{sheet.video.author}</span>
+                      {sheet.shots.length > 0 && (
+                        <ul className={styles.shots} data-count={sheet.shots.length}>
+                          {sheet.shots.map((sh, i) => (
+                            <li key={i}>
+                              {sh.src ? (
+                                <button
+                                  type="button"
+                                  className={styles.shot}
+                                  onClick={() => setZoom(i)}
+                                  aria-label={`${labels.zoom}: ${sh.alt}`}
+                                >
+                                  <span className={styles.shotBar} aria-hidden="true">
+                                    <i />
+                                    <i />
+                                    <i />
+                                    <span>{sh.caption}</span>
+                                  </span>
+                                  <span className={styles.shotImg}>
+                                    <Image
+                                      src={sh.src}
+                                      alt=""
+                                      fill
+                                      sizes="(min-width: 768px) 360px, 90vw"
+                                    />
+                                    <span className={styles.shotZoom} aria-hidden="true">
+                                      +
+                                    </span>
+                                  </span>
+                                </button>
+                              ) : (
+                                <div className={`${styles.shot} ${styles.shotEmpty}`}>
+                                  <span className={styles.shotBar} aria-hidden="true">
+                                    <i />
+                                    <i />
+                                    <i />
+                                    <span>{sh.caption}</span>
+                                  </span>
+                                  <span className={styles.shotImg}>
+                                    <span>{labels.shotSoon}</span>
+                                  </span>
+                                </div>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   </div>
                 </motion.section>
@@ -228,6 +297,38 @@ export default function CaseSheetModal({ sheet, layoutId, labels, onClose }: Pro
               </motion.footer>
             </div>
           </motion.div>
+
+          <AnimatePresence>
+            {zoom !== null && sheet.shots[zoom]?.src && (
+              <motion.div
+                key="zoom"
+                className={styles.zoom}
+                onClick={() => setZoom(null)}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22 }}
+              >
+                <motion.figure
+                  className={styles.zoomFigure}
+                  initial={{ scale: 0.96, y: 12 }}
+                  animate={{ scale: 1, y: 0 }}
+                  exit={{ scale: 0.98 }}
+                  transition={{ duration: 0.35, ease: EASE }}
+                >
+                  <Image
+                    src={sheet.shots[zoom].src!}
+                    alt={sheet.shots[zoom].alt}
+                    width={sheet.shots[zoom].width}
+                    height={sheet.shots[zoom].height}
+                    sizes="92vw"
+                    className={styles.zoomImg}
+                  />
+                  <figcaption>{sheet.shots[zoom].caption}</figcaption>
+                </motion.figure>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       )}
     </AnimatePresence>,

@@ -1,0 +1,238 @@
+import type { Locale } from "@/i18n/config";
+
+type Loc = Record<Locale, string>;
+
+const l = (ru: string, en: string, uk: string): Loc => ({ ru, en, uk });
+const same = (v: string): Loc => ({ ru: v, en: v, uk: v });
+
+/** A picture for the sheet's gallery: a site, an ad account, a cabinet. */
+export type CaseShot = {
+  src: string;
+  width: number;
+  height: number;
+  /** Short line under the thumbnail, e.g. the host or the tool. */
+  caption: Loc;
+  alt: Loc;
+};
+
+/**
+ * What the opened case shows beyond the card: short "what we did" steps,
+ * the figures and the screenshots. Written per case so the sheet reads as
+ * a tight story instead of the long case-page paragraphs. Anything left
+ * out falls back to the case file (see `sheetFromCase`).
+ */
+export type CaseSheetCopy = {
+  steps?: Loc[];
+  metrics?: { value: Loc; label: Loc }[];
+  shots?: CaseShot[];
+  stack?: string[];
+};
+
+export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
+  elitecarmats: {
+    steps: [
+      l(
+        "Убедили делать магазин, а не лендинг: каждый коврик режется под конкретную машину, и покупателю нужно найти свою.",
+        "Talked the owner into a store instead of a landing page: every mat is cut for one car, and buyers need to find theirs.",
+        "Переконали робити магазин, а не лендинг: кожен килимок ріжеться під конкретну машину, і покупцю треба знайти свою.",
+      ),
+      l(
+        "Бренд из узора сот с самих ковриков: логотип, сайт и соцсети в чёрном и золотом. Утвердили с первого показа.",
+        "A brand built on the honeycomb pattern of the mats: logo, site and social in black and gold. Approved at first sight.",
+        "Бренд із візерунка сот із самих килимків: логотип, сайт і соцмережі в чорному й золотому. Затвердили з першого показу.",
+      ),
+      l(
+        "Магазин примерно за месяц: карточка под каждую из 1 360 моделей, конфигуратор, оплата и панель владельца.",
+        "The store in about a month: a page for each of 1,360 models, a configurator, checkout and an owner panel.",
+        "Магазин приблизно за місяць: картка під кожну з 1 360 моделей, конфігуратор, оплата й панель власника.",
+      ),
+      l(
+        "Instagram и Facebook с нуля и магазин в Instagram, чтобы рекламе было куда вести.",
+        "Instagram and Facebook from scratch, plus an Instagram shop, so the ads had somewhere to land.",
+        "Instagram і Facebook з нуля та магазин в Instagram, щоб рекламі було куди вести.",
+      ),
+      l(
+        "Реклама в Meta на два сценария: американцы покупают на сайте, украино- и русскоязычные клиенты пишут в директ.",
+        "Meta ads split into two paths: Americans buy on the site, Ukrainian- and Russian-speaking buyers message the shop.",
+        "Реклама в Meta на два сценарії: американці купують на сайті, україно- й російськомовні клієнти пишуть у директ.",
+      ),
+      l(
+        "Скрипт продаж для двух менеджеров и регулярный разбор их диалогов: ищем, где сделки застревают.",
+        "A sales script for the two managers and regular reviews of their chats, to find where deals get stuck.",
+        "Скрипт продажів для двох менеджерів і регулярний розбір їхніх діалогів: шукаємо, де угоди застрягають.",
+      ),
+    ],
+    shots: [
+      {
+        src: "/cases/elitecarmats/site-hero.webp",
+        width: 1800,
+        height: 1117,
+        caption: same("elitecarmats.us"),
+        alt: l(
+          "Главная страница магазина Elite Car Mats",
+          "Elite Car Mats store home page",
+          "Головна сторінка магазину Elite Car Mats",
+        ),
+      },
+      {
+        src: "/cases/elitecarmats/meta-ads.webp",
+        width: 1200,
+        height: 484,
+        caption: l("Кабинет Meta Ads", "Meta Ads Manager", "Кабінет Meta Ads"),
+        alt: l("Кампании в Meta Ads Manager", "Campaigns in Meta Ads Manager", "Кампанії в Meta Ads Manager"),
+      },
+    ],
+  },
+
+  lantana: {
+    steps: [
+      l(
+        "Рекламу отложили: бюджет минимальный, поэтому сначала сделали так, чтобы мастерскую находили сами.",
+        "Ads went on hold: the budget was minimal, so first we made the shop findable on its own.",
+        "Рекламу відклали: бюджет мінімальний, тому спершу зробили так, щоб майстерню знаходили самі.",
+      ),
+      l(
+        "Сделали сайт, подключили домен и разогнали его до 99 баллов в Lighthouse.",
+        "Built the site, connected the domain and pushed it to 99 in Lighthouse.",
+        "Зробили сайт, підключили домен і розігнали його до 99 балів у Lighthouse.",
+      ),
+      l(
+        "Отдельная страница под каждую услугу и город: 18 страниц вместо одной.",
+        "A separate page for every service and city: 18 pages instead of one.",
+        "Окрема сторінка під кожну послугу й місто: 18 сторінок замість однієї.",
+      ),
+      l(
+        "8 статей от имени владельца на вопросы, которые люди задают в Google.",
+        "8 articles in the owner's name, answering what people ask Google.",
+        "8 статей від імені власника на питання, які люди ставлять у Google.",
+      ),
+      l(
+        "Привязали карточку Google к сайту, расширили зону с одного города до 15 и описали все 12 услуг.",
+        "Linked the Google profile to the site, widened the area from one city to 15 and described all 12 services.",
+        "Прив'язали картку Google до сайту, розширили зону з одного міста до 15 і описали всі 12 послуг.",
+      ),
+    ],
+    shots: [
+      {
+        src: "/cases/lantana/site-hero.webp",
+        width: 1492,
+        height: 804,
+        caption: same("lantanaupholstery.com"),
+        alt: l(
+          "Главная страница сайта Lantana Upholstery",
+          "Lantana Upholstery website home page",
+          "Головна сторінка сайту Lantana Upholstery",
+        ),
+      },
+      {
+        src: "/cases/lantana/gsc.webp",
+        width: 1400,
+        height: 580,
+        caption: same("Google Search Console"),
+        alt: l(
+          "Google Search Console: 18 кликов, 226 показов",
+          "Google Search Console: 18 clicks, 226 impressions",
+          "Google Search Console: 18 кліків, 226 показів",
+        ),
+      },
+    ],
+    stack: ["Google Business Profile", "Google Search Console", "Lighthouse"],
+  },
+
+  convioo: {
+    steps: [
+      l(
+        "Поиск компаний по нише и региону: Google Places, OpenStreetMap и Yelp в одном запуске.",
+        "Company search by niche and region: Google Places, OpenStreetMap and Yelp in one run.",
+        "Пошук компаній за нішею й регіоном: Google Places, OpenStreetMap і Yelp в одному запуску.",
+      ),
+      l(
+        "AI оценивает каждую компанию: слабый сайт, мало отзывов, нет рекламы. Чем больше пробелов, тем выше балл.",
+        "AI scores every company: weak site, few reviews, no ads. The more gaps, the higher the score.",
+        "AI оцінює кожну компанію: слабкий сайт, мало відгуків, немає реклами. Що більше прогалин, то вищий бал.",
+      ),
+      l(
+        "Для каждого лида ищем человека, который принимает решения: на сайте, в Apollo для США и в реестре для Украины.",
+        "For every lead we look for the decision maker: on the site, in Apollo for the US and in the registry for Ukraine.",
+        "Для кожного ліда шукаємо людину, яка ухвалює рішення: на сайті, в Apollo для США і в реєстрі для України.",
+      ),
+      l(
+        "База и CRM: воронка, задачи, заметки и права доступа для шести ролей в команде.",
+        "Base and CRM: pipeline, tasks, notes and access rights for six team roles.",
+        "База й CRM: воронка, задачі, нотатки та права доступу для шести ролей у команді.",
+      ),
+      l(
+        "Кабинет продажника: очередь звонков, звонок в один клик, AI расшифровывает разговор и предлагает следующий шаг.",
+        "A rep cabinet: call queue, one-click calls, and AI transcribes the talk and suggests the next step.",
+        "Кабінет продажника: черга дзвінків, дзвінок в один клік, AI розшифровує розмову й пропонує наступний крок.",
+      ),
+      l(
+        "Henry, встроенный AI-ассистент: помогает с поиском и пишет письма от имени менеджера.",
+        "Henry, the built-in AI assistant: helps with search and writes emails for the rep.",
+        "Henry, вбудований AI-асистент: допомагає з пошуком і пише листи від імені менеджера.",
+      ),
+    ],
+    metrics: [
+      { value: same("3"), label: l("источника компаний в одном поиске", "company sources in one search", "джерела компаній в одному пошуку") },
+      { value: same("2"), label: l("рынка: США и Украина", "markets: the US and Ukraine", "ринки: США та Україна") },
+      { value: same("6"), label: l("ролей доступа в команде", "team access roles", "ролей доступу в команді") },
+      { value: l("10 сек", "10 sec", "10 сек"), label: l("и дольше: разговор расшифровывается сам", "or longer: the call is transcribed itself", "і довше: розмова розшифровується сама") },
+    ],
+    stack: ["Next.js", "Python / FastAPI", "PostgreSQL", "Claude", "Google Places API", "Redis / arq", "Railway", "Vercel"],
+  },
+
+  "passenger-transport": {
+    steps: [
+      l(
+        "2020–2021: реклама в Meta для четырёх перевозчиков. Рейсы из Украины по всей Европе и обратно.",
+        "2020–2021: Meta ads for four carriers running buses from Ukraine across Europe and back.",
+        "2020–2021: реклама в Meta для чотирьох перевізників. Рейси з України по всій Європі й назад.",
+      ),
+      l(
+        "Шаблонные креативы пролистывали, поэтому делали свои, отдельно под каждую группу пассажиров.",
+        "Template creatives got scrolled past, so we made our own, one set per passenger group.",
+        "Шаблонні креативи гортали, тому робили власні, окремо під кожну групу пасажирів.",
+      ),
+      l(
+        "Показывали рекламу там, где человеку удобно увидеть предложение о поездке.",
+        "Showed the ads where each group was comfortable seeing a trip offer.",
+        "Показували рекламу там, де людині зручно побачити пропозицію поїздки.",
+      ),
+      l(
+        "Упаковали профиль перевозчика так, чтобы бронь оставляли прямо в нём.",
+        "Set up each carrier's profile so people could book right inside it.",
+        "Упакували профіль перевізника так, щоб бронювання залишали прямо в ньому.",
+      ),
+    ],
+  },
+
+  bukovel: {
+    steps: [
+      l(
+        "Зима 2020–2021: два клиента в Буковеле, частная база шале и горный курорт.",
+        "Winter 2020–2021: two clients in Bukovel, a private chalet base and a mountain resort.",
+        "Зима 2020–2021: два клієнти в Буковелі, приватна база шале й гірський курорт.",
+      ),
+      l(
+        "Сезонные кампании в Meta под короткое окно: люди бронируют за несколько недель до поездки.",
+        "Seasonal Meta campaigns for a short window: people book a few weeks before the trip.",
+        "Сезонні кампанії в Meta під коротке вікно: люди бронюють за кілька тижнів до поїздки.",
+      ),
+      l(
+        "Креативы собирали сами из фото и видео курортов, без шаблонов.",
+        "Built the creatives ourselves from the resorts' photos and videos, no templates.",
+        "Креативи збирали самі з фото й відео курортів, без шаблонів.",
+      ),
+      l(
+        "Аудитории строили под тех, кто как раз планирует зимний отдых.",
+        "Built audiences around people planning a winter break right then.",
+        "Аудиторії будували під тих, хто якраз планує зимовий відпочинок.",
+      ),
+    ],
+    metrics: [
+      { value: same("2"), label: l("клиента в Буковеле", "clients in Bukovel", "клієнти в Буковелі") },
+      { value: same("1"), label: l("канал: Meta Ads", "channel: Meta Ads", "канал: Meta Ads") },
+      { value: same("2020–21"), label: l("зимний сезон", "winter season", "зимовий сезон") },
+    ],
+  },
+};

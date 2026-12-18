@@ -212,12 +212,179 @@
   color: var(--white);
 }
 
-/* ── Video review ─────────────────────────────────────────── */
-.video {
+/* ── Review + screenshots ─────────────────────────────────── */
+.proof {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 18px;
+}
+
+.proofSide {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.shots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.shot {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--black);
+  cursor: zoom-in;
+  transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shot:hover,
+.shot:focus-visible {
+  border-color: var(--line-hi);
+  transform: translateY(-2px);
+}
+
+.shotBar {
+  display: flex;
   align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.shotBar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.22);
+}
+
+.shotBar span {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shotImg {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.shotImg img {
+  object-fit: cover;
+  object-position: left top;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shot:hover .shotImg img {
+  transform: scale(1.03);
+}
+
+.shotZoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--black);
+  background: var(--white);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.shot:hover .shotZoom,
+.shot:focus-visible .shotZoom {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .shotZoom {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.shotEmpty {
+  cursor: default;
+  border-style: dashed;
+}
+
+.shotEmpty .shotImg {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  background:
+    radial-gradient(70% 60% at 50% 40%, rgba(var(--accent-rgb), 0.07), transparent 70%),
+    var(--black);
+}
+
+/* Full-size screenshot over the sheet. */
+.zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(4, 5, 9, 0.94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: zoom-out;
+}
+
+.zoomFigure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: min(1400px, 100%);
+}
+
+.zoomImg {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 82vh;
+  max-height: 82dvh;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+}
+
+.zoomFigure figcaption {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
 }
 
 .videoFrame {
@@ -510,9 +677,27 @@
     padding: 34px 40px 38px;
     gap: 28px;
   }
-  .video {
-    grid-template-columns: 260px 1fr;
+  .proof[data-video] {
+    grid-template-columns: 240px 1fr;
     gap: 32px;
+    align-items: start;
+  }
+  .shots {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .proof[data-video] > .videoFrame {
+    position: sticky;
+    top: 0;
+  }
+  .proof[data-video] .shots[data-count="3"] li:first-child {
+    grid-column: 1 / -1;
+  }
+  .proof:not([data-video]) .shots[data-count="3"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .zoom {
+    padding: 40px;
   }
   .flow {
     grid-template-columns: 1fr auto 1fr auto 1fr;
@@ -528,7 +713,9 @@
     font-size: 22px;
   }
   .metrics {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
   }
   .foot {
     flex-direction: row;
@@ -537,7 +724,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .close:hover,
-  .close:focus-visible {
+  .close:focus-visible,
+  .shot:hover,
+  .shot:focus-visible,
+  .shot:hover .shotImg img {
     transform: none;
   }
 }

@@ -137,6 +137,10 @@ export default function Cases({ titleAs: Title = "h2" }: Props) {
           outcome: t.casesOutcome,
           video: t.caseSheetVideo,
           videoSoon: t.caseSheetVideoSoon,
+          reviewShots: t.caseSheetReviewShots,
+          shots: t.caseSheetShots,
+          shotSoon: t.caseSheetShotSoon,
+          zoom: t.caseSheetZoom,
         }}
       />
     </section>

@@ -6,6 +6,7 @@ import {
   type Region,
 } from "@/data/cases";
 import type { CaseCardCopy } from "@/data/caseCards";
+import { CASE_SHEETS } from "@/data/caseSheetCopy";
 
 type Loc = Record<Locale, string>;
 
@@ -33,6 +34,9 @@ export type CaseSheet = {
   /** "What we did", in order (at most six). */
   steps: string[];
   stack: string[];
+  /** Gallery next to the review: site, ad account, cabinet. No `src` =
+   *  a reserved slot (demo only). */
+  shots: { src?: string; width: number; height: number; caption: string; alt: string }[];
   /** Full case page; absent for the demo case. */
   href?: string;
   demo?: boolean;
@@ -48,13 +52,16 @@ export function sheetFromCase(
   href: string,
 ): CaseSheet {
   const s = item.study;
+  const extra = CASE_SHEETS[item.id] ?? {};
   // Headline stats are short figures; showcase details can be compound
   // ("65 · $12,190"), so they are the fallback.
   const metrics =
+    extra.metrics?.map((m) => ({ value: m.value[locale], label: m.label[locale] })) ??
     s.stats?.map((st) => ({ value: st.value, label: st.label[locale] })) ??
     s.showcase?.details.map((f) => ({ value: f.value[locale], label: f.label[locale] })) ??
     [];
   const steps =
+    extra.steps?.map((x) => x[locale]) ??
     s.deliverables?.items.map((x) => x[locale]) ??
     s.features?.map((f) => f.text[locale]) ??
     s.showcase?.story.paragraphs.map((p) => p[locale]) ??
@@ -83,7 +90,14 @@ export function sheetFromCase(
     regionLabel: REGION_LABELS[item.region][locale],
     metrics: metrics.slice(0, MAX_METRICS),
     steps: steps.slice(0, MAX_STEPS),
-    stack: s.stack ?? [],
+    stack: extra.stack ?? s.stack ?? [],
+    shots: (extra.shots ?? []).map((sh) => ({
+      src: sh.src,
+      width: sh.width,
+      height: sh.height,
+      caption: sh.caption[locale],
+      alt: sh.alt[locale],
+    })),
     href,
   };
 }
@@ -154,6 +168,11 @@ const DEMO = {
     ),
   ],
   stack: ["Meta Ads", "Claude", "WhatsApp", "Calendly", "HubSpot", "Make.com"],
+  shots: [
+    l("Сайт клиники", "Clinic website", "Сайт клініки"),
+    l("Кабинет Meta Ads", "Meta Ads Manager", "Кабінет Meta Ads"),
+    l("Диалог с ботом", "Bot conversation", "Діалог із ботом"),
+  ],
 };
 
 export function demoSheet(locale: Locale): CaseSheet {
@@ -172,6 +191,12 @@ export function demoSheet(locale: Locale): CaseSheet {
     metrics: DEMO.metrics.map((m) => ({ value: m.value[locale], label: m.label[locale] })),
     steps: DEMO.steps.map((s) => s[locale]),
     stack: DEMO.stack,
+    shots: DEMO.shots.map((c) => ({
+      width: 1600,
+      height: 1000,
+      caption: c[locale],
+      alt: c[locale],
+    })),
     demo: true,
   };
 }
