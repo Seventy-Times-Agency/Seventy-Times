@@ -491,9 +491,9 @@ than adding a new `max-width` block.
 - **Language switch is a full page load**: the locale param is in the root
   layout. `i18n/localeSwitch.ts` stores the on-screen section and restores it
   from an inline script at the end of `<body>`, before hydration.
-- **Case cards are anonymous**: the shelf reads `data/caseCards.ts` (niche, no
-  client name). A new case needs an entry there to show on the shelf; client
-  names and sourced figures stay on the case page.
+- **Case cards carry the brand**: the shelf reads `data/caseCards.ts`; `title`
+  is the client's brand (Elite Car Mats, Lantana Upholstery), `kind` holds the
+  niche and the work. A new case needs an entry there to show on the shelf.
 - **Moved landing anchors**: `#process`, `#comparison`, `#chat`, `#faq` redirect
   to their pages (`LegacyAnchors`), so old shared links and ads keep working.
 - **Chat nudge** (proactive teaser bubble) shows once per browser session

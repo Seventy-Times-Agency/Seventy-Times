@@ -52,14 +52,14 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
         "Meta Pixel, Google-тег, SEO й каталоги товарів у Google та Meta. Замовлення приходять із Google Shopping і пошуку, а не лише з реклами.",
       ),
       l(
-        "Реклама в Meta: 1 841 диалог, в среднем по $3,2, примерно каждый семнадцатый закончился покупкой. Американцы покупают на сайте, украино- и русскоязычные клиенты пишут в директ, поэтому кампании разделили.",
-        "Meta ads: 1,841 conversations at about $3.20 each, roughly one in seventeen ending in a purchase. Americans buy on the site and Ukrainian- and Russian-speaking buyers message the shop, so the campaigns are split.",
-        "Реклама в Meta: 1 841 діалог, у середньому по $3,2, приблизно кожен сімнадцятий закінчився покупкою. Американці купують на сайті, україно- й російськомовні клієнти пишуть у директ, тому кампанії розділили.",
+        "Запустили рекламу в Meta, лид в среднем обходился в $3,2. Американцы покупают на сайте, а украино- и русскоязычные клиенты пишут в директ, поэтому кампании разделили.",
+        "Launched Meta ads at about $3.20 per lead. Americans buy on the site, while Ukrainian- and Russian-speaking buyers message the shop, so the campaigns are split.",
+        "Запустили рекламу в Meta, лід у середньому коштував $3,2. Американці купують на сайті, а україно- й російськомовні клієнти пишуть у директ, тому кампанії розділили.",
       ),
       l(
-        "Магазин на Etsy как ещё один канал продаж: в первый же месяц 3 заказа на $600.",
-        "An Etsy shop as one more sales channel: 3 orders for $600 in its first month.",
-        "Магазин на Etsy як ще один канал продажів: уже в перший місяць 3 замовлення на $600.",
+        "Открыли магазин на Etsy как ещё один канал, заказы там пошли уже в первый месяц.",
+        "Opened an Etsy shop as one more channel, and orders came in from its first month.",
+        "Відкрили магазин на Etsy як ще один канал, замовлення там пішли вже в перший місяць.",
       ),
       l(
         "Первые заказы, примерно на $3 000, пришли с рекламы ещё до того, как их начали вносить в CRM. Они учтены в общей выручке.",
@@ -70,23 +70,19 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
     metrics: [
       {
         value: same("146+"),
-        label: l("заказов с лета 2026: директ, сайт и Etsy", "orders since summer 2026: DMs, site and Etsy", "замовлень з літа 2026: директ, сайт і Etsy"),
+        label: l("заказов с лета 2026", "orders since summer 2026", "замовлень з літа 2026"),
       },
       {
         value: l("~$30.9K", "~$30.9K", "~$30.9K"),
-        label: l("выручки: директ, сайт, Etsy и первые заказы", "revenue: DMs, site, Etsy and the first orders", "виручки: директ, сайт, Etsy і перші замовлення"),
+        label: l("выручки со всех каналов", "revenue across all channels", "виручки з усіх каналів"),
       },
       {
         value: l("×5,2", "5.2×", "×5,2"),
-        label: l("выручка ко всему бюджету Meta ($5.9K)", "revenue to the whole Meta budget ($5.9K)", "виручка до всього бюджету Meta ($5.9K)"),
+        label: l("ROAS: выручка к рекламному бюджету", "ROAS: revenue to ad spend", "ROAS: виручка до рекламного бюджету"),
       },
       {
-        value: l("1 841", "1,841", "1 841"),
-        label: l("диалог из рекламы в среднем по $3,2", "ad conversations at about $3.20 each", "діалог із реклами в середньому по $3,2"),
-      },
-      {
-        value: same("$600"),
-        label: l("3 заказа на Etsy в первый месяц", "3 Etsy orders in the first month", "3 замовлення на Etsy в перший місяць"),
+        value: l("~$3,2", "~$3.20", "~$3,2"),
+        label: l("за лид из рекламы в Meta", "per lead from Meta ads", "за лід із реклами в Meta"),
       },
     ],
     shots: [
@@ -123,17 +119,6 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
           "Конфігуратор: червоний килимок із жовтим кантом",
         ),
       },
-      {
-        src: "/cases/elitecarmats/meta-ads-total.webp",
-        width: 1504,
-        height: 470,
-        caption: l("Кабинет Meta Ads", "Meta Ads Manager", "Кабінет Meta Ads"),
-        alt: l(
-          "Кампании в Meta Ads Manager: начатые диалоги и расход",
-          "Meta Ads Manager campaigns: conversations started and spend",
-          "Кампанії в Meta Ads Manager: розпочаті діалоги й витрати",
-        ),
-      },
     ],
     stack: [
       "Next.js",
@@ -153,30 +138,57 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
   lantana: {
     steps: [
       l(
-        "Рекламу отложили: бюджет минимальный, поэтому сначала сделали так, чтобы мастерскую находили сами.",
-        "Ads went on hold: the budget was minimal, so first we made the shop findable on its own.",
-        "Рекламу відклали: бюджет мінімальний, тому спершу зробили так, щоб майстерню знаходили самі.",
+        "Дима давно занимается перетяжкой, но клиенты приходили только по рекомендациям. Ни сайта, ни карточки в Google у него не было.",
+        "Dima has done upholstery for years, but clients only came through referrals. He had no website and no Google profile.",
+        "Діма давно займається перетяжкою, але клієнти приходили лише за рекомендаціями. Ні сайту, ні картки в Google у нього не було.",
       ),
       l(
-        "Сделали сайт, подключили домен и разогнали его до 99 баллов в Lighthouse.",
-        "Built the site, connected the domain and pushed it to 99 in Lighthouse.",
-        "Зробили сайт, підключили домен і розігнали його до 99 балів у Lighthouse.",
+        "На консультации мы отговорили его от рекламы. Средний заказ у него $4–5K, а сам он берёт 2–3 заказа в месяц. Ему нужны не сотни заявок, а стабильный поток из поиска.",
+        "On the consultation we talked him out of ads. His average job is $4–5K and he takes 2–3 a month himself. He needs a steady flow from search, not hundreds of leads.",
+        "На консультації ми відмовили його від реклами. Середнє замовлення в нього $4–5K, а сам він бере 2–3 замовлення на місяць. Йому потрібні не сотні заявок, а стабільний потік із пошуку.",
       ),
       l(
-        "Отдельная страница под каждую услугу и город: 18 страниц вместо одной.",
-        "A separate page for every service and city: 18 pages instead of one.",
-        "Окрема сторінка під кожну послугу й місто: 18 сторінок замість однієї.",
+        "Сделали быстрый сайт: 99 из 100 в Lighthouse.",
+        "Built a fast site: 99 out of 100 in Lighthouse.",
+        "Зробили швидкий сайт: 99 зі 100 у Lighthouse.",
       ),
       l(
-        "8 статей от имени владельца на вопросы, которые люди задают в Google.",
-        "8 articles in the owner's name, answering what people ask Google.",
-        "8 статей від імені власника на питання, які люди ставлять у Google.",
+        "Под каждую услугу и каждый город своя страница, всего 18. Плюс 8 статей от имени Димы на вопросы, которые люди гуглят перед перетяжкой.",
+        "Every service and every city got its own page, 18 in total. Plus 8 articles in Dima's name on what people google before reupholstering.",
+        "Під кожну послугу й кожне місто своя сторінка, усього 18. Плюс 8 статей від імені Діми на питання, які люди гуглять перед перетяжкою.",
       ),
       l(
-        "Привязали карточку Google к сайту, расширили зону с одного города до 15 и описали все 12 услуг.",
-        "Linked the Google profile to the site, widened the area from one city to 15 and described all 12 services.",
-        "Прив'язали картку Google до сайту, розширили зону з одного міста до 15 і описали всі 12 послуг.",
+        "Привели в порядок карточку в Google: связали с сайтом, расширили зону обслуживания с одного города до 15 и расписали все 12 услуг.",
+        "Sorted out the Google profile: linked it to the site, widened the service area from one city to 15 and listed all 12 services.",
+        "Впорядкували картку в Google: зв'язали із сайтом, розширили зону обслуговування з одного міста до 15 і розписали всі 12 послуг.",
       ),
+      l(
+        "Сейчас у Димы работы на два месяца вперёд. Рекламу подключим, когда он захочет расти.",
+        "Dima is now booked two months ahead. We'll add ads when he wants to grow.",
+        "Зараз у Діми роботи на два місяці вперед. Рекламу підключимо, коли він захоче рости.",
+      ),
+    ],
+    metrics: [
+      {
+        value: l("Топ-1", "Top 1", "Топ-1"),
+        label: l("в Google Картах по «upholstery Lantana FL»", "in Google Maps for “upholstery Lantana FL”", "у Google Картах за «upholstery Lantana FL»"),
+      },
+      {
+        value: l("Топ-2", "Top 2", "Топ-2"),
+        label: l("в органическом поиске по тому же запросу", "in organic search for the same query", "в органічному пошуку за тим самим запитом"),
+      },
+      {
+        value: l("+1\u00a0500%", "+1,500%", "+1\u00a0500%"),
+        label: l("взаимодействий с карточкой в Google за год", "Google profile interactions, year over year", "взаємодій з карткою в Google за рік"),
+      },
+      {
+        value: same("99/100"),
+        label: l("скорость сайта в Lighthouse", "site speed in Lighthouse", "швидкість сайту в Lighthouse"),
+      },
+      {
+        value: l("2 мес.", "2 mo", "2 міс."),
+        label: l("загрузки вперёд без рекламы", "booked ahead, no ads", "завантаження наперед без реклами"),
+      },
     ],
     shots: [
       {
@@ -188,6 +200,28 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
           "Главная страница сайта Lantana Upholstery",
           "Lantana Upholstery website home page",
           "Головна сторінка сайту Lantana Upholstery",
+        ),
+      },
+      {
+        src: "/cases/lantana/gbp-interactions.webp",
+        width: 2272,
+        height: 786,
+        caption: l("Карточка Google: ноябрь 2026", "Google profile: November 2026", "Картка Google: листопад 2026"),
+        alt: l(
+          "Google Business Profile: 16 действий с карточкой, +1500% к ноябрю 2025",
+          "Google Business Profile: 16 profile interactions, +1,500% vs November 2025",
+          "Google Business Profile: 16 дій з карткою, +1500% до листопада 2025",
+        ),
+      },
+      {
+        src: "/cases/lantana/gbp-site-clicks.webp",
+        width: 2268,
+        height: 590,
+        caption: l("Переходы на сайт из карточки Google", "Website visits from the Google profile", "Переходи на сайт із картки Google"),
+        alt: l(
+          "График переходов на сайт из карточки Google: от нуля до 13 в ноябре 2026",
+          "Chart of website visits from the Google profile: from zero to 13 in November 2026",
+          "Графік переходів на сайт із картки Google: від нуля до 13 у листопаді 2026",
         ),
       },
       {

@@ -1,13 +1,13 @@
 import { u, type CaseItem } from "./types";
 
-// FLAGSHIP case — a live project, still in progress. Every number below
+// FLAGSHIP case — a live project in production. Every number below
 // has a source and a period (19.07–15.10.2026): orders and revenue from
 // the store admin + the client's CRM (paid orders only, cancellations
 // excluded), spend and conversations from Meta Ads Manager. Revenue is
 // gross order value, not profit. Buyer names are never published.
 export const eliteCarMats: CaseItem = {
     id: "elitecarmats",
-    status: "progress",
+    status: "live",
     region: "usa",
     url: "https://elitecarmats.us",
     study: {
@@ -42,9 +42,9 @@ export const eliteCarMats: CaseItem = {
         uk: "З нуля до 86 замовлень і $16 188 виручки",
       },
       meta: {
-        en: "USA · Apr–Oct 2026 · store, brand, ads, sales script · in progress",
-        ru: "США · апр–окт 2026 · магазин, бренд, реклама, скрипт продаж · в работе",
-        uk: "США · квіт–жовт 2026 · магазин, бренд, реклама, скрипт продажів · у роботі",
+        en: "USA · Apr–Oct 2026 · store, brand, ads, sales script",
+        ru: "США · апр–окт 2026 · магазин, бренд, реклама, скрипт продаж",
+        uk: "США · квіт–жовт 2026 · магазин, бренд, реклама, скрипт продажів",
       },
       niche: {
         en: "Auto · E-commerce · USA",
