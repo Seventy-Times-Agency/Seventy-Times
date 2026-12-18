@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
-import VanessaMark from "@/components/ui/VanessaMark";
+import VanessaAvatar from "@/components/ui/VanessaAvatar";
 import { AnimatePresence, motion } from "framer-motion";
 import { useT } from "@/i18n/context";
 import { track } from "@/lib/analytics";
@@ -39,6 +39,11 @@ function getSessionId(): string {
 export default function ChatWidget() {
   const { t, locale } = useT();
   const [open, setOpen] = useState(false);
+  // Counts chat openings so the avatar nods each time the panel opens.
+  const [opens, setOpens] = useState(0);
+  useEffect(() => {
+    if (open) setOpens((n) => n + 1);
+  }, [open]);
   const [messages, setMessages] = useState<Message[]>([
     { role: "assistant", content: t.chatGreeting },
   ]);
@@ -340,7 +345,7 @@ export default function ChatWidget() {
           >
             <div className={styles.header}>
               <div className={styles.avatar}>
-                <VanessaMark title={t.chatAlt} />
+                <VanessaAvatar title={t.chatAlt} />
               </div>
               <div className={styles.meta}>
                 <span className={styles.name}>{t.chatName}</span>
@@ -501,7 +506,12 @@ export default function ChatWidget() {
         aria-label={open ? t.chatClose : t.chatOpen}
         type="button"
       >
-        <VanessaMark className={styles.toggleImg} />
+        <VanessaAvatar
+          className={styles.toggleImg}
+          animated
+          paused={open}
+          nodKey={opens}
+        />
         <span className={styles.toggleDot} />
       </button>
     </div>

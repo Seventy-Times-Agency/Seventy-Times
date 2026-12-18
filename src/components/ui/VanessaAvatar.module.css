@@ -1,0 +1,83 @@
+.avatar {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.avatar img,
+.avatar video,
+.breath {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.live {
+  transition: transform 0.3s ease-in-out;
+}
+
+.breath {
+  transform-origin: 50% 100%;
+  animation: breath 5s ease-in-out infinite;
+}
+
+.smile {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.avatar video {
+  opacity: 0;
+}
+
+.avatar video.on {
+  opacity: 1;
+}
+
+/* Hover on the chat button: a smile and a small head tilt. */
+@media (hover: hover) {
+  :global(button):hover > .live {
+    transform: rotate(-4deg);
+  }
+  :global(button):hover > .live .smile {
+    opacity: 1;
+  }
+}
+
+.nod {
+  animation: nod 0.5s ease-in-out;
+}
+
+@keyframes breath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+
+@keyframes nod {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(6%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breath,
+  .nod {
+    animation: none;
+  }
+  .live {
+    transition: none;
+    transform: none !important;
+  }
+  .smile {
+    opacity: 0 !important;
+  }
+  .avatar video {
+    display: none;
+  }
+}
