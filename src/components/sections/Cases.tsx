@@ -47,7 +47,6 @@ export default function Cases({ titleAs: Title = "h2" }: Props) {
     status: statusLabel[sheet.status],
     problem: t.casesProblem,
     solution: t.casesSolution,
-    outcome: t.casesOutcome,
     open: t.casesOpen,
     demo: t.casesDemo,
     video: t.casesVideo,
