@@ -67,6 +67,13 @@ const nextConfig = {
   // The paid audit offer was retired; keep old ad links alive.
   async redirects() {
     return [
+      // Per-case pages were retired: a case now lives only on the shelf
+      // (card + opened sheet). Old links and indexed URLs land on /cases.
+      {
+        source: "/:locale(en|ru|uk|ua)/cases/:slug",
+        destination: "/:locale/cases",
+        permanent: true,
+      },
       {
         source: "/:locale(en|ru|uk|ua)/go/audit",
         destination: "/:locale/go/brief",
