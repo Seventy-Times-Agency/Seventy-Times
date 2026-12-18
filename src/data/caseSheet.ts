@@ -29,7 +29,7 @@ export type CaseSheet = {
   status: CaseStatus;
   region: Region;
   regionLabel: string;
-  /** Figures for the sheet's result grid (at most four). */
+  /** Figures for the sheet's result grid (at most five). */
   metrics: { value: string; label: string }[];
   /** "What we did", in order (at most six). */
   steps: string[];
@@ -44,7 +44,7 @@ export type CaseSheet = {
   demo?: boolean;
 };
 
-const MAX_METRICS = 4;
+const MAX_METRICS = 5;
 const MAX_STEPS = 6;
 
 export function sheetFromCase(

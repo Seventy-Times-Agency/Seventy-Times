@@ -42,16 +42,16 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       uk: "Усе під ключ: магазин із конфігуратором, адмінка з аналітикою, оплата, каталоги в Google і Meta, SEO та реклама.",
     },
     outcome: {
-      ru: "Продажи идут каждый месяц: больше 140 заказов с лета, директ и сайт продают вместе.",
-      en: "Sales come in every month: over 140 orders since summer, with DMs and the site selling side by side.",
-      uk: "Продажі йдуть щомісяця: понад 140 замовлень з літа, директ і сайт продають разом.",
+      ru: "Продажи идут каждый месяц: больше 140 заказов с лета, директ, сайт и Etsy продают вместе.",
+      en: "Sales come in every month: over 140 orders since summer, with DMs, the site and Etsy selling side by side.",
+      uk: "Продажі йдуть щомісяця: понад 140 замовлень з літа, директ, сайт і Etsy продають разом.",
     },
     result: {
-      value: { ru: "143", en: "143", uk: "143" },
+      value: { ru: "146", en: "146", uk: "146" },
       label: {
-        ru: "заказа с июля по декабрь 2026",
+        ru: "заказов с июля по декабрь 2026",
         en: "orders from July to December 2026",
-        uk: "замовлення з липня по грудень 2026",
+        uk: "замовлень з липня по грудень 2026",
       },
     },
   },

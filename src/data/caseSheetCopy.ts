@@ -57,15 +57,15 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
         "Реклама в Meta: 1 841 діалог, у середньому по $3,2. Американці купують на сайті, україно- й російськомовні клієнти пишуть у директ, тому кампанії розділили.",
       ),
       l(
-        "Магазин на Etsy как ещё один канал продаж, только что запустили.",
-        "An Etsy shop as one more sales channel, just launched.",
-        "Магазин на Etsy як ще один канал продажів, щойно запустили.",
+        "Магазин на Etsy как ещё один канал продаж: в первый же месяц 3 заказа на $600.",
+        "An Etsy shop as one more sales channel: 3 orders for $600 in its first month.",
+        "Магазин на Etsy як ще один канал продажів: уже в перший місяць 3 замовлення на $600.",
       ),
     ],
     metrics: [
       {
-        value: same("143"),
-        label: l("заказа с июля по декабрь 2026, директ и сайт", "orders from July to December 2026, DMs and site", "замовлення з липня по грудень 2026, директ і сайт"),
+        value: same("146"),
+        label: l("заказов с июля по декабрь 2026: директ, сайт и Etsy", "orders from July to December 2026: DMs, site and Etsy", "замовлень з липня по грудень 2026: директ, сайт і Etsy"),
       },
       {
         value: l("$20.4K", "$20.4K", "$20.4K"),
@@ -78,6 +78,10 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
       {
         value: same("~$191"),
         label: l("средний чек", "average order", "середній чек"),
+      },
+      {
+        value: same("$600"),
+        label: l("3 заказа на Etsy в первый месяц", "3 Etsy orders in the first month", "3 замовлення на Etsy в перший місяць"),
       },
     ],
     shots: [

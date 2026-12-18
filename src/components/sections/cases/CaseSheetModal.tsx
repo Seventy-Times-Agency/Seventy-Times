@@ -227,7 +227,7 @@ export default function CaseSheetModal({ sheet, layoutId, labels, onClose }: Pro
                                   </span>
                                   <span
                                     className={styles.shotImg}
-                                    data-wide={sh.width / sh.height > 2 ? "true" : undefined}
+                                    style={{ aspectRatio: `${sh.width} / ${sh.height}` }}
                                   >
                                     <Image
                                       src={sh.src}

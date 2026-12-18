@@ -230,9 +230,13 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
+  columns: 1;
+  column-gap: 14px;
+}
+
+.shots li {
+  break-inside: avoid;
+  margin-bottom: 14px;
 }
 
 .shot {
@@ -289,23 +293,13 @@
   display: block;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  background: var(--black);
 }
 
 .shotImg img {
-  object-fit: cover;
-  object-position: left top;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.shotImg[data-wide] {
-  display: grid;
-  place-items: center;
-  background: #fff;
-}
-
-.shotImg[data-wide] img {
+  /* The box takes the screenshot's own ratio, so nothing is cut. */
   object-fit: contain;
-  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .shot:hover .shotImg img {
@@ -694,18 +688,11 @@
     align-items: start;
   }
   .shots {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    columns: 2;
   }
   .proof[data-video] > .videoFrame {
     position: sticky;
     top: 0;
-  }
-  .proof[data-video] .shots[data-count="3"] li:first-child {
-    grid-column: 1 / -1;
-  }
-  .proof:not([data-video]) .shots[data-count="3"] {
-    grid-template-columns: repeat(3, 1fr);
   }
   .zoom {
     padding: 40px;
