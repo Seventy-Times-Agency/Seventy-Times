@@ -239,6 +239,122 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
     stack: ["Google Business Profile", "Google Search Console", "Lighthouse"],
   },
 
+  pureloom: {
+    steps: [
+      l(
+        "Орест чистит мягкую мебель сам: диваны, матрасы, кресла и ковры, в Каледонии и пригородах Рочестера. Старый сайт был почти пустой и заявок не приносил.",
+        "Orest cleans upholstery himself: couches, mattresses, chairs and rugs, in Caledonia and the Rochester suburbs. His old site was nearly empty and brought no requests.",
+        "Орест чистить м'які меблі сам: дивани, матраци, крісла й килими, у Каледонії та передмістях Рочестера. Старий сайт був майже порожній і заявок не приносив.",
+      ),
+      l(
+        "Главная сразу показывает, зачем нужна чистка. Ползунок «до и после», бак, который наполняется грязной водой, пока листаешь, и настоящие работы Ореста, без стоковых фото.",
+        "The home page shows why cleaning matters right away: a before-and-after slider, a tank that fills with dirty water as you scroll, and Orest's real jobs instead of stock photos.",
+        "Головна одразу показує, навіщо чистка: повзунок «до і після», бак, що наповнюється брудною водою, поки гортаєш, і справжні роботи Ореста замість стокових фото.",
+      ),
+      l(
+        "Цена видна ещё до звонка: клиент отмечает, что чистить, и калькулятор считает сумму. За два предмета и больше скидка ставится сама.",
+        "The price is visible before any call: the customer picks what needs cleaning and the calculator adds it up. Two items or more and the discount applies by itself.",
+        "Ціну видно ще до дзвінка: клієнт позначає, що чистити, і калькулятор рахує суму. За два предмети й більше знижка ставиться сама.",
+      ),
+      l(
+        "Заявка — короткий квиз: индекс, что чистить, фото, детали, контакт. Около минуты. Она сразу приходит Оресту в Telegram с фотографиями, копия уходит в Google Таблицу и на почту.",
+        "The request is a short quiz: ZIP, items, photos, details, contact. About a minute. It goes straight to Orest's Telegram with the photos, with a copy to a Google Sheet and email.",
+        "Заявка — короткий квіз: індекс, що чистити, фото, деталі, контакт. Близько хвилини. Вона одразу приходить Оресту в Telegram із фотографіями, копія йде в Google Таблицю та на пошту.",
+      ),
+      l(
+        "У Ореста своя админка: там все заявки, а цены, отзывы и фото работ он меняет сам. Новая цена сразу появляется на всём сайте.",
+        "Orest has his own admin panel with every request, where he edits prices, reviews and job photos himself. A new price shows up across the whole site at once.",
+        "В Ореста своя адмінка: там усі заявки, а ціни, відгуки й фото робіт він змінює сам. Нова ціна одразу з'являється на всьому сайті.",
+      ),
+      l(
+        "Под поиск сделали 67 страниц «услуга + город» по 16 городам и 15 статей. Адреса старого сайта сохранили, чтобы не потерять позиции в Google.",
+        "For search we made 67 “service + town” pages across 16 towns and 15 guides, and kept the old site's URLs so the Google rankings carry over.",
+        "Під пошук зробили 67 сторінок «послуга + місто» по 16 містах і 15 статей. Адреси старого сайту зберегли, щоб не втратити позиції в Google.",
+      ),
+      l(
+        "Подключили Meta Pixel с Conversions API и GA4. С января запускаем рекламу, тогда и добавим сюда цифры.",
+        "We connected the Meta Pixel with the Conversions API, and GA4. Ads start in January, and that's when the figures go here.",
+        "Підключили Meta Pixel із Conversions API та GA4. З січня запускаємо рекламу, тоді й додамо сюди цифри.",
+      ),
+    ],
+    metrics: [
+      {
+        value: l("~1 мин", "~1 min", "~1 хв"),
+        label: l("на заявку с фото", "to send a request with photos", "на заявку з фото"),
+      },
+      {
+        value: same("67"),
+        label: l("страниц «услуга + город»", "“service + town” pages", "сторінок «послуга + місто»"),
+      },
+      {
+        value: same("16"),
+        label: l("городов вокруг Рочестера", "towns around Rochester", "міст навколо Рочестера"),
+      },
+      {
+        value: same("15"),
+        label: l("статей под вопросы из Google", "guides on what people google", "статей під питання з Google"),
+      },
+    ],
+    shots: [
+      {
+        src: "/cases/pureloom/site-hero.webp",
+        width: 1600,
+        height: 1000,
+        caption: same("pureloomny.com"),
+        alt: l(
+          "Главная страница сайта PureLoom Cleaning",
+          "PureLoom Cleaning website home page",
+          "Головна сторінка сайту PureLoom Cleaning",
+        ),
+      },
+      {
+        src: "/cases/pureloom/calculator.webp",
+        width: 1400,
+        height: 982,
+        caption: l("Калькулятор цены", "Price calculator", "Калькулятор ціни"),
+        alt: l(
+          "Калькулятор: клиент выбирает мебель и сразу видит цену",
+          "Calculator: the customer picks the furniture and sees the price",
+          "Калькулятор: клієнт обирає меблі й одразу бачить ціну",
+        ),
+      },
+      {
+        src: "/cases/pureloom/mobile-quiz.webp",
+        width: 1200,
+        height: 1006,
+        caption: l("Телефон: главная и квиз", "Phone: home page and quiz", "Телефон: головна і квіз"),
+        alt: l(
+          "Мобильная версия: главная страница и второй шаг квиза заявки",
+          "Mobile: the home page and the second step of the quote quiz",
+          "Мобільна версія: головна сторінка і другий крок квізу заявки",
+        ),
+      },
+      {
+        src: "/cases/pureloom/real-jobs.webp",
+        width: 1400,
+        height: 2157,
+        caption: l("Настоящие работы Ореста", "Orest's real jobs", "Справжні роботи Ореста"),
+        alt: l(
+          "Блок работ: ползунок до и после и фото с выездов",
+          "Jobs block: a before-and-after slider and photos from jobs",
+          "Блок робіт: повзунок до і після та фото з виїздів",
+        ),
+      },
+      {
+        src: "/cases/pureloom/local-page.webp",
+        width: 1600,
+        height: 1000,
+        caption: l("Страница под город", "Town page", "Сторінка під місто"),
+        alt: l(
+          "Страница «Чистка диванов в Питсфорде» под локальный поиск",
+          "“Couch cleaning in Pittsford, NY” local search page",
+          "Сторінка «Чистка диванів у Пітсфорді» під локальний пошук",
+        ),
+      },
+    ],
+    stack: ["Next.js", "Telegram", "Google Sheets", "Meta Pixel", "Conversions API", "GA4"],
+  },
+
   convioo: {
     steps: [
       l(
