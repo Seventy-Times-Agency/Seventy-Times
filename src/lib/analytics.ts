@@ -38,6 +38,16 @@ const PIXEL_CUSTOM_EVENTS: Record<string, string> = {
   chat_open: "OpenChat",
 };
 
+// dataLayer event -> GA4 event name.
+const GA_EVENTS: Record<string, string> = {
+  lead_submit: "generate_lead",
+  callback_submit: "generate_lead",
+  chat_lead_captured: "generate_lead",
+  lead_form_open: "open_lead_form",
+  callback_open: "open_callback_form",
+  chat_open: "open_chat",
+};
+
 /**
  * Generate an id shared between a browser Pixel event and its server-side
  * CAPI twin (Meta dedupes on it). `crypto.randomUUID` is only available in
@@ -67,6 +77,17 @@ export function track(
   try {
     const layer = (window.dataLayer ??= []);
     layer.push({ event, ...props });
+
+    // GA4 / Google Ads via the Google tag. `gtag` exists only when a Google
+    // tag is configured (TagManager), and it obeys Consent Mode, so this is
+    // a no-op for visitors who didn't accept. Leads go out as the
+    // recommended `generate_lead` (marked as a key event in GA4 and
+    // imported into Google Ads as the conversion).
+    const g = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+    if (typeof g === "function") {
+      const ga = GA_EVENTS[event];
+      if (ga) g("event", ga, { lead_source: event, ...props });
+    }
 
     // Forward lead conversions to the Meta Pixel when it's present. Typed
     // via a local cast — `fbq` is declared globally in TagManager.tsx, and

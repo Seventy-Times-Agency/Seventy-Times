@@ -14,11 +14,14 @@
 // is set (see components/system/TagManager.tsx), so allowing the domains
 // here is harmless when the tags are absent and avoids a CSP edit later.
 //   GTM / GA4: googletagmanager.com (script) + the GA endpoints (connect)
+//   Google Ads (conversions / remarketing via the same Google tag):
+//     googleadservices.com + google.com (script), google.com /
+//     doubleclick.net (connect)
 //   Meta Pixel: connect.facebook.net (script + connect), facebook.com (img)
 const TAG_SCRIPT_SRC =
-  "https://www.googletagmanager.com https://connect.facebook.net";
+  "https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://connect.facebook.net";
 const TAG_CONNECT_SRC =
-  "https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://connect.facebook.net";
+  "https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://google.com https://*.doubleclick.net https://www.googleadservices.com https://connect.facebook.net";
 const TAG_IMG_SRC = "https://www.facebook.com";
 
 const isDev = process.env.NODE_ENV !== "production";
@@ -32,6 +35,8 @@ const CSP = [
   "font-src 'self' https://fonts.gstatic.com",
   `img-src 'self' data: blob: https: ${TAG_IMG_SRC}`,
   `connect-src 'self' https://vercel.live ${TAG_CONNECT_SRC}`,
+  // Google tag: GTM preview + Google Ads conversion/remarketing iframes.
+  "frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net https://vercel.live",
   "frame-ancestors 'none'",
   "form-action 'self'",
   "base-uri 'self'",
@@ -71,6 +76,14 @@ const nextConfig = {
     NEXT_PUBLIC_META_DOMAIN_VERIFICATION:
       process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION ||
       "haqp8kklvpyc1ccyzo7uagc99hwhd4",
+    // Google tag (GA4 "seventy-times.com" property, account Seventy Times on
+    // maksymilash.work) and the Search Console HTML-tag code: public too.
+    NEXT_PUBLIC_GTM_ID:
+      process.env.NEXT_PUBLIC_GTM_ID ||
+      (process.env.VERCEL_ENV === "production" ? "GTM-M5PSNG5V" : ""),
+    NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION:
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      "Ogp4wZj90Gze2R_WWGgx4rlFO5olnLbhmvwJ1GYzAYs",
     NEXT_PUBLIC_SHOW_DEMO_CASE:
       process.env.VERCEL_ENV === "production" ? "" : "1",
   },

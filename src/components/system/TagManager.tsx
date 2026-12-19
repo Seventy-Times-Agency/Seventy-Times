@@ -125,6 +125,9 @@ function onContactClick(e: MouseEvent): void {
         ? "whatsapp"
         : "telegram";
   window.dataLayer?.push({ event: "contact_click", channel });
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "contact", { channel });
+  }
   if (typeof window.fbq === "function") {
     window.fbq("track", "Contact", { content_category: channel });
   }
