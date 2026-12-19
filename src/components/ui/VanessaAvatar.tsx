@@ -8,8 +8,8 @@ type Props = {
   /** Spoken name; omit where the avatar sits inside a labelled button. */
   title?: string;
   /**
-   * Live avatar for the chat button: breathes, blinks every 4-6 s and
-   * waves once a minute. Without it the avatar is a still portrait.
+   * Live avatar for the chat button: blinks every 4-6 s and waves once
+   * a minute. Without it the avatar is a still portrait.
    */
   animated?: boolean;
   /** Holds the blink and the wave, e.g. while the chat panel is open. */
@@ -32,7 +32,7 @@ export default function VanessaAvatar({
   paused = false,
   nodKey,
 }: Props) {
-  const rootRef = useRef<HTMLSpanElement>(null);
+  const bodyRef = useRef<HTMLSpanElement>(null);
   const blinkRef = useRef<HTMLVideoElement>(null);
   const waveRef = useRef<HTMLVideoElement>(null);
   const busyRef = useRef<"" | "blink" | "wave">("");
@@ -50,15 +50,17 @@ export default function VanessaAvatar({
       if (!v) return;
       busyRef.current = kind;
       v.currentTime = 0;
-      v.play()
-        .then(() => v.classList.add(styles.on))
-        .catch(() => {
-          busyRef.current = "";
-        });
+      // Show the clip only once a frame is actually painted, so the
+      // static portrait underneath never flashes or pops.
+      v.onplaying = () => v.classList.add(styles.on);
       v.onended = () => {
+        // The last frame matches the still portrait: fade out softly.
         v.classList.remove(styles.on);
         busyRef.current = "";
       };
+      v.play().catch(() => {
+        busyRef.current = "";
+      });
     };
 
     let blinkTimer: number;
@@ -78,7 +80,7 @@ export default function VanessaAvatar({
   }, [animated]);
 
   useEffect(() => {
-    const el = rootRef.current;
+    const el = bodyRef.current;
     if (!animated || !nodKey || !el) return;
     el.classList.remove(styles.nod);
     void el.offsetWidth;
@@ -98,11 +100,10 @@ export default function VanessaAvatar({
 
   return (
     <span
-      ref={rootRef}
       className={`${styles.avatar} ${styles.live}${className ? ` ${className}` : ""}`}
       {...label}
     >
-      <span className={styles.breath}>
+      <span ref={bodyRef} className={styles.body}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/vanessa/avatar.webp" alt="" width={256} height={256} />
         {/* eslint-disable-next-line @next/next/no-img-element */}

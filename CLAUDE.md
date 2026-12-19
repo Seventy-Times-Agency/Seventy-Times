@@ -511,8 +511,8 @@ than adding a new `max-width` block.
   logs. Don't add a visible field named `website` without renaming the
   honeypot.
 - **Vanessa avatar** (`components/ui/VanessaAvatar.tsx`): the chat button
-  uses `animated` (breathing, blink every 4-6 s, wave clip once every 60 s,
-  smile + tilt on hover, nod when the chat opens; held while the panel is
+  uses `animated` (blink every 4-6 s, wave clip once every 60 s,
+  smile + slight drop on hover, nod when the chat opens; held while the panel is
   open, off under prefers-reduced-motion). Header and the landing band use
   the still portrait. Vanessa is an AI assistant: keep her an illustrated
   character, never a human photo (honesty principle). Source pack with poses
