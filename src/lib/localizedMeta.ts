@@ -21,6 +21,24 @@ export function languageAlternates(path: string): Record<string, string> {
   return languages;
 }
 
+/**
+ * hreflang alternates for a page that exists only in some locales (blog
+ * articles). x-default points at English when it exists, otherwise at
+ * the first listed locale.
+ */
+export function languageAlternatesFor(
+  path: string,
+  locales: readonly Locale[],
+): Record<string, string> {
+  const languages: Record<string, string> = {};
+  for (const l of locales) {
+    languages[LOCALE_LANG[l]] = `${siteConfig.url}/${l}${path}`;
+  }
+  const fallback = locales.includes(DEFAULT_LOCALE) ? DEFAULT_LOCALE : locales[0];
+  if (fallback) languages["x-default"] = `${siteConfig.url}/${fallback}${path}`;
+  return languages;
+}
+
 type LocaleMeta = {
   description: string;
   keywords: string[];

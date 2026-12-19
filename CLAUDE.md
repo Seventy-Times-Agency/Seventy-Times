@@ -62,6 +62,12 @@ src/
 │   │   │                         landings for ad traffic. Outside the nav
 │   │   │                         and the sitemap, `robots: index:false`.
 │   │   │                         Copy + prices live in data/offers.ts
+│   │   ├── locations/            /<locale>/locations (hub), /<region> (US
+│   │   │                         state or EU country), /<region>/<city>.
+│   │   │                         Data in data/geo/, server-rendered
+│   │   ├── blog/                 /<locale>/blog + /<slug>. Articles in
+│   │   │                         data/blog/, each only in the locales it
+│   │   │                         was written in (others 307 to /blog)
 │   │   ├── privacy/              /<locale>/privacy
 │   │   ├── terms/                /<locale>/terms
 │   │   ├── imprint/              /<locale>/imprint — legal notice rendered
@@ -346,6 +352,16 @@ concept on the site.
 | Team | `/<locale>/team` | Team bios |
 | Service | `/<locale>/services/<slug>` | Each service offering |
 | Legal | `/<locale>/{privacy,terms}` | Trust signals |
+| Locations | `/<locale>/locations/<region>/<city>` | City / state / country pages for the Ukrainian and Russian-speaking business community (US + EU) |
+| Blog | `/<locale>/blog/<slug>` | Articles; hreflang only for written locales |
+
+**Geo pages** (`src/data/geo/`): `regions.ts` (only regions with cities),
+`cities.ts` (each city carries its own `community` text, `areas`, `niches`,
+`langs`, `nearby` — never add a city with copy that would fit any other
+city, Google drops templated doorway pages), `niches.ts`, `copy.ts`.
+**Blog** (`src/data/blog/`): one file per article, register in `index.ts`;
+inline links `[text](/path)` without locale, `**bold**`. No prices in
+articles (only `offers.ts` holds a price).
 
 **Canonical + hreflang rules:**
 - Canonical always carries the locale prefix (`https://…/en`, never the
