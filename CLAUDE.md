@@ -35,6 +35,8 @@ src/
 │   │   │                         open_lead_form) so she can close & hand off
 │   │   ├── lead/route.ts         /api/lead — lead + callback form → Telegram
 │   │   │                         + email
+│   │   ├── lead/details/route.ts /api/lead/details — optional quiz answers,
+│   │   │                         sent as an addendum to request #ID
 │   │   ├── review/route.ts       /api/review — review form → Telegram
 │   │   └── error/route.ts        /api/error — sink for client-side errors
 │   ├── [locale]/                 Every public URL is locale-prefixed
@@ -86,7 +88,8 @@ src/
 │   │   │                         all the overlays below — keeps them out of
 │   │   │                         the SSR'd HTML
 │   │   ├── chat/ChatWidget.tsx   Floating Vanessa chat (token streaming)
-│   │   ├── forms/LeadForm.tsx    3-step lead modal (#lead hash trigger)
+│   │   ├── forms/LeadForm.tsx    Lead modal (#lead): contact step sends the
+│   │   │                         lead, then an optional 2-question quiz
 │   │   ├── forms/CallbackForm.tsx Compact "request a call" modal (#callback),
 │   │   │                         posts to /api/lead with kind="callback"
 │   │   ├── forms/ReviewForm.tsx  Review modal (#review hash); open to anyone,
@@ -504,8 +507,12 @@ than adding a new `max-width` block.
   analytics scripts on this value.
 - **LeadForm draft** persists in `localStorage` under `st-lead-draft-v1`
   (everything except the honeypot). Wiped on a successful submit.
-- **Lead form mode** (3-step wizard vs all-fields) is stored under
-  `st-lead-mode-v1`.
+- **Lead form = contact first, quiz optional**: step 1 (name, contact,
+  preferred channel, "messages only") posts to `/api/lead` on "Send" — that is
+  the one conversion (Pixel `Lead` + CAPI + GA `generate_lead`). The quiz that
+  follows (business, interest, budget, task) is skippable and posts to
+  `/api/lead/details` with the `leadId` returned by `/api/lead`; it lands in
+  Telegram as "addendum to request #ID" and fires no conversion.
 - **Honeypot field**: every form has an invisible `website` input. Bots
   fill it → server returns 200 and silently drops, one warn line in
   logs. Don't add a visible field named `website` without renaming the
