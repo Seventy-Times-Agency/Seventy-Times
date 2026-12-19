@@ -272,9 +272,9 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
         "Під пошук зробили 67 сторінок «послуга + місто» по 16 містах і 15 статей. Адреси старого сайту зберегли, щоб не втратити позиції в Google.",
       ),
       l(
-        "Первые 3 недели в поиске: 1\u00a0430 показов в Google вместо нуля. Клики уже идут на главную и на страницы городов Грис и Каледония.",
-        "First 3 weeks in search: 1,430 Google impressions, up from zero. Clicks are already landing on the home page and the Greece and Caledonia town pages.",
-        "Перші 3 тижні в пошуку: 1\u00a0430 показів у Google замість нуля. Кліки вже йдуть на головну та на сторінки міст Гріс і Каледонія.",
+        "Первая неделя в поиске: 1\u00a0430 показов в Google вместо нуля. Клики уже идут на главную и на страницы городов Грис и Каледония.",
+        "First week in search: 1,430 Google impressions, up from zero. Clicks are already landing on the home page and the Greece and Caledonia town pages.",
+        "Перший тиждень у пошуку: 1\u00a0430 показів у Google замість нуля. Кліки вже йдуть на головну та на сторінки міст Гріс і Каледонія.",
       ),
       l(
         "Подключили Meta Pixel с Conversions API и GA4. С января запускаем рекламу.",
@@ -285,7 +285,7 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
     metrics: [
       {
         value: l("0 → 1\u00a0430", "0 → 1,430", "0 → 1\u00a0430"),
-        label: l("показов в Google за первые 3 недели", "Google impressions in the first 3 weeks", "показів у Google за перші 3 тижні"),
+        label: l("показов в Google за первую неделю", "Google impressions in the first week", "показів у Google за перший тиждень"),
       },
       {
         value: l("~1 мин", "~1 min", "~1 хв"),
@@ -364,7 +364,7 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
         src: "/cases/pureloom/gsc-chart.webp",
         width: 1752,
         height: 718,
-        caption: l("Search Console: первые 3 недели", "Search Console: first 3 weeks", "Search Console: перші 3 тижні"),
+        caption: l("Search Console: первая неделя", "Search Console: first week", "Search Console: перший тиждень"),
         alt: l("Google Search Console: 1,43 тыс. показов с запуска", "Google Search Console: 1.43K impressions since launch", "Google Search Console: 1,43 тис. показів з запуску"),
       },
       {
