@@ -3,13 +3,16 @@
  * `window.dataLayer` — the GTM / GA4 convention — so a tag manager (or
  * any listener) can pick them up without us bundling a vendor SDK.
  *
- * Deliberately harmless without consent: it only writes to an in-page
- * array, never makes a network request. Anything that *does* hit the
- * network (a real analytics tag) is wired separately and gated on the
- * cookie banner.
+ * Third-party tags only fire under consent: the dataLayer is an in-page
+ * array, and GA / the Meta Pixel obey their consent modes. The one
+ * network call made regardless of consent is our own first-party beacon to
+ * /api/track (the core's «Сайт» analytics): no cookie, no IP forwarded,
+ * and without consent its ids live only as long as the tab.
  *
  * SSR-safe: a no-op when there's no `window` (server render / build).
  */
+
+import { queueCoreEvent } from "@/lib/coreBeacon";
 
 declare global {
   interface Window {
@@ -77,6 +80,10 @@ export function track(
   try {
     const layer = (window.dataLayer ??= []);
     layer.push({ event, ...props });
+
+    // First-party funnel analytics for the core's «Сайт» tab (no cookie,
+    // no third party; see lib/coreBeacon.ts).
+    queueCoreEvent(event, props);
 
     // GA4 / Google Ads via the Google tag. `gtag` exists only when a Google
     // tag is configured (TagManager), and it obeys Consent Mode, so this is

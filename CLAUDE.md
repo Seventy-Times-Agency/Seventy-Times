@@ -35,7 +35,9 @@ src/
 │   │   │                         open_lead_form) so she can close & hand off
 │   │   ├── lead/route.ts         /api/lead — lead + callback form → Telegram
 │   │   │                         + email
-│   │   ├── review/route.ts       /api/review — review form → Telegram
+│   │   ├── track/route.ts        /api/track — first-party visitor events
+│   │   │                         (lib/coreBeacon.ts) → the core's «Сайт» tab
+│   │   ├── review/route.ts       /api/review — review form → core + Telegram
 │   │   └── error/route.ts        /api/error — sink for client-side errors
 │   ├── [locale]/                 Every public URL is locale-prefixed
 │   │   │                         (/en, /ru, /uk + their subpages)
@@ -160,8 +162,11 @@ src/
 │   ├── fetchWithTimeout.ts       fetch() with an enforced timeout
 │   ├── telegram.ts               Telegram MarkdownV2 escape + sendMessage
 │   ├── email.ts                  Resend email fallback for leads/reviews
-│   ├── leadDelivery.ts           Shared deliverLead() fan-out (Telegram +
-│   │                             email) used by /api/lead and the
+│   ├── core.ts                   Seventy Times core (crm-core) client: leads,
+│   │                             reviews, events, published reviews (ISR)
+│   ├── coreBeacon.ts             Browser queue → /api/track (no cookie)
+│   ├── leadDelivery.ts           Shared deliverLead() fan-out (core +
+│   │                             Telegram + email) used by /api/lead and the
 │   │                             /api/chat submit_lead tool
 │   ├── localizedMeta.ts          Per-locale metadata getters +
 │   │                             languageAlternates() hreflang helper
@@ -260,6 +265,17 @@ blocks the user's success response; each helper returns a boolean and
 the route logs per-channel failures plus a loud
 `ALL channels failed` error when nothing got through. All upstream
 calls go through `fetchWithTimeout` with a 7s ceiling.
+
+### The core is the site's admin
+There is no admin inside this repo. The company's core (repo
+`crm-core`, tab «Сайт») is the admin: every lead / callback / chat lead
+becomes a company + contact + deal there (`lib/core.ts`, called from
+`deliverLead` as one more delivery channel, idempotent by the form's
+eventId), reviews wait for moderation there and published ones come back
+through `fetchPublishedReviews()` (cached 10 min, landing page stays static,
+`data/reviews.ts` is only a fallback), and page views + `track()` events go
+through `lib/coreBeacon.ts` → `/api/track` → the core's analytics. Without
+`CORE_*` env everything above is a no-op.
 
 ### Streaming chat
 `POST /api/chat` returns `application/x-ndjson`: one JSON object per
@@ -386,6 +402,7 @@ All optional except `ANTHROPIC_API_KEY`. See `.env.example` for full setup.
 | `ALLOWED_ORIGINS` | Comma-separated origins allowed to call /api/* |
 | `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` | Forward leads/reviews to Telegram |
 | `RESEND_API_KEY` + `LEAD_NOTIFY_EMAIL` (+ `RESEND_FROM`) | Email fallback channel |
+| `CORE_API_URL` + `CORE_API_KEY` (+ `CORE_WORKSPACE_ID`) | Seventy Times core = the site's admin: leads → CRM deals, review moderation, visitor analytics («Сайт» tab) |
 | `VERCEL_URL` / `VERCEL_BRANCH_URL` / `VERCEL_PROJECT_PRODUCTION_URL` | Auto-set by Vercel; origin checks trust these hostnames |
 | `VERCEL_GIT_COMMIT_SHA` / `NEXT_PUBLIC_BUILD_ID` | Auto-set / optional; versions the service-worker cache |
 
