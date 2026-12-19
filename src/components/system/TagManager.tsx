@@ -103,6 +103,33 @@ function loadMetaPixel(pixelId: string, granted: boolean): void {
   if (granted) fbq("consent", "grant");
 }
 
+/**
+ * Direct contact clicks (phone, email, Telegram, WhatsApp) are leads too —
+ * a visitor who taps the phone number never fills a form. Report them as
+ * the standard `Contact` event. One delegated listener, so every current
+ * and future link is covered without touching components.
+ */
+const CONTACT_HREF = /^(tel:|mailto:|https?:\/\/(t\.me|telegram\.me|wa\.me|api\.whatsapp\.com)\/)/i;
+
+function onContactClick(e: MouseEvent): void {
+  const target = e.target as Element | null;
+  const a = target?.closest?.("a[href]") as HTMLAnchorElement | null;
+  if (!a) return;
+  const href = a.getAttribute("href") ?? "";
+  if (!CONTACT_HREF.test(href)) return;
+  const channel = href.startsWith("tel:")
+    ? "phone"
+    : href.startsWith("mailto:")
+      ? "email"
+      : /wa\.me|whatsapp/i.test(href)
+        ? "whatsapp"
+        : "telegram";
+  window.dataLayer?.push({ event: "contact_click", channel });
+  if (typeof window.fbq === "function") {
+    window.fbq("track", "Contact", { content_category: channel });
+  }
+}
+
 export default function TagManager() {
   const usesGtag = Boolean(GTM_ID || GA_ID);
 
@@ -129,7 +156,11 @@ export default function TagManager() {
     if (readConsent() === "accepted") apply(true);
 
     const unsubscribe = onConsent((choice) => apply(choice === "accepted"));
-    return unsubscribe;
+    document.addEventListener("click", onContactClick, { capture: true });
+    return () => {
+      unsubscribe();
+      document.removeEventListener("click", onContactClick, { capture: true });
+    };
   }, [usesGtag]);
 
   // Full no-op when no tag IDs are configured.

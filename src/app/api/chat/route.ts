@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { getSystemPrompt } from "@/lib/systemPrompt";
-import { parseFbCookies } from "@/lib/metaCapi";
+import { fbcFromClickId, geoFromHeaders, parseFbCookies } from "@/lib/metaCapi";
 import { sanitizeUtm } from "@/lib/utm";
 import {
   checkOrigin,
@@ -368,10 +368,14 @@ export async function POST(req: Request) {
           eventId,
           email: contact,
           phone: contact,
+          name: leadName,
+          geo: geoFromHeaders(req.headers),
+          externalId: contact.trim().toLowerCase(),
+          leadType: "chat",
           clientIp: ip,
           userAgent: req.headers.get("user-agent") ?? undefined,
           fbp,
-          fbc,
+          fbc: fbc ?? fbcFromClickId(chatUtm?.fbclid),
           sourceUrl: req.headers.get("referer") ?? undefined,
         }
       : undefined;

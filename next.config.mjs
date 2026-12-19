@@ -61,6 +61,16 @@ const nextConfig = {
   // The made-up demo case (data/demoCase.ts) is for design review only:
   // it shows on previews and locally, never on the production site.
   env: {
+    // Meta (Facebook) ads: the pixel id and the domain-verification code are
+    // public values (both end up in the page HTML), so production carries
+    // them in code; env still overrides. Previews/dev stay pixel-free so
+    // test traffic never lands in the live dataset.
+    NEXT_PUBLIC_META_PIXEL_ID:
+      process.env.NEXT_PUBLIC_META_PIXEL_ID ||
+      (process.env.VERCEL_ENV === "production" ? "1912597729424340" : ""),
+    NEXT_PUBLIC_META_DOMAIN_VERIFICATION:
+      process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION ||
+      "haqp8kklvpyc1ccyzo7uagc99hwhd4",
     NEXT_PUBLIC_SHOW_DEMO_CASE:
       process.env.VERCEL_ENV === "production" ? "" : "1",
   },

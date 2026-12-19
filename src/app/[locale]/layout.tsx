@@ -161,6 +161,16 @@ export async function generateMetadata(
     icons: { icon: "/favicon.svg" },
     manifest: "/manifest.webmanifest",
     robots: { index: true, follow: true },
+    // Meta Business → Brand safety → Domains → "Meta-tag" method. Set the
+    // code in env to verify seventy-times.com for the business portfolio.
+    ...(process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION
+      ? {
+          other: {
+            "facebook-domain-verification":
+              process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION,
+          },
+        }
+      : {}),
   };
 }
 
