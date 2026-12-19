@@ -371,29 +371,63 @@
   margin-top: 0;
 }
 
-/* "Show all fields at once" / "Step by step" toggle — small and
-   text-only so it doesn't compete with the primary action. */
-.modeToggle {
-  align-self: center;
-  margin-top: 4px;
-  background: transparent;
-  border: 0;
-  padding: 6px 8px;
+/* Agreement line under the button: sending the form is the consent,
+   no extra checkbox standing between the visitor and the lead. */
+.agree {
+  /* Above the sticky bar's fade, which reaches below the button. */
+  position: relative;
+  z-index: 3;
+  margin: -6px 0 0;
   font-size: 12px;
+  line-height: 1.5;
   color: var(--text-dim);
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: color 0.18s ease;
-}
-.modeToggle:hover {
-  color: var(--white);
-  text-decoration: underline;
+  text-align: center;
 }
 
-.modeToggle:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
+.agree a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(232, 238, 244, 0.3);
+  text-underline-offset: 2px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.agree a:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* "Messages only, no calls" switch under the channel chips. */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: -6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.toggle input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--text);
+}
+
+/* Visible caption for quiz fields: there the question matters more
+   than the placeholder. Same look as a chip-group legend. */
+.labelVisible {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .submit {

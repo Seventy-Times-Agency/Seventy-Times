@@ -20,7 +20,11 @@ import {
   sendTelegramMessage,
 } from "@/lib/telegram";
 import { isEmailConfigured, sendEmail } from "@/lib/email";
-import { isCoreConfigured, pushSubmissionToCore } from "@/lib/core";
+import {
+  isCoreConfigured,
+  pushAddendumToCore,
+  pushSubmissionToCore,
+} from "@/lib/core";
 import {
   isMetaCapiConfigured,
   sendMetaLeadEvent,
@@ -28,8 +32,10 @@ import {
 } from "@/lib/metaCapi";
 import {
   BUDGET_LABELS,
+  CHANNEL_LABELS,
   PACKAGE_LABELS,
   type LeadBudget,
+  type LeadChannel,
   type LeadPackage,
 } from "@/lib/leadDraft";
 
@@ -39,8 +45,16 @@ export type LeadSource = "website" | "chat";
 export type DeliverableLead = {
   name: string;
   contact: string;
+  /** Empty when the visitor sent only a contact (website form step 1). */
   business: string;
+  /** Empty when the visitor sent only a contact (website form step 1). */
   request: string;
+  /** Short id shown in Telegram; the optional quiz addendum quotes it. */
+  leadId?: string;
+  /** Preferred channel for our reply. */
+  channel?: LeadChannel;
+  /** "Messages only, please don't call." */
+  noCalls?: boolean;
   package?: LeadPackage;
   budget?: LeadBudget;
   phone?: string;
@@ -101,7 +115,9 @@ async function notifyTelegram(
 ): Promise<boolean> {
   if (!isTelegramConfigured()) return false;
 
-  const headerBase = telegramHeader(source, kind);
+  const headerBase = lead.leadId
+    ? `${telegramHeader(source, kind)} \\#${lead.leadId}`
+    : telegramHeader(source, kind);
   const header = duplicate
     ? `${headerBase}\n_⚠️ Возможный дубликат — этот контакт уже писал в последний час_`
     : headerBase;
@@ -119,6 +135,18 @@ async function notifyTelegram(
   const utmLine = utmText
     ? `🎯 *Источник:* ${escapeMarkdown(utmText)}`
     : null;
+  const channelLine = lead.channel
+    ? `✉️ *Куда писать:* ${escapeMarkdown(CHANNEL_LABELS[lead.channel].ru)}`
+    : null;
+  const noCallsLine = lead.noCalls
+    ? `🔕 *Не звонить, только сообщения*`
+    : null;
+  const businessLine = lead.business
+    ? `🏢 *Бизнес:* ${escapeMarkdown(lead.business)}`
+    : null;
+  const requestLines = lead.request
+    ? ["", `💬 *Запрос:*`, escapeMarkdown(lead.request)]
+    : [];
 
   const text = [
     header,
@@ -126,13 +154,13 @@ async function notifyTelegram(
     `👤 *Имя:* ${escapeMarkdown(lead.name)}`,
     `📞 *Контакт:* ${escapeMarkdown(lead.contact)}`,
     ...(phoneLine ? [phoneLine] : []),
-    `🏢 *Бизнес:* ${escapeMarkdown(lead.business)}`,
+    ...(channelLine ? [channelLine] : []),
+    ...(noCallsLine ? [noCallsLine] : []),
+    ...(businessLine ? [businessLine] : []),
     ...(packageLine ? [packageLine] : []),
     ...(budgetLine ? [budgetLine] : []),
     ...(utmLine ? [utmLine] : []),
-    "",
-    `💬 *Запрос:*`,
-    escapeMarkdown(lead.request),
+    ...requestLines,
   ].join("\n");
 
   return sendTelegramMessage(text);
@@ -141,16 +169,19 @@ async function notifyTelegram(
 function buildEmailText(lead: DeliverableLead, duplicate: boolean): string {
   const lines = [
     duplicate ? "[POSSIBLE DUPLICATE]" : null,
+    lead.leadId ? `Request #${lead.leadId}` : null,
     `Name: ${lead.name}`,
     `Contact: ${lead.contact}`,
     lead.phone ? `Phone: ${lead.phone}` : null,
-    `Business: ${lead.business}`,
+    lead.channel ? `Reach via: ${CHANNEL_LABELS[lead.channel].en}` : null,
+    lead.noCalls ? "Messages only, do not call" : null,
+    lead.business ? `Business: ${lead.business}` : null,
     lead.package ? `Interest: ${PACKAGE_LABEL_RU(lead.package)}` : null,
     lead.budget ? `Budget: ${BUDGET_LABEL_RU(lead.budget)}` : null,
     formatUtm(lead.utm) ? `Source: ${formatUtm(lead.utm)}` : null,
-    "",
-    "Request:",
-    lead.request,
+    lead.request ? "" : null,
+    lead.request ? "Request:" : null,
+    lead.request || null,
   ];
   return lines.filter(Boolean).join("\n");
 }
@@ -189,6 +220,10 @@ export async function deliverLead(
         duplicate,
         utm: lead.utm,
         external_id: (opts.submissionId ?? opts.meta?.eventId)?.slice(0, 64),
+        preferred_channel: lead.channel,
+        answers: lead.noCalls
+          ? { "Как связаться": "Только сообщения, без звонков" }
+          : undefined,
       },
       opts.submissionId ?? opts.meta?.eventId,
     ),
@@ -245,5 +280,81 @@ export async function deliverLead(
     });
   }
 
+  return delivered;
+}
+
+/** Quiz answers sent after the contact (website form, optional step). */
+export type LeadDetails = {
+  leadId: string;
+  /** The step-1 conversion id, so a CRM sync can attach the answers
+   *  to the same submission. Not used by Telegram/email. */
+  eventId?: string;
+  name: string;
+  contact: string;
+  business: string;
+  request: string;
+  package?: LeadPackage;
+  budget?: LeadBudget;
+};
+
+/**
+ * Deliver the optional quiz answers as an addendum to an already
+ * delivered lead. Telegram + email, best-effort, no conversion event:
+ * the lead itself was counted when the contact was sent.
+ */
+export async function deliverLeadDetails(d: LeadDetails): Promise<boolean> {
+  const tgLines = [
+    `📝 *Дополнение к заявке* \\#${d.leadId}`,
+    "",
+    `👤 *Имя:* ${escapeMarkdown(d.name)}`,
+    `📞 *Контакт:* ${escapeMarkdown(d.contact)}`,
+    ...(d.business ? [`🏢 *Бизнес:* ${escapeMarkdown(d.business)}`] : []),
+    ...(d.package
+      ? [`🧩 *Интерес:* ${escapeMarkdown(PACKAGE_LABEL_RU(d.package))}`]
+      : []),
+    ...(d.budget
+      ? [`💰 *Бюджет:* ${escapeMarkdown(BUDGET_LABEL_RU(d.budget))}`]
+      : []),
+    ...(d.request ? ["", `💬 *Задача:*`, escapeMarkdown(d.request)] : []),
+  ];
+  const emailLines = [
+    `Addendum to request #${d.leadId}`,
+    `Name: ${d.name}`,
+    `Contact: ${d.contact}`,
+    d.business ? `Business: ${d.business}` : null,
+    d.package ? `Interest: ${PACKAGE_LABEL_RU(d.package)}` : null,
+    d.budget ? `Budget: ${BUDGET_LABEL_RU(d.budget)}` : null,
+    d.request ? "" : null,
+    d.request ? "Task:" : null,
+    d.request || null,
+  ];
+
+  const results = await Promise.allSettled([
+    // Same lead and deal in the core, found by the step-1 event id.
+    d.eventId
+      ? pushAddendumToCore(d.eventId, {
+          kind: "lead",
+          name: d.name,
+          contact: d.contact,
+          business: d.business || undefined,
+          package: d.package,
+          budget: d.budget,
+          message: d.request || undefined,
+        })
+      : Promise.resolve(false),
+    isTelegramConfigured()
+      ? sendTelegramMessage(tgLines.join("\n"))
+      : Promise.resolve(false),
+    sendEmail({
+      subject: `Lead #${d.leadId} details: ${d.name}`,
+      text: emailLines.filter((l) => l !== null).join("\n"),
+    }),
+  ]);
+  const delivered = results.some(
+    (r) => r.status === "fulfilled" && r.value === true,
+  );
+  if (!delivered) {
+    console.error("[LEAD] details: all channels failed", { leadId: d.leadId });
+  }
   return delivered;
 }
