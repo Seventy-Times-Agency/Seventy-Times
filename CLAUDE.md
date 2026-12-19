@@ -523,6 +523,7 @@ than adding a new `max-width` block.
 - **`overrides` in `package.json`** pin `glob ≥ 10.5.0` and
   `postcss ≥ 8.5.10` to patch transitive CVEs. Keep them unless the
   upstream versions ship newer fixes — `npm audit` flags regressions.
-- **Service worker** caches same-origin GETs stale-while-revalidate.
+- **Service worker** caches same-origin GETs.
+  Pages are network-first (new deploys show on the next visit), assets stale-while-revalidate.
   Local dev is intentionally skipped (skipped on `localhost`) so
   hot-reload isn't cached into oblivion.
