@@ -1,0 +1,377 @@
+/* Shared layout for the SEO content pages: /locations/* and /blog/*.
+ * Plain reading layout in the site's graphite palette. Mobile-first. */
+
+.main {
+  position: relative;
+  z-index: 1;
+}
+
+.inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 28px 18px 80px;
+}
+
+.narrow {
+  max-width: var(--container-sm);
+  margin: 0 auto;
+}
+
+.crumbs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--press-s);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.crumbs a {
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.crumbs a:hover {
+  color: var(--accent);
+}
+
+.crumbs [aria-current] {
+  color: var(--ink);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.kicker {
+  padding: 7px 12px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+}
+
+.title {
+  max-width: 980px;
+  font-size: clamp(32px, 6vw, 64px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 720px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.meta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 14px 24px;
+  border-radius: var(--radius-pill);
+  background: var(--base);
+  box-shadow: var(--raise);
+  font-size: 14px;
+  font-weight: 800;
+  transition: color 0.2s ease;
+}
+
+.cta:hover {
+  color: var(--accent);
+}
+
+.cta i {
+  font-style: normal;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--base-lo);
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.section {
+  margin-top: 64px;
+}
+
+.h2 {
+  font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+
+.h3 {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 14px;
+}
+
+.text {
+  max-width: 760px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.areas {
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.areas b {
+  color: var(--ink);
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--base);
+  box-shadow: var(--raise);
+}
+
+.card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.card p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+a.card {
+  transition: box-shadow 0.2s ease;
+}
+
+a.card:hover {
+  box-shadow: var(--brutal);
+}
+
+.cardLink {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--press-s);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+a.chip:hover {
+  color: var(--accent);
+}
+
+.faq {
+  display: grid;
+  gap: 10px;
+  max-width: 860px;
+}
+
+.faq details {
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--press-s);
+}
+
+.faq summary {
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.faq details p {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.ctaBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 72px;
+  padding: 28px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--base);
+  box-shadow: var(--brutal);
+}
+
+.ctaBox h2 {
+  font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.ctaBox p {
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ── Region lists on the hub ───────────────────────────────── */
+.regionList {
+  display: grid;
+  gap: 22px;
+}
+
+.regionBlock h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.regionBlock h3 a:hover {
+  color: var(--accent);
+}
+
+/* ── Article body ─────────────────────────────────────────── */
+.article {
+  margin-top: 48px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.article > * + * {
+  margin-top: 18px;
+}
+
+.article h2 {
+  margin-top: 44px;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.article ul,
+.article ol {
+  padding-left: 22px;
+}
+
+.article ul {
+  list-style: disc;
+}
+
+.article ol {
+  list-style: decimal;
+}
+
+.article li + li {
+  margin-top: 8px;
+}
+
+.article strong {
+  color: var(--ink);
+}
+
+.article a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tip {
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--press-s);
+  border-left: 3px solid var(--accent-deep);
+  font-size: 16px;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding: 36px 32px 110px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .regionList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ctaBox {
+    padding: 40px 44px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid.four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grid.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .regionList {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
