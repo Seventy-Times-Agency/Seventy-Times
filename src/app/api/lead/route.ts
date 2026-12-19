@@ -12,7 +12,12 @@ import {
   rateLimitResponse,
   silentSuccessResponse,
 } from "@/lib/apiGuard";
-import { parseFbCookies, type MetaLeadEvent } from "@/lib/metaCapi";
+import {
+  fbcFromClickId,
+  geoFromHeaders,
+  parseFbCookies,
+  type MetaLeadEvent,
+} from "@/lib/metaCapi";
 import { sanitizeUtm } from "@/lib/utm";
 import {
   deliverLead,
@@ -197,10 +202,14 @@ export async function POST(req: Request) {
       eventId,
       email: contact,
       phone: phone ?? contact,
+      name,
+      geo: geoFromHeaders(req.headers),
+      externalId: contact.trim().toLowerCase(),
+      leadType: kind === "callback" ? "callback" : "form",
       clientIp: ip,
       userAgent: req.headers.get("user-agent") ?? undefined,
       fbp,
-      fbc,
+      fbc: fbc ?? fbcFromClickId(utm?.fbclid),
       sourceUrl: req.headers.get("referer") ?? undefined,
     };
   }

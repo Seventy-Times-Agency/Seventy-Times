@@ -29,6 +29,15 @@ const LEAD_EVENTS = new Set([
   "chat_lead_captured",
 ]);
 
+// Funnel steps forwarded to the Pixel as custom events — they build
+// retargeting audiences ("opened the form but didn't submit") and show
+// where the funnel leaks, without competing with `Lead` for optimisation.
+const PIXEL_CUSTOM_EVENTS: Record<string, string> = {
+  lead_form_open: "OpenLeadForm",
+  callback_open: "OpenCallbackForm",
+  chat_open: "OpenChat",
+};
+
 /**
  * Generate an id shared between a browser Pixel event and its server-side
  * CAPI twin (Meta dedupes on it). `crypto.randomUUID` is only available in
@@ -67,8 +76,16 @@ export function track(
         fbq?: (...args: unknown[]) => void;
       };
       if (typeof w.fbq === "function") {
-        if (eventId) w.fbq("track", "Lead", {}, { eventID: eventId });
-        else w.fbq("track", "Lead");
+        const params = { content_category: event };
+        if (eventId) w.fbq("track", "Lead", params, { eventID: eventId });
+        else w.fbq("track", "Lead", params);
+      }
+    } else if (PIXEL_CUSTOM_EVENTS[event]) {
+      const w = window as unknown as {
+        fbq?: (...args: unknown[]) => void;
+      };
+      if (typeof w.fbq === "function") {
+        w.fbq("trackCustom", PIXEL_CUSTOM_EVENTS[event]);
       }
     }
   } catch {
