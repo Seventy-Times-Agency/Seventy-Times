@@ -63,16 +63,33 @@ const GRANTED = {
  * Inject and initialise the Meta Pixel in Consent Mode. Idempotent: the
  * standard Meta snippet guards against double-init via `window.fbq`.
  *
- * The pixel is initialised with consent *revoked*, so it is present and
- * detectable by Meta but sends nothing until `grant`. `PageView` is queued
- * and only transmits once consent is granted (immediately if the visitor
- * already accepted on a prior visit).
+ * Without consent the pixel starts *revoked*: it is present and detectable
+ * by Meta but holds `init`/`PageView` until `grant`. With consent it starts
+ * granted and fires at once.
+ *
+ * A `consent` call must never sit in the stub queue behind a `revoke`:
+ * fbevents.js stops draining the queue while consent is locked, so a queued
+ * `grant` is never reached and nothing is ever sent. A grant that arrives
+ * before fbevents.js has loaded is therefore held here and applied through
+ * the live `callMethod` once the script is ready (see grantMetaConsent).
  */
+let metaConsentPending = false;
+
+function grantMetaConsent(): void {
+  const fbq = window.fbq;
+  if (typeof fbq !== "function") return;
+  if (fbq.callMethod) {
+    fbq("consent", "grant");
+  } else {
+    metaConsentPending = true;
+  }
+}
+
 function loadMetaPixel(pixelId: string, granted: boolean): void {
   if (typeof window === "undefined") return;
   if (window.fbq) {
     // Already initialised — just reflect the current consent state.
-    if (granted) window.fbq("consent", "grant");
+    if (granted) grantMetaConsent();
     return;
   }
   const w = window as unknown as { fbq?: Fbq; _fbq?: Fbq };
@@ -93,14 +110,19 @@ function loadMetaPixel(pixelId: string, granted: boolean): void {
   const s = document.createElement("script");
   s.async = true;
   s.src = "https://connect.facebook.net/en_US/fbevents.js";
+  s.onload = () => {
+    if (metaConsentPending) {
+      metaConsentPending = false;
+      grantMetaConsent();
+    }
+  };
   document.head.appendChild(s);
 
-  // Revoke BEFORE init/track — the pixel loads (Meta can detect it) but
-  // holds every event until `grant`.
-  fbq("consent", "revoke");
+  // Consent first, then init/track. Revoked: Meta can detect the install
+  // but every event waits for `grant`.
+  fbq("consent", granted ? "grant" : "revoke");
   fbq("init", pixelId);
   fbq("track", "PageView");
-  if (granted) fbq("consent", "grant");
 }
 
 /**
@@ -140,8 +162,9 @@ export default function TagManager() {
   // the install, then grant/upgrade consent once the visitor accepts —
   // also handling the case where consent was accepted on a previous visit.
   useEffect(() => {
+    const acceptedOnLoad = readConsent() === "accepted";
     if (META_PIXEL_ID) {
-      loadMetaPixel(META_PIXEL_ID, readConsent() === "accepted");
+      loadMetaPixel(META_PIXEL_ID, acceptedOnLoad);
     }
 
     const apply = (granted: boolean) => {
@@ -151,9 +174,7 @@ export default function TagManager() {
       }
       // Flip the pixel revoked → granted; the queued PageView and any
       // subsequent Lead events now transmit.
-      if (META_PIXEL_ID && typeof window.fbq === "function") {
-        window.fbq("consent", "grant");
-      }
+      if (META_PIXEL_ID) grantMetaConsent();
     };
 
     if (readConsent() === "accepted") apply(true);
