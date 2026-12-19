@@ -272,12 +272,21 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
         "Під пошук зробили 67 сторінок «послуга + місто» по 16 містах і 15 статей. Адреси старого сайту зберегли, щоб не втратити позиції в Google.",
       ),
       l(
-        "Подключили Meta Pixel с Conversions API и GA4. С января запускаем рекламу, тогда и добавим сюда цифры.",
-        "We connected the Meta Pixel with the Conversions API, and GA4. Ads start in January, and that's when the figures go here.",
-        "Підключили Meta Pixel із Conversions API та GA4. З січня запускаємо рекламу, тоді й додамо сюди цифри.",
+        "Первая неделя в поиске: 1\u00a0430 показов в Google вместо нуля. Клики уже идут на главную и на страницы городов Грис и Каледония.",
+        "First week in search: 1,430 Google impressions, up from zero. Clicks are already landing on the home page and the Greece and Caledonia town pages.",
+        "Перший тиждень у пошуку: 1\u00a0430 показів у Google замість нуля. Кліки вже йдуть на головну та на сторінки міст Гріс і Каледонія.",
+      ),
+      l(
+        "Подключили Meta Pixel с Conversions API и GA4. С января запускаем рекламу.",
+        "We connected the Meta Pixel with the Conversions API, and GA4. Ads start in January.",
+        "Підключили Meta Pixel із Conversions API та GA4. З січня запускаємо рекламу.",
       ),
     ],
     metrics: [
+      {
+        value: l("0 → 1\u00a0430", "0 → 1,430", "0 → 1\u00a0430"),
+        label: l("показов в Google за первую неделю", "Google impressions in the first week", "показів у Google за перший тиждень"),
+      },
       {
         value: l("~1 мин", "~1 min", "~1 хв"),
         label: l("на заявку с фото", "to send a request with photos", "на заявку з фото"),
@@ -350,6 +359,20 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
           "“Couch cleaning in Pittsford, NY” local search page",
           "Сторінка «Чистка диванів у Пітсфорді» під локальний пошук",
         ),
+      },
+      {
+        src: "/cases/pureloom/gsc-chart.webp",
+        width: 1752,
+        height: 718,
+        caption: l("Search Console: первая неделя", "Search Console: first week", "Search Console: перший тиждень"),
+        alt: l("Google Search Console: 1,43 тыс. показов с запуска", "Google Search Console: 1.43K impressions since launch", "Google Search Console: 1,43 тис. показів з запуску"),
+      },
+      {
+        src: "/cases/pureloom/gsc-pages.webp",
+        width: 1790,
+        height: 1126,
+        caption: l("Страницы, которые уже дают клики", "Pages already getting clicks", "Сторінки, які вже дають кліки"),
+        alt: l("Search Console: клики на главную и страницы Грис и Каледония", "Search Console: clicks on the home page and the Greece and Caledonia pages", "Search Console: кліки на головну та сторінки Гріс і Каледонія"),
       },
     ],
     stack: ["Next.js", "Telegram", "Google Sheets", "Meta Pixel", "Conversions API", "GA4"],
