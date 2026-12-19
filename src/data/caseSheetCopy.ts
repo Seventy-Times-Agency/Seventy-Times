@@ -355,6 +355,102 @@ export const CASE_SHEETS: Record<string, CaseSheetCopy> = {
     stack: ["Next.js", "Telegram", "Google Sheets", "Meta Pixel", "Conversions API", "GA4"],
   },
 
+  everwood: {
+    steps: [
+      l(
+        "Everwood продаёт в США слэбы из капа чёрного тополя длиной 14–19 футов, склад в Нэшвилле. Каждый лот уникальный. Покупают частные клиенты, дизайнеры и мебельные мастерские.",
+        "Everwood sells black poplar burl slabs 14–19 ft long in the US, from a warehouse in Nashville. Every lot is one of a kind. Buyers are homeowners, designers and furniture workshops.",
+        "Everwood продає в США слеби з капу чорної тополі завдовжки 14–19 футів, склад у Нешвіллі. Кожен лот унікальний. Купують приватні клієнти, дизайнери й меблеві майстерні.",
+      ),
+      l(
+        "Магазин построили вокруг самого дерева. На главной путь от ствола до готового стола, у каждого слэба паспорт: размеры в футах и сантиметрах, фото обеих сторон, профиль ширины.",
+        "We built the shop around the wood itself. The home page goes from the tree to the finished table, and every slab has a passport: size in feet and centimetres, photos of both faces, a width profile.",
+        "Магазин побудували навколо самого дерева. На головній шлях від стовбура до готового столу, у кожного слеба паспорт: розміри у футах і сантиметрах, фото обох боків, профіль ширини.",
+      ),
+      l(
+        "Обычной корзины нет. Слэб можно забронировать на 7 дней с возвратным депозитом или заказать видеопоказ со склада в течение суток. Оплата идёт по ссылке или инвойсу.",
+        "There is no ordinary checkout. A slab can be held for 7 days with a refundable deposit, or shown on a video call from the warehouse within a day. Payment goes by link or invoice.",
+        "Звичайного кошика немає. Слеб можна забронювати на 7 днів із поверненням депозиту або замовити відеопоказ зі складу протягом доби. Оплата йде за посиланням чи інвойсом.",
+      ),
+      l(
+        "В чате на сайте работает ассистент: отвечает по каталогу и помогает подобрать слэб под проект.",
+        "An assistant in the site chat answers questions about the catalogue and helps pick a slab for a project.",
+        "У чаті на сайті працює асистент: відповідає по каталогу й допомагає підібрати слеб під проєкт.",
+      ),
+      l(
+        "Для дизайнеров, архитекторов и мастерских сделали закрытый трейд-портал. Там свои цены, брони и показы, чертежи слэбов, заказы от Everwood и чат с менеджером.",
+        "Designers, architects and workshops got a closed trade portal with their own prices, holds and showings, slab drawings, client leads from Everwood and a chat with their manager.",
+        "Для дизайнерів, архітекторів і майстерень зробили закритий трейд-портал. Там свої ціни, броні й покази, креслення слебів, замовлення від Everwood і чат із менеджером.",
+      ),
+      l(
+        "Всё ведётся из одной админки: заявки и сделки, склад и каталог, цены и акции, брони и оплаты, партнёры и аналитика. У каждого сотрудника свои права по разделам.",
+        "Everything runs from one admin panel: requests and deals, stock and catalogue, prices and promotions, holds and payments, partners and analytics. Each team member gets access by section.",
+        "Усе ведеться з однієї адмінки: заявки й угоди, склад і каталог, ціни й акції, броні й оплати, партнери й аналітика. Кожен співробітник має свої права за розділами.",
+      ),
+      l(
+        "Под поиск сделали страницы для 15 городов США и гайды о капе и уходе за ним. Дальше реклама, тогда и добавим цифры.",
+        "For search we made pages for 15 US cities and guides about burl and caring for it. Ads come next, and the figures with them.",
+        "Під пошук зробили сторінки для 15 міст США та гайди про кап і догляд за ним. Далі реклама, тоді й додамо цифри.",
+      ),
+    ],
+    metrics: [
+      {
+        value: same("3"),
+        label: l("сайта на одной базе: магазин, портал, админка", "sites on one base: shop, portal, admin", "сайти на одній базі: магазин, портал, адмінка"),
+      },
+      {
+        value: same("~50"),
+        label: l("страниц в магазине", "pages in the shop", "сторінок у магазині"),
+      },
+      {
+        value: same("15"),
+        label: l("городов США со своей страницей", "US cities with their own page", "міст США зі своєю сторінкою"),
+      },
+      {
+        value: l("7 дней", "7 days", "7 днів"),
+        label: l("брони с возвратным депозитом", "hold with a refundable deposit", "броні з поверненням депозиту"),
+      },
+    ],
+    shots: [
+      {
+        src: "/cases/everwood/shop-home.webp",
+        width: 1600,
+        height: 1000,
+        caption: same("everwoodsupply.com"),
+        alt: l("Главная страница магазина Everwood Supply", "Everwood Supply shop home page", "Головна сторінка магазину Everwood Supply"),
+      },
+      {
+        src: "/cases/everwood/shop-slab.webp",
+        width: 1600,
+        height: 1000,
+        caption: l("Страница слэба", "Slab page", "Сторінка слеба"),
+        alt: l("Страница слэба: фото, размеры, профиль ширины и цена", "Slab page: photos, size, width profile and price", "Сторінка слеба: фото, розміри, профіль ширини й ціна"),
+      },
+      {
+        src: "/cases/everwood/shop-catalog.webp",
+        width: 1600,
+        height: 1000,
+        caption: l("Каталог", "Catalogue", "Каталог"),
+        alt: l("Каталог слэбов с фильтрами по длине, ширине и цене", "Slab catalogue with length, width and price filters", "Каталог слебів із фільтрами за довжиною, шириною й ціною"),
+      },
+      {
+        src: "/cases/everwood/portal-overview.webp",
+        width: 1600,
+        height: 1000,
+        caption: l("Трейд-портал", "Trade portal", "Трейд-портал"),
+        alt: l("Трейд-портал: обзор партнёра, новые слэбы и менеджер", "Trade portal: partner overview, new slabs and manager", "Трейд-портал: огляд партнера, нові слеби й менеджер"),
+      },
+      {
+        src: "/cases/everwood/portal-leads.webp",
+        width: 1600,
+        height: 1000,
+        caption: l("Заказы для партнёров", "Client leads for partners", "Замовлення для партнерів"),
+        alt: l("Трейд-портал: заказы от Everwood, которые партнёр принимает или отклоняет", "Trade portal: client leads from Everwood that a partner accepts or declines", "Трейд-портал: замовлення від Everwood, які партнер приймає або відхиляє"),
+      },
+    ],
+    stack: ["Supabase", "Vercel", "Stripe", "AI assistant", "Telegram"],
+  },
+
   convioo: {
     steps: [
       l(

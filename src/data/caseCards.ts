@@ -119,6 +119,38 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       },
     },
   },
+  everwood: {
+    kind: { ru: "Слэбы из капа · магазин и система продаж", en: "Burl slabs · shop & sales system", uk: "Слеби з капу · магазин і система продажів" },
+    title: { ru: "Everwood Supply", en: "Everwood Supply", uk: "Everwood Supply" },
+    task: {
+      ru: "Магазин, закрытый портал для партнёров и одна админка на все продажи.",
+      en: "A shop, a closed portal for trade partners and one admin panel for all sales.",
+      uk: "Магазин, закритий портал для партнерів і одна адмінка на всі продажі.",
+    },
+    problem: {
+      ru: "Everwood продаёт в США слэбы из капа тополя. Каждый один такой и стоит как машина, а в один клик такое не покупают.",
+      en: "Everwood sells mappa burl slabs in the US. Each one is one of a kind and costs as much as a car, and nobody buys that in one click.",
+      uk: "Everwood продає в США слеби з капу тополі. Кожен один такий і коштує як машина, а в один клік таке не купують.",
+    },
+    solution: {
+      ru: "Сделали магазин, где у каждого слэба свой паспорт и бронь с возвратным депозитом. Для дизайнеров и мастерских открыли закрытый портал, а всё ведётся из одной админки.",
+      en: "We built a shop where every slab has its own passport and a refundable hold. Designers and workshops got a closed trade portal, and everything runs from one admin panel.",
+      uk: "Зробили магазин, де кожен слеб має свій паспорт і бронювання з поверненням депозиту. Для дизайнерів і майстерень відкрили закритий портал, а все ведеться з однієї адмінки.",
+    },
+    outcome: {
+      ru: "Вся продажа теперь в одной системе: от заявки на сайте до брони и партнёра.",
+      en: "The whole sale now lives in one system, from a request on the site to a hold and a partner.",
+      uk: "Увесь продаж тепер в одній системі: від заявки на сайті до броні й партнера.",
+    },
+    result: {
+      value: { ru: "3 в 1", en: "3 in 1", uk: "3 в 1" },
+      label: {
+        ru: "магазин, портал и админка на одной базе",
+        en: "shop, portal and admin on one base",
+        uk: "магазин, портал і адмінка на одній базі",
+      },
+    },
+  },
   convioo: {
     kind: { ru: "Продукт · лидогенерация", en: "Product · lead generation", uk: "Продукт · лідогенерація" },
     title: { ru: "Convioo", en: "Convioo", uk: "Convioo" },

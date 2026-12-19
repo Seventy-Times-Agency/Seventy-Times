@@ -3,6 +3,7 @@ import type { CaseItem } from "./types";
 import { eliteCarMats } from "./elitecarmats";
 import { lantana } from "./lantana";
 import { pureLoom } from "./pureloom";
+import { everwood } from "./everwood";
 import { seventyTimes } from "./seventy-times";
 import { passengerTransport } from "./passenger-transport";
 import { bukovel } from "./bukovel";
@@ -15,6 +16,7 @@ export const CASES: readonly CaseItem[] = [
   eliteCarMats,
   lantana,
   pureLoom,
+  everwood,
   seventyTimes,
   passengerTransport,
   bukovel,
