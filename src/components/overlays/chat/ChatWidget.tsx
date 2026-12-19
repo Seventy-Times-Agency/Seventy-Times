@@ -250,6 +250,7 @@ export default function ChatWidget() {
             if (!line.trim()) continue;
             let parsed: {
               text?: string;
+              replace?: string;
               done?: boolean;
               error?: string;
               action?: string;
@@ -275,6 +276,17 @@ export default function ChatWidget() {
             // Meta Pixel as a standard "Lead" event).
             if (parsed.action === "lead_captured") {
               track("chat_lead_captured", undefined, parsed.eventId);
+              continue;
+            }
+            // The server's leak guard swapped the reply for a safe one.
+            if (parsed.replace) {
+              streamed = parsed.replace;
+              const current = streamed;
+              setMessages((prev) => {
+                const copy = prev.slice(0, -1);
+                copy.push({ role: "assistant", content: current });
+                return copy;
+              });
               continue;
             }
             if (parsed.text) {
