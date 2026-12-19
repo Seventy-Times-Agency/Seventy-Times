@@ -32,9 +32,9 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       uk: "Вітрина й конфігуратор під сотні моделей авто, оплата через Stripe.",
     },
     problem: {
-      ru: "Виталик сам делает EVA-коврики в Рочестере. Товар хороший, а продавать было негде: ни сайта, ни рекламы.",
-      en: "Vitalik makes EVA car mats himself in Rochester, NY. Great product, but nowhere to sell it: no website, no ads.",
-      uk: "Віталік сам робить EVA-килимки в Рочестері. Товар добрий, а продавати було ніде: ні сайту, ні реклами.",
+      ru: "Виталий сам делает EVA-коврики в Рочестере. Товар хороший, а продавать было негде: ни сайта, ни рекламы.",
+      en: "Vitaliy makes EVA car mats himself in Rochester, NY. Great product, but nowhere to sell it: no website, no ads.",
+      uk: "Віталій сам робить EVA-килимки в Рочестері. Товар добрий, а продавати було ніде: ні сайту, ні реклами.",
     },
     solution: {
       ru: "Сделали магазин, где коврик собираешь под свою машину и сразу видишь, как он будет выглядеть. Потом запустили рекламу и вывели товары в Google.",
@@ -64,9 +64,9 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       uk: "Сайт, сторінки послуг, блог і картка Google для бізнесу на сарафанному радіо.",
     },
     problem: {
-      ru: "Дима годами перетягивал мебель для знакомых и знакомых знакомых. В интернете его просто не было.",
-      en: "For years Dima reupholstered furniture for friends and friends of friends. Online, he simply didn't exist.",
-      uk: "Діма роками перетягував меблі для знайомих і знайомих знайомих. В інтернеті його просто не було.",
+      ru: "Дмитрий годами перетягивал мебель для знакомых и знакомых знакомых. В интернете его просто не было.",
+      en: "For years Dmitry reupholstered furniture for friends and friends of friends. Online, he simply didn't exist.",
+      uk: "Дмитро роками перетягував меблі для знайомих і знайомих знайомих. В інтернеті його просто не було.",
     },
     solution: {
       ru: "От рекламы мы его отговорили: сотни заявок ему не нужны, хватает пары крупных заказов в месяц. Вместо этого сделали сайт под поиск и привели в порядок карточку в Google.",
@@ -74,9 +74,9 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       uk: "Від реклами ми його відмовили: сотні заявок йому не потрібні, вистачає пари великих замовлень на місяць. Натомість зробили сайт під пошук і впорядкували картку в Google.",
     },
     outcome: {
-      ru: "Теперь его находят в Google сами, и работы у Димы на два месяца вперёд.",
-      en: "Now people find him on Google on their own, and Dima is booked two months out.",
-      uk: "Тепер його знаходять у Google самі, і роботи в Діми на два місяці вперед.",
+      ru: "Теперь его находят в Google сами, и работы у Дмитрия на два месяца вперёд.",
+      en: "Now people find him on Google on their own, and Dmitry is booked two months out.",
+      uk: "Тепер його знаходять у Google самі, і роботи в Дмитра на два місяці вперед.",
     },
     result: {
       value: { ru: "2 мес.", en: "2 mo", uk: "2 міс." },

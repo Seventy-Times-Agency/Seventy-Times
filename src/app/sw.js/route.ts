@@ -24,7 +24,7 @@ const BUILD_VERSION =
   process.env.VERCEL_GIT_COMMIT_SHA ||
   Date.now().toString(36);
 
-const SW_BODY = `// Minimal stale-while-revalidate service worker.
+const SW_BODY = `// Minimal service worker: pages network-first, assets stale-while-revalidate.
 // Cache key is build-specific so every deploy invalidates the previous
 // bundle without manual version bumps.
 const CACHE = "st-cache-${BUILD_VERSION}";
@@ -56,6 +56,24 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
+
+      // Pages go network-first, so a new deploy shows up on the next
+      // visit; the cached copy is only an offline fallback.
+      if (req.mode === "navigate") {
+        try {
+          const res = await fetch(req);
+          if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
+          return res;
+        } catch {
+          const offline = (await cache.match(req)) || (await cache.match("/"));
+          if (offline) return offline;
+          return new Response("Offline", {
+            status: 503,
+            headers: { "Content-Type": "text/plain" },
+          });
+        }
+      }
+
       const cached = await cache.match(req);
       const networkPromise = fetch(req)
         .then((res) => {
