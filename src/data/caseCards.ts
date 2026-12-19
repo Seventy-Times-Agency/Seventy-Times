@@ -87,6 +87,38 @@ export const CASE_CARDS: Record<string, CaseCardCopy> = {
       },
     },
   },
+  pureloom: {
+    kind: { ru: "Чистка мебели · сайт и автоматизация", en: "Upholstery cleaning · website & automation", uk: "Чистка меблів · сайт і автоматизація" },
+    title: { ru: "PureLoom Cleaning", en: "PureLoom Cleaning", uk: "PureLoom Cleaning" },
+    task: {
+      ru: "Сайт с калькулятором и квизом, админка и страницы под локальный поиск.",
+      en: "A site with a price calculator and a quote quiz, an admin panel and local search pages.",
+      uk: "Сайт із калькулятором і квізом, адмінка та сторінки під локальний пошук.",
+    },
+    problem: {
+      ru: "Орест сам чистит диваны и матрасы под Рочестером. Старый сайт был просто визиткой: зашли, посмотрели, ушли.",
+      en: "Orest cleans couches and mattresses near Rochester himself. His old site was just a business card: people looked and left.",
+      uk: "Орест сам чистить дивани й матраци під Рочестером. Старий сайт був просто візиткою: зайшли, подивилися, пішли.",
+    },
+    solution: {
+      ru: "Сделали сайт, где клиент сразу видит цену и за минуту отправляет фото дивана. Заявка сразу приходит Оресту в Telegram, а цены и отзывы он правит сам.",
+      en: "We built a site where customers see the price right away and send photos of the couch in a minute. The request lands in Orest's Telegram, and he edits prices and reviews himself.",
+      uk: "Зробили сайт, де клієнт одразу бачить ціну й за хвилину надсилає фото дивана. Заявка одразу приходить Оресту в Telegram, а ціни й відгуки він змінює сам.",
+    },
+    outcome: {
+      ru: "Сайт теперь сам собирает заявки. С января подключаем рекламу.",
+      en: "The site now collects requests on its own. Ads start in January.",
+      uk: "Сайт тепер сам збирає заявки. З січня підключаємо рекламу.",
+    },
+    result: {
+      value: { ru: "~1 мин", en: "~1 min", uk: "~1 хв" },
+      label: {
+        ru: "на заявку с фото и ценой",
+        en: "to send a request with photos",
+        uk: "на заявку з фото й ціною",
+      },
+    },
+  },
   convioo: {
     kind: { ru: "Продукт · лидогенерация", en: "Product · lead generation", uk: "Продукт · лідогенерація" },
     title: { ru: "Convioo", en: "Convioo", uk: "Convioo" },
