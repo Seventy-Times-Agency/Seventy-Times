@@ -15,6 +15,7 @@ import {
   sendTelegramMessage,
 } from "@/lib/telegram";
 import { isEmailConfigured, sendEmail } from "@/lib/email";
+import { isCoreConfigured, pushSubmissionToCore } from "@/lib/core";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -88,8 +89,10 @@ function buildEmailText(review: ReviewPayload) {
     review.content,
     "",
     "———",
-    "To publish (only with the client's OK): paste this into the REVIEWS",
-    "list in src/data/reviews.ts, commit and deploy.",
+    "To publish (only with the client's OK): open the core, tab «Сайт» →",
+    "«Отзывы» → «Опубликовать» (shows on the site within 10 minutes).",
+    "Without the core: paste this into the REVIEWS list in",
+    "src/data/reviews.ts, commit and deploy.",
     "",
     publishSnippet(review),
   ].join("\n");
@@ -148,13 +151,14 @@ export async function POST(req: Request) {
 
   const telegramOn = isTelegramConfigured();
   const emailOn = isEmailConfigured();
+  const coreOn = isCoreConfigured();
 
   console.log("[REVIEW] accepted", {
     at: new Date().toISOString(),
-    channels: { telegram: telegramOn, email: emailOn },
+    channels: { core: coreOn, telegram: telegramOn, email: emailOn },
   });
 
-  if (!telegramOn && !emailOn) {
+  if (!telegramOn && !emailOn && !coreOn) {
     console.error("[REVIEW] no outbound channels configured — refusing");
     return NextResponse.json(
       { error: "NOT_CONFIGURED" },
@@ -163,14 +167,27 @@ export async function POST(req: Request) {
   }
 
   after(async () => {
+    const localeMatch = req.headers
+      .get("cookie")
+      ?.match(/(?:^|;\s*)lang=(en|ru|uk|ua)/);
+    const locale = localeMatch?.[1] === "ua" ? "uk" : (localeMatch?.[1] ?? "en");
     const results = await Promise.allSettled([
+      // The core keeps the review on moderation (tab «Сайт» → «Отзывы»).
+      pushSubmissionToCore({
+        kind: "review",
+        name,
+        role,
+        location,
+        message: content,
+        locale,
+      }),
       notifyTelegram({ name, role, location, content }),
       sendEmail({
         subject: `Review: ${name}`,
         text: buildEmailText({ name, role, location, content }),
       }),
     ]);
-    const channels = ["telegram", "email"] as const;
+    const channels = ["core", "telegram", "email"] as const;
     results.forEach((r, i) => {
       if (r.status === "rejected") {
         console.error(`[REVIEW] channel ${channels[i]} threw`, {

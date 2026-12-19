@@ -21,6 +21,11 @@ import {
 } from "@/lib/telegram";
 import { isEmailConfigured, sendEmail } from "@/lib/email";
 import {
+  isCoreConfigured,
+  pushAddendumToCore,
+  pushSubmissionToCore,
+} from "@/lib/core";
+import {
   isMetaCapiConfigured,
   sendMetaLeadEvent,
   type MetaLeadEvent,
@@ -66,6 +71,11 @@ export type DeliverOptions = {
    *  configured) a server-side `Lead` event is fired alongside the
    *  delivery channels, deduped with the browser Pixel via `eventId`. */
   meta?: MetaLeadEvent;
+  /** Page the lead came from (path only) — shown on the lead in the core. */
+  page?: string;
+  /** Stable id of this submission (the form's eventId). Sent to the core
+   *  as Idempotency-Key so a retried delivery never creates two deals. */
+  submissionId?: string;
 };
 
 /** Russian-labelled, human-readable package/budget for Telegram + email. */
@@ -88,7 +98,7 @@ function formatUtm(utm: Record<string, string> | undefined): string {
 /** Are any outbound channels configured at all? */
 export function isAnyLeadChannelConfigured(): boolean {
   return (
-    isTelegramConfigured() || isEmailConfigured()
+    isTelegramConfigured() || isEmailConfigured() || isCoreConfigured()
   );
 }
 
@@ -191,7 +201,32 @@ export async function deliverLead(
   const subjectSource = source === "chat" ? " (Vanessa)" : "";
 
   // Delivery channels — these are what actually get the lead to the team.
+  // The core (crm-core) turns the lead into a company + contact + deal in
+  // the sales pipeline; Telegram and email stay as instant pings.
   const deliveryTasks: Promise<boolean>[] = [
+    pushSubmissionToCore(
+      {
+        kind,
+        channel: source === "chat" ? "chat" : "form",
+        name: lead.name,
+        contact: lead.contact,
+        phone: lead.phone,
+        business: lead.business && lead.business !== "—" ? lead.business : undefined,
+        message: lead.request && lead.request !== "—" ? lead.request : undefined,
+        package: lead.package,
+        budget: lead.budget,
+        locale,
+        page: opts.page,
+        duplicate,
+        utm: lead.utm,
+        external_id: (opts.submissionId ?? opts.meta?.eventId)?.slice(0, 64),
+        preferred_channel: lead.channel,
+        answers: lead.noCalls
+          ? { "Как связаться": "Только сообщения, без звонков" }
+          : undefined,
+      },
+      opts.submissionId ?? opts.meta?.eventId,
+    ),
     notifyTelegram(lead, opts),
     sendEmail({
       subject: `${duplicate ? "[duplicate] " : ""}${subjectKind}${subjectSource}: ${lead.name}`,
@@ -218,7 +253,7 @@ export async function deliverLead(
     capiEnabled ? capiTask.catch(() => false) : Promise.resolve(false),
   ]);
 
-  const channels = ["telegram", "email"] as const;
+  const channels = ["core", "telegram", "email"] as const;
   results.forEach((r, i) => {
     if (r.status === "rejected") {
       console.error(`[LEAD] channel ${channels[i]} threw`, {
@@ -295,6 +330,18 @@ export async function deliverLeadDetails(d: LeadDetails): Promise<boolean> {
   ];
 
   const results = await Promise.allSettled([
+    // Same lead and deal in the core, found by the step-1 event id.
+    d.eventId
+      ? pushAddendumToCore(d.eventId, {
+          kind: "lead",
+          name: d.name,
+          contact: d.contact,
+          business: d.business || undefined,
+          package: d.package,
+          budget: d.budget,
+          message: d.request || undefined,
+        })
+      : Promise.resolve(false),
     isTelegramConfigured()
       ? sendTelegramMessage(tgLines.join("\n"))
       : Promise.resolve(false),

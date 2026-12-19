@@ -238,6 +238,22 @@ export async function POST(req: Request) {
   // a slow Telegram/Email upstream made the user wait for the
   // slowest one — even though `fetchWithTimeout` caps each at 5s, that
   // is still up to 5s of perceived form latency per channel.
+  // Path of the page the form was sent from + the form's event id: the
+  // core shows the page on the lead and dedupes retries by the id.
+  const rawSubmissionId = (body as Record<string, unknown>).eventId;
+  const submissionId =
+    meta?.eventId ??
+    (typeof rawSubmissionId === "string" && rawSubmissionId.trim()
+      ? rawSubmissionId.trim().slice(0, 100)
+      : undefined);
+  let page: string | undefined;
+  try {
+    const referer = req.headers.get("referer");
+    if (referer) page = new URL(referer).pathname.slice(0, 300);
+  } catch {
+    page = undefined;
+  }
+
   after(() =>
     deliverLead(lead, {
       duplicate: isDuplicate,
@@ -245,6 +261,8 @@ export async function POST(req: Request) {
       locale,
       source: "website",
       meta,
+      page,
+      submissionId,
     }),
   );
 

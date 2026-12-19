@@ -20,6 +20,7 @@ import ScrollProgress from "@/components/decor/ScrollProgress";
 import SmoothScroll from "@/components/decor/SmoothScroll";
 import ClientOverlays from "@/components/overlays/ClientOverlays";
 import TagManager from "@/components/system/TagManager";
+import CoreAnalytics from "@/components/system/CoreAnalytics";
 import LegacyAnchors from "@/components/system/LegacyAnchors";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -238,6 +239,7 @@ export default async function LocaleLayout(
             cookie-consent gate (Consent Mode v2 for GA, accept-only for
             Meta). */}
         <TagManager />
+        <CoreAnalytics />
       </body>
     </html>
   );
