@@ -6,7 +6,6 @@
  */
 
 export const LEAD_DRAFT_KEY = "st-lead-draft-v1";
-export const LEAD_MODE_KEY = "st-lead-mode-v1";
 
 export type LeadPackage =
   | "not_sure"
@@ -22,9 +21,15 @@ export type LeadBudget =
   | "3k_10k"
   | "10k_plus";
 
+/** Where the visitor wants us to reach them. */
+export type LeadChannel = "telegram" | "whatsapp" | "viber" | "call" | "email";
+
 export type LeadDraft = {
   name: string;
   contact: string;
+  channel: LeadChannel | "";
+  /** "Messages only, please don't call." */
+  noCalls: boolean;
   business: string;
   request: string;
   package: LeadPackage;
@@ -63,12 +68,28 @@ export const BUDGET_LABELS: Record<
   "10k_plus": { ru: "$10 000+ / мес", en: "$10k+/mo" },
 };
 
+export const CHANNEL_LABELS: Record<LeadChannel, { ru: string; en: string }> =
+  {
+    telegram: { ru: "Telegram", en: "Telegram" },
+    whatsapp: { ru: "WhatsApp", en: "WhatsApp" },
+    viber: { ru: "Viber", en: "Viber" },
+    call: { ru: "Звонок", en: "Phone call" },
+    email: { ru: "Email", en: "Email" },
+  };
+
 // hasOwnProperty, not `in`: `in` walks the prototype chain, so hostile
 // input like "toString" would pass the guard and index an undefined label.
 export function isLeadPackage(v: unknown): v is LeadPackage {
   return (
     typeof v === "string" &&
     Object.prototype.hasOwnProperty.call(PACKAGE_LABELS, v)
+  );
+}
+
+export function isLeadChannel(v: unknown): v is LeadChannel {
+  return (
+    typeof v === "string" &&
+    Object.prototype.hasOwnProperty.call(CHANNEL_LABELS, v)
   );
 }
 
@@ -88,6 +109,8 @@ export function readLeadDraft(): LeadDraft | null {
     return {
       name: typeof parsed.name === "string" ? parsed.name : "",
       contact: typeof parsed.contact === "string" ? parsed.contact : "",
+      channel: isLeadChannel(parsed.channel) ? parsed.channel : "",
+      noCalls: parsed.noCalls === true,
       business: typeof parsed.business === "string" ? parsed.business : "",
       request: typeof parsed.request === "string" ? parsed.request : "",
       package: isLeadPackage(parsed.package) ? parsed.package : "not_sure",
@@ -103,6 +126,8 @@ export function writeLeadDraft(draft: LeadDraft): void {
     const empty =
       !draft.name &&
       !draft.contact &&
+      !draft.channel &&
+      !draft.noCalls &&
       !draft.business &&
       !draft.request &&
       draft.package === "not_sure" &&

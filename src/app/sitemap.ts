@@ -1,8 +1,11 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/siteConfig";
 import { LOCALES } from "@/i18n/config";
-import { languageAlternates } from "@/lib/localizedMeta";
+import { languageAlternates, languageAlternatesFor } from "@/lib/localizedMeta";
 import { SERVICES } from "@/data/services";
+import { REGIONS } from "@/data/geo/regions";
+import { CITIES } from "@/data/geo/cities";
+import { ARTICLES, articleLocales } from "@/data/blog";
 
 const PAGES = [
   { path: "", priority: 1, changeFrequency: "weekly" as const },
@@ -10,6 +13,8 @@ const PAGES = [
   { path: "/cases", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/process", priority: 0.7, changeFrequency: "monthly" as const },
   { path: "/faq", priority: 0.6, changeFrequency: "monthly" as const },
+  { path: "/locations", priority: 0.7, changeFrequency: "weekly" as const },
+  { path: "/blog", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/about", priority: 0.5, changeFrequency: "monthly" as const },
   { path: "/team", priority: 0.5, changeFrequency: "monthly" as const },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" as const },
@@ -50,6 +55,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   for (const service of SERVICES) {
     push(`/services/${service.slug}`, 0.7, "monthly");
+  }
+
+  for (const region of REGIONS) {
+    push(`/locations/${region.slug}`, 0.6, "monthly");
+  }
+  for (const city of CITIES) {
+    push(`/locations/${city.region}/${city.slug}`, 0.7, "monthly");
+  }
+
+  // Articles exist only in the locales they were written in.
+  for (const article of ARTICLES) {
+    const path = `/blog/${article.slug}`;
+    const locales = articleLocales(article);
+    for (const locale of locales) {
+      entries.push({
+        url: `${siteConfig.url}/${locale}${path}`,
+        lastModified: new Date(`${article.updated ?? article.published}T12:00:00Z`),
+        changeFrequency: "monthly",
+        priority: 0.6,
+        alternates: { languages: languageAlternatesFor(path, locales) },
+      });
+    }
   }
 
   return entries;

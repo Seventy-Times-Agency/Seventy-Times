@@ -68,6 +68,8 @@ export default function Footer() {
           <Link href={localePath("/cases")}>{t.navCases}</Link>
           <Link href={localePath("/process")}>{t.navWork}</Link>
           <Link href={localePath("/faq")}>{t.ftFaq}</Link>
+          <Link href={localePath("/blog")}>{t.ftBlog}</Link>
+          <Link href={localePath("/locations")}>{t.ftLocations}</Link>
           <a href={`${onHome ? "" : home}#review`} title={t.ftReviewNote}>
             {t.ftReview}
           </a>

@@ -1,5 +1,5 @@
 import { NextResponse, after } from "next/server";
-import { randomUUID } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 import {
   checkOrigin,
   enforceBodyLimit,
@@ -27,8 +27,10 @@ import {
 import { isPlausibleContact } from "@/lib/contactValidation";
 import {
   isLeadBudget,
+  isLeadChannel,
   isLeadPackage,
   type LeadBudget,
+  type LeadChannel,
   type LeadPackage,
 } from "@/lib/leadDraft";
 
@@ -38,8 +40,11 @@ export const dynamic = "force-dynamic";
 type LeadPayload = {
   name: string;
   contact: string;
-  business: string;
-  request: string;
+  /** Optional: the website form sends only name + contact first. */
+  business?: string;
+  request?: string;
+  channel?: LeadChannel;
+  noCalls?: boolean;
   package?: LeadPackage;
   budget?: LeadBudget;
   phone?: string;
@@ -61,9 +66,17 @@ function isValid(p: unknown): p is LeadPayload {
   return (
     typeof r.name === "string" &&
     typeof r.contact === "string" &&
-    typeof r.business === "string" &&
-    typeof r.request === "string"
+    (r.business === undefined || typeof r.business === "string") &&
+    (r.request === undefined || typeof r.request === "string")
   );
+}
+
+/** Short human-friendly request id: 6 chars, no look-alikes (0/O, 1/I). */
+const ID_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function newLeadId(): string {
+  let id = "";
+  for (let i = 0; i < 6; i++) id += ID_ALPHABET[randomInt(ID_ALPHABET.length)];
+  return id;
 }
 
 export async function POST(req: Request) {
@@ -101,8 +114,11 @@ export async function POST(req: Request) {
 
   const name = body.name.trim();
   const contact = body.contact.trim();
-  const business = body.business.trim();
-  const request = body.request.trim();
+  const business = (body.business ?? "").trim();
+  const request = (body.request ?? "").trim();
+  const rawChannel = (body as Record<string, unknown>).channel;
+  const channel = isLeadChannel(rawChannel) ? rawChannel : undefined;
+  const noCalls = (body as Record<string, unknown>).noCalls === true;
   const rawPackage = (body as Record<string, unknown>).package;
   const leadPackage = isLeadPackage(rawPackage) ? rawPackage : undefined;
   const rawBudget = (body as Record<string, unknown>).budget;
@@ -116,7 +132,7 @@ export async function POST(req: Request) {
   const kind: LeadKind = rawKind === "callback" ? "callback" : "lead";
   const utm = sanitizeUtm((body as Record<string, unknown>).utm);
 
-  if (!name || !contact || !business || !request) {
+  if (!name || !contact) {
     return NextResponse.json({ error: "MISSING_FIELDS" }, { status: 400 });
   }
 
@@ -171,11 +187,15 @@ export async function POST(req: Request) {
     ?.match(/(?:^|;\s*)lang=(en|ru|uk|ua)/);
   const locale = localeMatch?.[1] === "ua" ? "uk" : (localeMatch?.[1] ?? "en");
 
-  const lead: LeadPayload = {
+  const leadId = newLeadId();
+  const lead = {
+    leadId,
     name,
     contact,
     business,
     request,
+    channel,
+    noCalls,
     package: leadPackage,
     budget: leadBudget,
     phone,
@@ -218,6 +238,22 @@ export async function POST(req: Request) {
   // a slow Telegram/Email upstream made the user wait for the
   // slowest one — even though `fetchWithTimeout` caps each at 5s, that
   // is still up to 5s of perceived form latency per channel.
+  // Path of the page the form was sent from + the form's event id: the
+  // core shows the page on the lead and dedupes retries by the id.
+  const rawSubmissionId = (body as Record<string, unknown>).eventId;
+  const submissionId =
+    meta?.eventId ??
+    (typeof rawSubmissionId === "string" && rawSubmissionId.trim()
+      ? rawSubmissionId.trim().slice(0, 100)
+      : undefined);
+  let page: string | undefined;
+  try {
+    const referer = req.headers.get("referer");
+    if (referer) page = new URL(referer).pathname.slice(0, 300);
+  } catch {
+    page = undefined;
+  }
+
   after(() =>
     deliverLead(lead, {
       duplicate: isDuplicate,
@@ -225,8 +261,10 @@ export async function POST(req: Request) {
       locale,
       source: "website",
       meta,
+      page,
+      submissionId,
     }),
   );
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, leadId });
 }
