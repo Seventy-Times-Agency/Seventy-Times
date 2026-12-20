@@ -1,7 +1,13 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
-import { getSystemPrompt } from "@/lib/systemPrompt";
+import {
+  createLeakGuard,
+  HOLDBACK,
+  LEAK_REPLY,
+} from "@/lib/vanessaGuard";
+import { getSystemPrompt, VANESSA_RULES } from "@/lib/systemPrompt";
+import { stripMoods } from "@/lib/vanessaMood";
 import { fbcFromClickId, geoFromHeaders, parseFbCookies } from "@/lib/metaCapi";
 import { sanitizeUtm } from "@/lib/utm";
 import {
@@ -455,6 +461,28 @@ export async function POST(req: Request) {
       let fullReply = "";
       let success = false;
 
+      // Leak guard: the last HOLDBACK characters stay on the server until
+      // the reply so far has been checked against the prompt, so a
+      // prompt dump is cut before it reaches the browser.
+      const guard = createLeakGuard(VANESSA_RULES);
+      let released = 0;
+      let leaked = false;
+      // Mood tags ([[mood:NAME]]) are cut out of the visible text and sent
+      // as {"mood"} events; `released` counts visible characters.
+      let moodsSent = 0;
+      const release = (all: boolean) => {
+        const { text, moods } = stripMoods(fullReply, all);
+        if (moods.length > moodsSent) {
+          send({ mood: moods[moods.length - 1] });
+          moodsSent = moods.length;
+        }
+        const upTo = all ? text.length : text.length - HOLDBACK;
+        if (upTo > released) {
+          send({ text: text.slice(released, upTo) });
+          released = upTo;
+        }
+      };
+
       try {
         for (let round = 0; ; round++) {
           const upstream = client.messages.stream(
@@ -481,11 +509,24 @@ export async function POST(req: Request) {
               event.delta.type === "text_delta"
             ) {
               fullReply += event.delta.text;
-              send({ text: event.delta.text });
+              if (guard.leaks(fullReply)) {
+                leaked = true;
+                break;
+              }
+              release(false);
             }
           }
 
+          if (leaked) {
+            upstream.abort();
+            console.warn("[CHAT] prompt leak blocked");
+            send({ replace: LEAK_REPLY[locale as keyof typeof LEAK_REPLY] ?? LEAK_REPLY.en });
+            success = true;
+            send({ done: true });
+            break;
+          }
           if (req.signal.aborted) break;
+          release(true);
 
           const finalMsg = await upstream.finalMessage();
 
