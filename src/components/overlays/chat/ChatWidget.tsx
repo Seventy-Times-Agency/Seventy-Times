@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import VanessaAvatar from "@/components/ui/VanessaAvatar";
+import { VanessaPose } from "@/components/vanessa/VanessaPicture";
 import { AnimatePresence, motion } from "framer-motion";
 import { useT } from "@/i18n/context";
 import { track } from "@/lib/analytics";
@@ -51,6 +52,10 @@ export default function ChatWidget() {
   const [loading, setLoading] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [showNudge, setShowNudge] = useState(false);
+  // A first message handed over by an "Ask her" button elsewhere on the site.
+  const [pendingPrompt, setPendingPrompt] = useState<string | null>(null);
+  // Vanessa's "happy" pose after she captured a lead, until the next message.
+  const [celebrate, setCelebrate] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const lastLocaleRef = useRef(locale);
@@ -109,7 +114,11 @@ export default function ChatWidget() {
   }, [messages, hydrated]);
 
   useEffect(() => {
-    const handler = () => setOpen(true);
+    const handler = (e: Event) => {
+      setOpen(true);
+      const prompt = (e as CustomEvent<{ prompt?: string } | undefined>).detail?.prompt;
+      if (typeof prompt === "string" && prompt.trim()) setPendingPrompt(prompt.trim());
+    };
     window.addEventListener("open-chat", handler);
     return () => window.removeEventListener("open-chat", handler);
   }, []);
@@ -206,6 +215,7 @@ export default function ChatWidget() {
     setMessages(next);
     setInput("");
     setLoading(true);
+    setCelebrate(false);
 
     // Append an empty assistant bubble we can stream into.
     setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
@@ -276,6 +286,7 @@ export default function ChatWidget() {
             // Meta Pixel as a standard "Lead" event).
             if (parsed.action === "lead_captured") {
               track("chat_lead_captured", undefined, parsed.eventId);
+              setCelebrate(true);
               continue;
             }
             // The server's leak guard swapped the reply for a safe one.
@@ -323,6 +334,13 @@ export default function ChatWidget() {
     // locale, but cherry-picking creates dependency holes if the
     // strings used inside `send` ever expand.
   }, [input, loading, messages, locale, t]);
+
+  useEffect(() => {
+    if (!open || !hydrated || loading || !pendingPrompt) return;
+    const prompt = pendingPrompt;
+    setPendingPrompt(null);
+    void send(prompt);
+  }, [open, hydrated, loading, pendingPrompt, send]);
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
@@ -403,9 +421,23 @@ export default function ChatWidget() {
                     role="status"
                     aria-label={t.chatStatus}
                   >
-                    <span className={styles.typingDot} />
-                    <span className={styles.typingDot} />
-                    <span className={styles.typingDot} />
+                    <VanessaPose pose="thinking" alt="" height={170} className={`${styles.pose} ${styles.poseThinking}`} />
+                    <span className={styles.dots}>
+                      <span className={styles.typingDot} />
+                      <span className={styles.typingDot} />
+                      <span className={styles.typingDot} />
+                    </span>
+                  </motion.div>
+                )}
+                {celebrate && !loading && (
+                  <motion.div
+                    key="celebrate"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className={styles.celebrate}
+                  >
+                    <VanessaPose pose="happy" alt={t.chatAlt} height={210} className={`${styles.pose} ${styles.poseHappy}`} />
                   </motion.div>
                 )}
               </AnimatePresence>

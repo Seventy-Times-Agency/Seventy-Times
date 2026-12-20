@@ -57,6 +57,11 @@ src/
 │   │   ├── not-found.tsx         Branded localized 404
 │   │   ├── about/                /<locale>/about
 │   │   ├── team/                 /<locale>/team
+│   │   ├── vanessa/              /<locale>/vanessa — Vanessa's own page
+│   │   │                         (hero, passport, moods, "Vanessa's day"
+│   │   │                         story, AI-bot bridge, prompts into the
+│   │   │                         chat). Linked from /about and the footer,
+│   │   │                         NOT from the landing (owner's decision)
 │   │   │                         /<locale>/cases/<id> 308s to /cases
 │   │   │                         (next.config redirects): no per-case pages
 │   │   ├── services/[slug]/      /<locale>/services/<id> — per-service page
@@ -193,6 +198,10 @@ src/
                                   sets x-locale header (read by not-found),
                                   refreshes cookie, blocks scanner UAs.
 public/
+├── vanessa/day/, vanessa/poses/  Office scenes (3:4) and transparent
+│                                 full-height poses, AVIF + WebP sizes;
+│                                 rendered by components/vanessa/
+│                                 VanessaPicture.tsx. Copy in data/vanessa.ts
 ├── vanessa/                      Vanessa character assets: avatar.webp,
 │                                 avatar-smile.webp, avatar-header.webp, wave +
 │                                 blink clips (webm/mp4). Rendered by
@@ -556,7 +565,10 @@ than adding a new `max-width` block.
   open, off under prefers-reduced-motion). Header and the landing band use
   the still portrait. Vanessa is an AI assistant: keep her an illustrated
   character, never a human photo (honesty principle). Source pack with poses
-  for social content is outside the repo (Seventy times Hub).
+  for social content is outside the repo (Seventy times Hub). In the chat
+  she shows a cropped "thinking" pose while typing and a "happy" pose after
+  `lead_captured`. `open-chat` takes an optional `detail.prompt` (see
+  `openVanessaChat()` in data/vanessa.ts) that is sent as the first message.
 - **Middleware** runs on every page route (locale routing) and `/api/*`.
   Static assets and the file-based prerender outputs are excluded by
   the `matcher`.

@@ -65,6 +65,7 @@ export default function Footer() {
           <span className={styles.colTitle}>{t.ftCompany}</span>
           <Link href={localePath("/about")}>{t.ftAbout}</Link>
           <Link href={localePath("/team")}>{t.ftTeam}</Link>
+          <Link href={localePath("/vanessa")}>Vanessa</Link>
           <Link href={localePath("/cases")}>{t.navCases}</Link>
           <Link href={localePath("/process")}>{t.navWork}</Link>
           <Link href={localePath("/faq")}>{t.ftFaq}</Link>

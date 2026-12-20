@@ -17,6 +17,7 @@ const PAGES = [
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/about", priority: 0.5, changeFrequency: "monthly" as const },
   { path: "/team", priority: 0.5, changeFrequency: "monthly" as const },
+  { path: "/vanessa", priority: 0.5, changeFrequency: "monthly" as const },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" as const },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" as const },
   { path: "/imprint", priority: 0.3, changeFrequency: "yearly" as const },

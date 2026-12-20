@@ -291,11 +291,43 @@
 .typing {
   align-self: flex-start;
   display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.dots {
+  display: flex;
   gap: 5px;
   padding: 14px 18px;
   border-radius: 4px 16px 16px 16px;
   background: rgba(200, 212, 222, 0.04);
   border: 1px solid var(--line);
+}
+
+/* Vanessa's full-height pose: thinking while she types, happy after a lead. */
+/* Cropped to head and hands: a full figure would be a matchstick here. */
+.pose {
+  display: block;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.pose img {
+  display: block;
+  max-width: none;
+}
+
+.poseThinking {
+  height: 72px;
+}
+
+.poseHappy {
+  height: 100px;
+}
+
+.celebrate {
+  align-self: flex-start;
 }
 
 .typingDot {

@@ -5,6 +5,8 @@ import { useT } from "@/i18n/context";
 import { TEAM } from "@/data/team";
 import Reveal from "@/components/ui/Reveal";
 import TeamGrid from "@/components/sections/team/TeamGrid";
+import { VanessaPose } from "@/components/vanessa/VanessaPicture";
+import { VANESSA_ABOUT as V } from "@/data/vanessa";
 import legal from "@/components/legal/LegalPage.module.css";
 import styles from "./AboutClient.module.css";
 
@@ -14,7 +16,7 @@ import styles from "./AboutClient.module.css";
  * already covers the rest of the site.
  */
 export default function AboutClient() {
-  const { t, localePath } = useT();
+  const { t, locale, localePath } = useT();
   const home = localePath("/");
 
   return (
@@ -42,6 +44,20 @@ export default function AboutClient() {
             <TeamGrid nameAs="h3" />
           </section>
         )}
+
+        <section className={styles.vanessa} aria-labelledby="about-vanessa-title">
+          <VanessaPose pose="happy" alt="" height={360} className={styles.vanessaPose} />
+          <div className={styles.vanessaCopy}>
+            <span className="eyebrow">{V.eyebrow[locale]}</span>
+            <h2 className={styles.vanessaTitle} id="about-vanessa-title">
+              {V.title[locale]}
+            </h2>
+            <p className={styles.teamLead}>{V.text[locale]}</p>
+            <Link href={localePath("/vanessa")} className={styles.vanessaBtn}>
+              {V.cta[locale]} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </section>
 
         <Reveal>
           <div className={legal.cta}>
