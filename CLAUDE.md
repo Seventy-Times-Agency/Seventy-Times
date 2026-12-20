@@ -569,6 +569,13 @@ than adding a new `max-width` block.
   she shows a cropped "thinking" pose while typing and a "happy" pose after
   `lead_captured`. `open-chat` takes an optional `detail.prompt` (see
   `openVanessaChat()` in data/vanessa.ts) that is sent as the first message.
+- **Vanessa's mood face** in the chat header (`components/vanessa/VanessaMoodFace.tsx`,
+  images `public/vanessa/moods/*.webp`): the model starts each reply with a
+  `[[mood:NAME]]` tag (rules in `lib/systemPrompt.ts`, "Your face in the
+  chat"); `/api/chat` strips it (`lib/vanessaMood.ts`) and emits
+  `{"mood":"..."}` before the text. Moods: neutral, warm, wave, thinking,
+  laugh, thumbs, happy. The widget shows `thinking` while waiting, `happy`
+  after `lead_captured`, `neutral` on errors.
 - **Middleware** runs on every page route (locale routing) and `/api/*`.
   Static assets and the file-based prerender outputs are excluded by
   the `matcher`.

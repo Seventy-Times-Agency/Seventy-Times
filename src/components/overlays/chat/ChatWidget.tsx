@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import VanessaAvatar from "@/components/ui/VanessaAvatar";
 import { VanessaPose } from "@/components/vanessa/VanessaPicture";
+import VanessaMoodFace from "@/components/vanessa/VanessaMoodFace";
+import { isVanessaMood, type VanessaMood } from "@/lib/vanessaMood";
 import { AnimatePresence, motion } from "framer-motion";
 import { useT } from "@/i18n/context";
 import { track } from "@/lib/analytics";
@@ -56,6 +58,9 @@ export default function ChatWidget() {
   const [pendingPrompt, setPendingPrompt] = useState<string | null>(null);
   // Vanessa's "happy" pose after she captured a lead, until the next message.
   const [celebrate, setCelebrate] = useState(false);
+  // Her face in the header: "thinking" while she types, then the mood the
+  // reply names ({"mood"} events), "happy" after a captured lead.
+  const [mood, setMood] = useState<VanessaMood>("warm");
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const lastLocaleRef = useRef(locale);
@@ -216,6 +221,7 @@ export default function ChatWidget() {
     setInput("");
     setLoading(true);
     setCelebrate(false);
+    setMood("thinking");
 
     // Append an empty assistant bubble we can stream into.
     setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
@@ -265,6 +271,7 @@ export default function ChatWidget() {
               error?: string;
               action?: string;
               eventId?: string;
+              mood?: string;
             };
             try {
               parsed = JSON.parse(line);
@@ -287,6 +294,11 @@ export default function ChatWidget() {
             if (parsed.action === "lead_captured") {
               track("chat_lead_captured", undefined, parsed.eventId);
               setCelebrate(true);
+              setMood("happy");
+              continue;
+            }
+            if (isVanessaMood(parsed.mood)) {
+              setMood(parsed.mood);
               continue;
             }
             // The server's leak guard swapped the reply for a safe one.
@@ -319,6 +331,7 @@ export default function ChatWidget() {
     }
 
     if (errored || streamed.length === 0) {
+      setMood("neutral");
       const fallback = streamed.length === 0 ? t.chatError : t.chatFallback;
       setMessages((prev) => {
         const copy = prev.slice(0, -1);
@@ -375,7 +388,7 @@ export default function ChatWidget() {
           >
             <div className={styles.header}>
               <div className={styles.avatar}>
-                <VanessaAvatar title={t.chatAlt} />
+                <VanessaMoodFace mood={mood} title={t.chatAlt} />
               </div>
               <div className={styles.meta}>
                 <span className={styles.name}>{t.chatName}</span>
