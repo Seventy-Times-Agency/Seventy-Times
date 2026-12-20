@@ -576,6 +576,17 @@ than adding a new `max-width` block.
   `{"mood":"..."}` before the text. Moods: neutral, warm, wave, thinking,
   laugh, thumbs, happy. The widget shows `thinking` while waiting, `happy`
   after `lead_captured`, `neutral` on errors.
+- **Chat streaming is paced on the client** (`overlays/chat/streamPacer.ts`):
+  text chunks go into a buffer and are revealed on animation frames at a
+  steady speed that rises with the backlog, so bursts (and the leak guard's
+  held-back tail) don't make the bubble jump. The reply bubble opens with
+  its first characters; the list glides to the bottom unless the visitor
+  scrolled up (then a "jump down" button shows).
+- **Voice messages** (`overlays/chat/useDictation.ts`): the browser's own
+  speech recognition (Chrome, Edge, Safari) turns speech into text and it is
+  sent as a normal message marked `voice`. No audio reaches our server; the
+  browser vendor does the recognition. Firefox has no API, so no mic button.
+  Needs `microphone=(self)` in the Permissions-Policy header (next.config).
 - **Middleware** runs on every page route (locale routing) and `/api/*`.
   Static assets and the file-based prerender outputs are excluded by
   the `matcher`.

@@ -1,4 +1,6 @@
 .widget {
+  --mint: #6fe3cf;
+  --mint-rgb: 111, 227, 207;
   position: fixed;
   bottom: 28px;
   right: 28px;
@@ -135,12 +137,14 @@
 
 /* Panel ───────────────────────────────────────────────── */
 .panel {
+  position: relative;
   width: 390px;
   max-width: calc(100vw - 40px);
   max-height: min(580px, calc(100vh - 140px));
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
   background:
+    radial-gradient(120% 60% at 0% 0%, rgba(var(--mint-rgb), 0.07) 0%, transparent 60%),
     linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
   box-shadow: var(--shadow-xl);
   display: flex;
@@ -161,11 +165,12 @@
 }
 
 .avatar {
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(var(--mint-rgb), 0.5);
+  box-shadow: 0 0 0 3px rgba(var(--mint-rgb), 0.08), 0 6px 22px -8px rgba(var(--mint-rgb), 0.55);
   flex-shrink: 0;
 }
 
@@ -184,7 +189,7 @@
 }
 
 .name {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
@@ -192,20 +197,27 @@
 .status {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-dim);
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .statusDot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--accent-green);
-  box-shadow: 0 0 6px var(--accent-green);
+  background: var(--mint);
+  box-shadow: 0 0 8px rgba(var(--mint-rgb), 0.8);
+}
+
+.statusBusy {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.7); }
 }
 
 .closeBtn {
@@ -257,8 +269,7 @@
   padding: 20px 18px 10px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  scroll-behavior: smooth;
+  gap: 10px;
   scrollbar-width: thin;
   scrollbar-color: rgba(200, 212, 222, 0.15) transparent;
 }
@@ -274,18 +285,73 @@
 
 .userBubble {
   align-self: flex-end;
-  background: var(--accent);
+  background: linear-gradient(180deg, var(--accent-strong) 0%, var(--accent) 100%);
   color: var(--black);
-  border-radius: 16px 16px 4px 16px;
+  border-radius: 18px 18px 6px 18px;
   font-weight: 600;
+  box-shadow: 0 8px 24px -14px rgba(200, 212, 222, 0.7);
 }
 
 .botBubble {
   align-self: flex-start;
-  background: rgba(200, 212, 222, 0.04);
+  background: rgba(200, 212, 222, 0.055);
   border: 1px solid var(--line);
   color: var(--text);
-  border-radius: 4px 16px 16px 16px;
+  border-radius: 6px 18px 18px 18px;
+}
+
+.botBubble strong {
+  color: var(--white);
+  font-weight: 700;
+}
+
+/* Soft caret at the end of a reply that is still flowing in. */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  border-radius: 1px;
+  background: var(--mint);
+  animation: caret 1s ease-in-out infinite;
+}
+
+@keyframes caret {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.15; }
+}
+
+.voiceTag {
+  display: inline-flex;
+  vertical-align: -0.2em;
+  margin-right: 6px;
+  opacity: 0.6;
+}
+
+.voiceTag svg {
+  width: 14px;
+  height: 14px;
+}
+
+.jump {
+  position: absolute;
+  right: 16px;
+  bottom: 84px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-card);
+  z-index: 2;
+}
+
+.jump:hover {
+  border-color: var(--mint);
 }
 
 .typing {
@@ -334,7 +400,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--mint);
   animation: blink 1.3s ease-in-out infinite;
 }
 
@@ -344,7 +410,10 @@
 /* Stop the perpetual typing-indicator blink for motion-sensitive
    users — the three dots stay visible at full opacity. */
 @media (prefers-reduced-motion: reduce) {
-  .typingDot {
+  .typingDot,
+  .caret,
+  .statusBusy,
+  .recDot {
     animation: none;
     opacity: 1;
   }
@@ -387,6 +456,7 @@
 /* Input ────────────────────────────────────────────────── */
 .inputRow {
   display: flex;
+  align-items: flex-end;
   gap: 8px;
   padding: 14px 16px;
   border-top: 1px solid var(--line);
@@ -396,8 +466,16 @@
 
 .input {
   flex: 1;
+  min-width: 0;
+  display: block;
+  resize: none;
+  max-height: 120px;
+  overflow-y: auto;
+  line-height: 1.45;
+  font-family: inherit;
+  color: var(--text);
   padding: 12px 16px;
-  border-radius: var(--radius-pill);
+  border-radius: 22px;
   background: rgba(200, 212, 222, 0.04);
   border: 1px solid var(--line);
   /* 16px on mobile so iOS Safari doesn't auto-zoom on focus; desktop
@@ -449,6 +527,101 @@
 .sendBtn:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+
+.micBtn {
+  background: rgba(var(--mint-rgb), 0.1);
+  color: var(--mint);
+  box-shadow: inset 0 0 0 1px rgba(var(--mint-rgb), 0.45);
+}
+
+.micBtn:hover:not(:disabled) {
+  background: var(--mint);
+  color: var(--black);
+}
+
+/* Voice recording ───────────────────────────────────────── */
+.recordRow {
+  align-items: center;
+}
+
+.iconBtn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: var(--text-muted);
+  border: 1px solid var(--line);
+  background: transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.iconBtn:hover {
+  color: var(--white);
+  border-color: var(--line-hi);
+}
+
+.recording {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 22px;
+  background: rgba(var(--mint-rgb), 0.07);
+  border: 1px solid rgba(var(--mint-rgb), 0.4);
+}
+
+.recDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--mint);
+  box-shadow: 0 0 0 0 rgba(var(--mint-rgb), 0.6);
+  animation: rec 1.4s ease-out infinite;
+}
+
+@keyframes rec {
+  0% { box-shadow: 0 0 0 0 rgba(var(--mint-rgb), 0.6); }
+  100% { box-shadow: 0 0 0 10px rgba(var(--mint-rgb), 0); }
+}
+
+.recClock {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--mint);
+  flex-shrink: 0;
+}
+
+.recText {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.recPh {
+  color: var(--text-dim);
+}
+
+.voiceHint {
+  margin: 0;
+  padding: 8px 18px 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
 }
 
 /*  Base (mobile-first): formerly @media (max-width: 640px).  */
