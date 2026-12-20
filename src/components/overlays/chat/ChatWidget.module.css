@@ -470,7 +470,8 @@
   display: block;
   resize: none;
   max-height: 120px;
-  overflow-y: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
   line-height: 1.45;
   font-family: inherit;
   color: var(--text);

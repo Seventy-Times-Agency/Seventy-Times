@@ -326,8 +326,13 @@ export default function ChatWidget() {
   useLayoutEffect(() => {
     const el = inputRef.current;
     if (!el) return;
+    // border-box: add the borders, or the box is 2px short of its text
+    // and shows a scrollbar. Scrolling only once it hits the cap.
     el.style.height = "auto";
-    el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
+    const borders = el.offsetHeight - el.clientHeight;
+    const full = el.scrollHeight + borders;
+    el.style.height = `${Math.min(full, 120)}px`;
+    el.style.overflowY = full > 120 ? "auto" : "hidden";
   }, [input, open]);
 
   // Paints the visible part of the reply into the last bubble, opening
