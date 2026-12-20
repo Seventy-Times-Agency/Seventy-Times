@@ -25,7 +25,7 @@ export type DayScene = {
   lines: DayLine[];
 };
 
-const MAKSYM: Loc = { en: "Maksym", ru: "Максим", uk: "Максим" };
+const MANAGER: Loc = { en: "Manager", ru: "Менеджер", uk: "Менеджер" };
 
 export const VANESSA_DAY: DayScene[] = [
   {
@@ -39,19 +39,20 @@ export const VANESSA_DAY: DayScene[] = [
     },
     lines: [
       {
-        who: "vanessa",
+        who: "team",
+        name: MANAGER,
         text: {
-          en: "Good morning. The office is still empty, and I've already read the overnight requests and sorted them out.",
-          ru: "Доброе утро. Офис ещё пустой, а я уже прочитала ночные заявки и разложила их по полочкам.",
-          uk: "Доброго ранку. Офіс ще порожній, а я вже прочитала нічні заявки й розклала їх по поличках.",
+          en: "Morning, Vanessa. How was the night?",
+          ru: "Доброе утро, Ванесса. Как ночь?",
+          uk: "Доброго ранку, Ванесо. Як ніч?",
         },
       },
       {
         who: "vanessa",
         text: {
-          en: "Two from New York, one from Berlin. The manager walks in and everything's ready.",
-          ru: "Две из Нью-Йорка, одна из Берлина. Менеджер придёт, а всё уже готово.",
-          uk: "Дві з Нью-Йорка, одна з Берліна. Менеджер прийде, а все вже готово.",
+          en: "Morning! Three requests: two from New York, one from Berlin. They're already in the CRM with notes, so you won't need to ask again.",
+          ru: "Доброе! Три заявки: две из Нью-Йорка, одна из Берлина. Уже в CRM с заметками, переспрашивать ничего не придётся.",
+          uk: "Доброго! Три заявки: дві з Нью-Йорка, одна з Берліна. Вже в CRM із нотатками, перепитувати нічого не доведеться.",
         },
       },
     ],
@@ -59,11 +60,11 @@ export const VANESSA_DAY: DayScene[] = [
   {
     key: "rush",
     time: "11:20",
-    title: { en: "Rush hour", ru: "Запара", uk: "Запара" },
+    title: { en: "Midday", ru: "Разгар дня", uk: "Розпал дня" },
     alt: {
-      en: "Vanessa typing at her laptop with three chat windows around her",
-      ru: "Vanessa печатает за ноутбуком, вокруг три окна чата",
-      uk: "Vanessa друкує за ноутбуком, навколо три вікна чату",
+      en: "Vanessa typing at her laptop with chat windows around her",
+      ru: "Vanessa печатает за ноутбуком, вокруг окна чата",
+      uk: "Vanessa друкує за ноутбуком, навколо вікна чату",
     },
     lines: [
       {
@@ -78,9 +79,9 @@ export const VANESSA_DAY: DayScene[] = [
       {
         who: "vanessa",
         text: {
-          en: "One second, I've got three conversations going and they're all important. So, a dental clinic in Chicago: which neighbourhoods do your patients come from?",
-          ru: "Секунду, у меня тут три разговора, и все важные. Так, стоматология в Чикаго: из каких районов к вам идут пациенты?",
-          uk: "Секунду, у мене тут три розмови, і всі важливі. Так, стоматологія в Чикаго: з яких районів до вас ідуть пацієнти?",
+          en: "That happens a lot with clinics, and it's usually fixable. Where in Chicago do your patients come from? That's where we start.",
+          ru: "У клиник это частая история, и обычно она решается. Из каких районов Чикаго к вам идут пациенты? С этого и начнём.",
+          uk: "У клінік це часта історія, і зазвичай вона розв'язується. З яких районів Чикаго до вас ідуть пацієнти? З цього й почнемо.",
         },
       },
     ],
@@ -90,26 +91,35 @@ export const VANESSA_DAY: DayScene[] = [
     time: "14:05",
     title: { en: "The lull", ru: "Затишье", uk: "Затишшя" },
     alt: {
-      en: "Vanessa at her desk, chin on her hand, bored",
-      ru: "Vanessa за столом, подбородок на руке, скучает",
-      uk: "Vanessa за столом, підборіддя на руці, нудьгує",
+      en: "Vanessa at her desk, chin on her hand",
+      ru: "Vanessa за столом, подбородок на руке",
+      uk: "Vanessa за столом, підборіддя на руці",
     },
     lines: [
       {
-        who: "vanessa",
+        who: "visitor",
+        name: { en: "Visitor", ru: "Посетитель", uk: "Відвідувач" },
         text: {
-          en: "Quiet. I've rearranged the buttons on this site in my head four times already. Maksym, can I move just one for real?",
-          ru: "Тихо. Я уже четыре раза переставила кнопки на сайте в голове. Максим, можно хоть одну по-настоящему?",
-          uk: "Тихо. Я вже чотири рази переставила кнопки на сайті в голові. Максиме, можна хоч одну по-справжньому?",
+          en: "I'm just looking around, I don't need anything.",
+          ru: "Я просто смотрю сайт, мне ничего не нужно.",
+          uk: "Я просто дивлюся сайт, мені нічого не треба.",
         },
       },
-      { who: "team", name: MAKSYM, text: { en: "No.", ru: "Нет.", uk: "Ні." } },
       {
         who: "vanessa",
         text: {
-          en: "Fine. I'll reread the FAQ. For the fifth time.",
-          ru: "Ладно. Перечитаю FAQ. В пятый раз.",
-          uk: "Гаразд. Перечитаю FAQ. Уп'яте.",
+          en: "Look as long as you like. If you want, I'll show you a case from your field. What do you do?",
+          ru: "Смотрите на здоровье. Если хотите, покажу кейс из вашей сферы. Чем занимаетесь?",
+          uk: "Дивіться на здоров'я. Якщо хочете, покажу кейс із вашої сфери. Чим займаєтеся?",
+        },
+      },
+      {
+        who: "visitor",
+        name: { en: "Visitor", ru: "Посетитель", uk: "Відвідувач" },
+        text: {
+          en: "A flower shop in Vienna. Go on, show me.",
+          ru: "Цветочный магазин в Вене. Ну покажите.",
+          uk: "Квіткова крамниця у Відні. Ну покажіть.",
         },
       },
     ],
@@ -175,16 +185,25 @@ export const VANESSA_DAY: DayScene[] = [
     },
     lines: [
       {
+        who: "team",
+        name: MANAGER,
+        text: {
+          en: "Vanessa, what did we get today?",
+          ru: "Ванесса, что у нас за день?",
+          uk: "Ванесо, що в нас за день?",
+        },
+      },
+      {
         who: "vanessa",
         text: {
-          en: "Today: seven conversations, two requests, one joke about the Moon. The joker, by the way, is now a client.",
-          ru: "Итог дня: семь разговоров, две заявки, одна шутка про Луну. Шутник, кстати, теперь клиент.",
-          uk: "Підсумок дня: сім розмов, дві заявки, один жарт про Місяць. Жартівник, до речі, тепер клієнт.",
+          en: "Two requests: the clinic in Chicago and the barbershop in Brooklyn. Yes, the one who asked about the Moon.",
+          ru: "Две заявки: стоматология в Чикаго и барбершоп в Бруклине. Да, тот самый, что спрашивал про Луну.",
+          uk: "Дві заявки: стоматологія в Чикаго і барбершоп у Брукліні. Так, той самий, що питав про Місяць.",
         },
       },
       {
         who: "team",
-        name: { en: "Manager", ru: "Менеджер", uk: "Менеджер" },
+        name: MANAGER,
         text: {
           en: "Taking the barbershop. Thanks, Vanessa.",
           ru: "Забираю барбершоп. Спасибо, Ванесса.",
@@ -196,21 +215,13 @@ export const VANESSA_DAY: DayScene[] = [
   {
     key: "night",
     time: "23:47",
-    title: { en: "Everyone's gone", ru: "Все ушли", uk: "Усі пішли" },
+    title: { en: "Late evening", ru: "Поздний вечер", uk: "Пізній вечір" },
     alt: {
       en: "Vanessa smiling at her laptop in the dark office at night",
       ru: "Vanessa улыбается за ноутбуком в тёмном ночном офисе",
       uk: "Vanessa усміхається за ноутбуком у темному нічному офісі",
     },
     lines: [
-      {
-        who: "vanessa",
-        text: {
-          en: "I'm the one who turns off the lights. Well, figuratively.",
-          ru: "Свет выключаю я. Ну, условно.",
-          uk: "Світло вимикаю я. Ну, умовно.",
-        },
-      },
       {
         who: "visitor",
         name: { en: "Visitor · Los Angeles", ru: "Посетитель · Лос-Анджелес", uk: "Відвідувач · Лос-Анджелес" },
@@ -223,9 +234,9 @@ export const VANESSA_DAY: DayScene[] = [
       {
         who: "vanessa",
         text: {
-          en: "Always. Tell me what's going on with your business.",
-          ru: "Я всегда работаю. Рассказывайте, что у вас.",
-          uk: "Я завжди працюю. Розповідайте, що у вас.",
+          en: "I'm here around the clock. Tell me about your business, and in the morning a manager will pick it up already knowing the details.",
+          ru: "Я на связи круглосуточно. Расскажите о своём бизнесе, а утром менеджер подхватит, уже зная детали.",
+          uk: "Я на зв'язку цілодобово. Розкажіть про свій бізнес, а вранці менеджер підхопить, уже знаючи деталі.",
         },
       },
     ],
@@ -411,9 +422,9 @@ export const VANESSA_ABOUT = {
     uk: "Vanessa, наша ШІ-консультантка",
   },
   text: {
-    en: "She meets everyone who visits this site, day and night, in three languages, and hands requests to the team. Bored in the afternoons, laughs at jokes about the Moon, never pretends to be human.",
-    ru: "Она встречает каждого, кто заходит на сайт, днём и ночью, на трёх языках, и передаёт заявки команде. Скучает в обед, смеётся над шутками про Луну и никогда не выдаёт себя за человека.",
-    uk: "Вона зустрічає кожного, хто заходить на сайт, вдень і вночі, трьома мовами, і передає заявки команді. Нудьгує в обід, сміється з жартів про Місяць і ніколи не видає себе за людину.",
+    en: "She meets everyone who visits this site, day and night, in three languages, and hands requests to the team. Laughs at jokes about the Moon, never pretends to be human.",
+    ru: "Она встречает каждого, кто заходит на сайт, днём и ночью, на трёх языках, и передаёт заявки команде. Смеётся над шутками про Луну и никогда не выдаёт себя за человека.",
+    uk: "Вона зустрічає кожного, хто заходить на сайт, вдень і вночі, трьома мовами, і передає заявки команді. Сміється з жартів про Місяць і ніколи не видає себе за людину.",
   },
   cta: { en: "Her full story", ru: "Её полная история", uk: "Її повна історія" },
 } satisfies Record<string, Loc>;

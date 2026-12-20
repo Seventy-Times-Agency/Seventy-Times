@@ -254,8 +254,8 @@
 @media (min-width: 1024px) {
   .hero {
     flex-direction: row;
-    justify-content: space-between;
-    gap: 40px;
+    justify-content: flex-start;
+    gap: clamp(48px, 9vw, 140px);
     min-height: 70vh;
   }
   .heroPose img {
