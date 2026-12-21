@@ -40,6 +40,8 @@ export function languageAlternatesFor(
 }
 
 type LocaleMeta = {
+  /** Landing <title>: the query the audience types, brand last. */
+  title: string;
   description: string;
   keywords: string[];
   ogLocale: string;
@@ -48,8 +50,9 @@ type LocaleMeta = {
 
 const META: Record<Locale, LocaleMeta> = {
   en: {
+    title: "Marketing agency for small businesses in the US — Seventy Times",
     description:
-      "Seventy Times turns AI and performance marketing into a predictable stream of qualified clients — ads, automation, and smart bots built around your growth.",
+      "Websites, Google and Meta ads and AI chatbots for small businesses in the US and Europe, in English, Ukrainian and Russian. One system that brings clients.",
     keywords: [
       "Seventy Times",
       "AI marketing agency",
@@ -67,10 +70,14 @@ const META: Record<Locale, LocaleMeta> = {
       "Seventy Times — ads, automation and AI bots assembled into one growth machine.",
   },
   ru: {
+    title: "Маркетинговое агентство для русскоязычного бизнеса в США — Seventy Times",
     description:
-      "Seventy Times превращает AI и digital-маркетинг в предсказуемый поток квалифицированных клиентов: реклама, автоматизация и умные боты — всё работает на одну метрику: ваш рост.",
+      "Сайты, реклама в Google и Instagram, AI-боты для украинского и русскоязычного бизнеса в США и Европе. Говорим на вашем языке, приводим клиентов.",
     keywords: [
       "Seventy Times",
+      "маркетинговое агентство для русскоязычного бизнеса в США",
+      "реклама на русском в США",
+      "русскоязычный маркетолог США",
       "AI агентство",
       "маркетинговое агентство",
       "таргетированная реклама",
@@ -87,10 +94,13 @@ const META: Record<Locale, LocaleMeta> = {
       "Seventy Times — реклама, автоматизация и AI-боты, собранные в одну машину роста.",
   },
   uk: {
+    title: "Маркетингова агенція для українського бізнесу в США — Seventy Times",
     description:
-      "Seventy Times перетворює AI та digital-маркетинг на передбачуваний потік кваліфікованих клієнтів: реклама, автоматизація та розумні боти — все працює на одну метрику: ваше зростання.",
+      "Сайти, реклама в Google та Instagram, AI-боти для українського та російськомовного бізнесу в США та Європі. Говоримо вашою мовою, приводимо клієнтів.",
     keywords: [
       "Seventy Times",
+      "маркетингова агенція для українського бізнесу в США",
+      "реклама українською в США",
       "AI агентство",
       "маркетингове агентство",
       "таргетована реклама",

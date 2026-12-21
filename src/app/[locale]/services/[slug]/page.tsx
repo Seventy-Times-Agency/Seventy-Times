@@ -6,6 +6,7 @@ import { LOCALES, isLocale, DEFAULT_LOCALE } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { siteConfig } from "@/data/siteConfig";
 import { languageAlternates } from "@/lib/localizedMeta";
+import { SERVICE_SEO } from "@/data/serviceSeo";
 import Nav from "@/components/chrome/Nav";
 import Footer from "@/components/chrome/Footer";
 import ServiceDetail from "./ServiceDetail";
@@ -47,17 +48,19 @@ export async function generateMetadata(
   // localized fields. A bare `tag` is too thin for a useful SERP snippet;
   // combining tag + note gives Google more context without repeating the
   // title (which it already shows separately). Trim on a word boundary.
-  const description = buildDescription(tag, note);
+  const seo = SERVICE_SEO[item.slug]?.[locale];
+  const description = seo?.description ?? buildDescription(tag, note);
+  const seoTitle = seo?.title ?? title;
 
   return {
-    title,
+    title: seoTitle,
     description,
     alternates: {
       canonical: `${siteConfig.url}/${locale}/services/${item.slug}`,
       languages: languageAlternates(`/services/${item.slug}`),
     },
     openGraph: {
-      title: `${title} — ${siteConfig.name}`,
+      title: `${seoTitle} — ${siteConfig.name}`,
       description,
       url: `${siteConfig.url}/${locale}/services/${item.slug}`,
     },

@@ -17,7 +17,7 @@ const strings = {
   heroTitle2: "AI ×",
   heroTitle3: "automation",
   heroTitle4: "= one growth machine.",
-  heroSub: "Ads bring leads, AI catches them in chat, automation walks them through the funnel. Not three separate services — one working system built around your case.",
+  heroSub: "For small businesses in the US and Europe, in English, Ukrainian and Russian. Ads bring leads, AI catches them in chat, automation walks them through the funnel. Not three separate services — one working system built around your case.",
   heroCta1: "Discuss your project",
   heroCta2: "How we work",
   heroHint: "Within an hour on weekdays · 24h on weekends · No obligations",

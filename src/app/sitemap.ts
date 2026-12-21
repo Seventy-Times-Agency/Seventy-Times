@@ -6,6 +6,7 @@ import { SERVICES } from "@/data/services";
 import { REGIONS } from "@/data/geo/regions";
 import { CITIES } from "@/data/geo/cities";
 import { ARTICLES, articleLocales } from "@/data/blog";
+import { TEAM } from "@/data/team";
 
 const PAGES = [
   { path: "", priority: 1, changeFrequency: "weekly" as const },
@@ -16,7 +17,9 @@ const PAGES = [
   { path: "/locations", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/about", priority: 0.5, changeFrequency: "monthly" as const },
-  { path: "/team", priority: 0.5, changeFrequency: "monthly" as const },
+  ...(TEAM.length
+    ? [{ path: "/team", priority: 0.5, changeFrequency: "monthly" as const }]
+    : []),
   { path: "/vanessa", priority: 0.5, changeFrequency: "monthly" as const },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" as const },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" as const },
