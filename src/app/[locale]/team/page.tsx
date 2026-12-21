@@ -24,6 +24,9 @@ export async function generateMetadata(
       canonical: `${siteConfig.url}/${locale}/team`,
       languages: languageAlternates("/team"),
     },
+    // No bios yet: a "coming soon" page is thin content, keep it out of
+    // the index until data/team.ts has people.
+    robots: TEAM.length ? undefined : { index: false, follow: true },
     openGraph: {
       title: `${meta.title} — ${siteConfig.name}`,
       description: meta.description,

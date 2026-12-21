@@ -72,12 +72,20 @@ const organizationJsonLd = {
       email: siteConfig.contacts.email.address,
       telephone: siteConfig.contacts.phone.raw,
       priceRange: "$$",
-      areaServed: ["United States", "Worldwide"],
+      areaServed: [
+        { "@type": "Country", name: "United States" },
+        { "@type": "Place", name: "Europe" },
+      ],
+      knowsLanguage: SITE_LANGUAGES,
+      audience: {
+        "@type": "BusinessAudience",
+        audienceType:
+          "Ukrainian and Russian-speaking small business owners in the US and Europe",
+      },
       sameAs: [
         siteConfig.contacts.telegram.url,
         siteConfig.contacts.instagram.url,
         siteConfig.contacts.facebook.url,
-        siteConfig.contacts.linkedin.url,
         siteConfig.contacts.whatsapp.url,
       ],
       contactPoint: [
@@ -126,7 +134,7 @@ export async function generateMetadata(
   return {
     metadataBase: new URL(siteConfig.url),
     title: {
-      default: `${siteConfig.name} — ${siteConfig.tagline}`,
+      default: meta.title,
       template: `%s — ${siteConfig.name}`,
     },
     description: meta.description,
@@ -141,7 +149,7 @@ export async function generateMetadata(
       locale: meta.ogLocale,
       alternateLocale: alternateLocales,
       url: canonical,
-      title: `${siteConfig.name} — ${siteConfig.tagline}`,
+      title: meta.title,
       description: meta.description,
       siteName: siteConfig.name,
       // og:image itself comes from the [locale]/opengraph-image.tsx
@@ -150,7 +158,7 @@ export async function generateMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      title: `${siteConfig.name} — ${siteConfig.tagline}`,
+      title: meta.title,
       description: meta.description,
       images: [
         {
