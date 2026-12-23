@@ -65,7 +65,7 @@ src/
 │   │   │                         /<locale>/cases/<id> 308s to /cases
 │   │   │                         (next.config redirects): no per-case pages
 │   │   ├── services/[slug]/      /<locale>/services/<id> — per-service page
-│   │   ├── go/{audit,brief}/     /<locale>/go/<variant> — A/B entry-offer
+│   │   ├── go/{brief,newyear}/   /<locale>/go/<variant> — entry-offer
 │   │   │                         landings for ad traffic. Outside the nav
 │   │   │                         and the sitemap, `robots: index:false`.
 │   │   │                         Copy + prices live in data/offers.ts
@@ -158,8 +158,8 @@ src/
 │   │                             entry for this file (publish = paste + deploy)
 │   ├── services.ts               Service catalogue (key + slug + i18n keys)
 │   └── offers.ts                 Entry-offer config for the /go/ landings —
-│                                 headlines, bullets, CTA copy and the only
-│                                 price anywhere on the site ($100 audit)
+│                                 headlines, bullets, CTA copy. /go/newyear
+│                                 ends itself at NEW_YEAR_OFFER_ENDS
 │
 ├── i18n/
 │   ├── config.ts                 Locale list + isLocale + localizedPath() +

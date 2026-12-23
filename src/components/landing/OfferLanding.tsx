@@ -11,9 +11,9 @@ import { siteConfig } from "@/data/siteConfig";
 import styles from "@/components/landing/OfferLanding.module.css";
 
 /**
- * Shell for the entry-offer landing (/go/brief). All copy and offer values come from `data/offers.ts` —
+ * Shell for the entry-offer landings (/go/brief, /go/newyear). All copy and offer values come from `data/offers.ts` —
  * this component only lays them out. On mount it tags the visitor
- * (landing=brief) so every lead they submit afterwards carries
+ * (landing=<variant>) so every lead they submit afterwards carries
  * the source into Telegram / email.
  */
 export default function OfferLanding({ variant }: { variant: OfferVariant }) {
@@ -68,6 +68,25 @@ export default function OfferLanding({ variant }: { variant: OfferVariant }) {
                 </div>
               </Reveal>
             ))}
+          </section>
+
+          {/* Proof: published client results */}
+          <section className={styles.proof}>
+            <Reveal>
+              <h2 className={styles.proofTitle}>{offer.proofTitle[locale]}</h2>
+            </Reveal>
+            <div className={styles.proofGrid}>
+              {offer.proof.map((p, i) => (
+                <Reveal key={p.client} delay={i * 0.06}>
+                  <div className={styles.proofCard}>
+                    <span className={styles.proofClient}>{p.client}</span>
+                    <b className={styles.proofValue}>{p.value[locale]}</b>
+                    <p className={styles.bulletText}>{p.text[locale]}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <p className={styles.proofNote}>{offer.proofNote[locale]}</p>
           </section>
 
           {/* CTA: price (or "free") + the form trigger */}

@@ -1,5 +1,6 @@
 import { buildKnowledge } from "@/lib/vanessaKnowledge";
 import { PROMPT_CANARY } from "@/lib/vanessaGuard";
+import { isNewYearOfferLive } from "@/data/offers";
 
 /**
  * Vanessa's behaviour rules. Exported for the leak guard, which
@@ -402,6 +403,15 @@ const LOCALE_INSTRUCTION: Record<"en" | "ru" | "uk", string> = {
   uk: "Користувач зараз перебуває на українській версії сайту. Відповідай українською, якщо користувач явно не перейшов на іншу мову.",
 };
 
+/** Public seasonal offer (/go/newyear); drops out by itself when it ends. */
+const NEW_YEAR_OFFER = `# Current offer (public, until December 31, 2026)
+The first 10 clients who sign by December 31 get 40% off our work: building
+a website and the first month of running ads. The ad budget is not
+discounted. Work can start in January. The path is the same: a request, a
+free 20-minute call, then the contract. Mention it when the visitor asks
+about price, a discount or a website/ads. Never say how many places are
+left (you don't know), never name a price before or after the discount.`;
+
 /**
  * Build the system prompt with the active UI locale appended. This
  * lets Vanessa pick up the right language even when the user has not
@@ -419,5 +429,6 @@ export function getSystemPrompt(locale: string): string {
     normalized === "uk"
       ? normalized
       : "en";
-  return `${VANESSA_RULES}\n\n# Active UI locale\n${LOCALE_INSTRUCTION[tag]}\n\n${buildKnowledge(tag)}`;
+  const offer = isNewYearOfferLive() ? `${NEW_YEAR_OFFER}\n\n` : "";
+  return `${VANESSA_RULES}\n\n# Active UI locale\n${LOCALE_INSTRUCTION[tag]}\n\n${offer}${buildKnowledge(tag)}`;
 }
