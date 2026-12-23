@@ -11,9 +11,9 @@ import { siteConfig } from "@/data/siteConfig";
 import styles from "@/components/landing/OfferLanding.module.css";
 
 /**
- * Shell for the entry-offer landing (/go/brief). All copy and offer values come from `data/offers.ts` —
+ * Shell for the entry-offer landings (/go/brief, /go/newyear). All copy and offer values come from `data/offers.ts` —
  * this component only lays them out. On mount it tags the visitor
- * (landing=brief) so every lead they submit afterwards carries
+ * (landing=<variant>) so every lead they submit afterwards carries
  * the source into Telegram / email.
  */
 export default function OfferLanding({ variant }: { variant: OfferVariant }) {
