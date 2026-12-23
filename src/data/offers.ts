@@ -42,6 +42,12 @@ export type Offer = {
   cta: Loc;
   /** Line under the CTA button. */
   ctaHint: Loc;
+  /** Heading above the proof cards. */
+  proofTitle: Loc;
+  /** Client results — only figures already published in caseSheetCopy.ts. */
+  proof: { client: string; value: Loc; text: Loc }[];
+  /** Disclaimer under the proof cards. */
+  proofNote: Loc;
   /** Short landing-local FAQ. */
   faq: { q: Loc; a: Loc }[];
 };
@@ -55,14 +61,14 @@ export const OFFERS: Record<OfferVariant, Offer> = {
       uk: "— Безплатний розбір",
     },
     title: {
-      en: "A free 20-minute call about your growth",
-      ru: "Бесплатный 20-минутный разбор вашего роста",
-      uk: "Безплатний 20-хвилинний розбір вашого зростання",
+      en: "Where your business loses leads",
+      ru: "Где ваш бизнес теряет заявки",
+      uk: "Де ваш бізнес губить заявки",
     },
     sub: {
-      en: "Tell us about your business — we'll tell you honestly what we'd do with your marketing, in what order, and whether we're the right fit at all.",
-      ru: "Расскажите о своём бизнесе — мы честно скажем, что бы делали с вашим маркетингом, в каком порядке и подходим ли мы вам вообще.",
-      uk: "Розкажіть про свій бізнес — ми чесно скажемо, що б робили з вашим маркетингом, у якому порядку й чи підходимо ми вам узагалі.",
+      en: "In 20 minutes we'll look at your website, your ads and how you answer enquiries, and tell you what to fix first. If you don't need us, we'll say that too.",
+      ru: "За 20 минут посмотрим на ваш сайт, рекламу и то, как вы отвечаете на заявки, и скажем, что чинить первым. Если мы вам не нужны, тоже скажем.",
+      uk: "За 20 хвилин подивимося на ваш сайт, рекламу й те, як ви відповідаєте на заявки, і скажемо, що лагодити першим. Якщо ми вам не потрібні, теж скажемо.",
     },
     price: null,
     priceNote: {
@@ -101,6 +107,36 @@ export const OFFERS: Record<OfferVariant, Offer> = {
       en: "We reply within an hour on weekdays",
       ru: "Отвечаем в течение часа по будням",
       uk: "Відповідаємо протягом години в будні",
+    },
+    proofTitle: {
+      en: "How it went for our clients",
+      ru: "Как это было у наших клиентов",
+      uk: "Як це було в наших клієнтів",
+    },
+    proof: [
+      {
+        client: "Lantana Upholstery",
+        value: { en: "2 months ahead", ru: "2 месяца вперёд", uk: "2 місяці вперед" },
+        text: {
+          en: "Dmitry came for ads and we talked him out of them. We built a website and sorted out his Google profile. He is booked two months ahead without ads.",
+          ru: "Дмитрий пришёл за рекламой, мы его отговорили. Сделали сайт и привели в порядок карточку в Google. Работа расписана на два месяца вперёд, без рекламы.",
+          uk: "Дмитро прийшов по рекламу, ми його відмовили. Зробили сайт і впорядкували картку в Google. Робота розписана на два місяці вперед, без реклами.",
+        },
+      },
+      {
+        client: "Elite Car Mats",
+        value: { en: "146+ orders", ru: "146+ заказов", uk: "146+ замовлень" },
+        text: {
+          en: "A store with a configurator, Meta ads and Google Shopping. Since summer 2026, revenue across all channels is 5.2 times the ad spend.",
+          ru: "Магазин с конфигуратором, реклама в Meta и Google Shopping. С лета 2026 выручка со всех каналов в 5,2 раза больше рекламного бюджета.",
+          uk: "Магазин із конфігуратором, реклама в Meta та Google Shopping. З літа 2026 виручка з усіх каналів у 5,2 раза більша за рекламний бюджет.",
+        },
+      },
+    ],
+    proofNote: {
+      en: "These are two clients' results, not a promise. We'll work out your numbers from your business.",
+      ru: "Это результаты двух клиентов, а не обещание. Ваши цифры посчитаем по вашему бизнесу.",
+      uk: "Це результати двох клієнтів, а не обіцянка. Ваші цифри порахуємо за вашим бізнесом.",
     },
     faq: [
       {

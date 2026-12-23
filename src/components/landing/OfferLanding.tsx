@@ -70,6 +70,25 @@ export default function OfferLanding({ variant }: { variant: OfferVariant }) {
             ))}
           </section>
 
+          {/* Proof: published client results */}
+          <section className={styles.proof}>
+            <Reveal>
+              <h2 className={styles.proofTitle}>{offer.proofTitle[locale]}</h2>
+            </Reveal>
+            <div className={styles.proofGrid}>
+              {offer.proof.map((p, i) => (
+                <Reveal key={p.client} delay={i * 0.06}>
+                  <div className={styles.proofCard}>
+                    <span className={styles.proofClient}>{p.client}</span>
+                    <b className={styles.proofValue}>{p.value[locale]}</b>
+                    <p className={styles.bulletText}>{p.text[locale]}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <p className={styles.proofNote}>{offer.proofNote[locale]}</p>
+          </section>
+
           {/* CTA: price (or "free") + the form trigger */}
           <Reveal>
             <section className={styles.ctaBlock}>

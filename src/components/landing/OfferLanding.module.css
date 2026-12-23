@@ -5,9 +5,17 @@
   max-width: 760px;
   margin: 0 auto;
   padding: 96px 18px 48px;
+}
+
+.inner {
   display: flex;
   flex-direction: column;
   gap: 40px;
+}
+
+.role {
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
 /* Hero ──────────────────────────────────────────────────── */
@@ -30,6 +38,22 @@
   line-height: 1.65;
   color: var(--text-muted);
   max-width: 56ch;
+}
+
+.ctas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.note {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.primary i {
+  font-style: normal;
 }
 
 .priceRow {
@@ -95,6 +119,56 @@
   color: var(--text);
 }
 
+/* Proof ─────────────────────────────────────────────────── */
+
+.proof {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.proofTitle {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.proofGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.proofCard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.proofClient {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.proofValue {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.proofNote {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
 /* CTA ───────────────────────────────────────────────────── */
 
 .ctaBlock {
@@ -104,6 +178,7 @@
   gap: 12px;
 }
 
+.primary,
 .cta {
   display: inline-flex;
   align-items: center;
@@ -118,8 +193,16 @@
   transition: background 0.28s ease, background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, opacity 0.28s ease;
 }
 
+.primary:hover,
 .cta:hover {
   box-shadow: 0 18px 40px -16px var(--accent-glow);
+}
+
+.ctaSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .ctaHint {
@@ -163,10 +246,25 @@
 @media (min-width: 768px) {
   .main {
     padding: 140px 48px 72px;
+  }
+
+  .inner {
     gap: 56px;
   }
 
+  .ctas,
+  .ctaSide {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+  }
+
   .bullets {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .proofGrid {
     grid-template-columns: 1fr 1fr;
     gap: 14px;
   }
