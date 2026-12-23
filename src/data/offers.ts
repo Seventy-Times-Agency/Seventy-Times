@@ -72,9 +72,9 @@ const brief: Offer = {
     uk: "Де ваш бізнес губить заявки",
   },
   sub: {
-    en: "In 20 minutes we'll look at your website, your ads and how you answer enquiries, and tell you what to fix first. If you don't need us, we'll say that too.",
-    ru: "За 20 минут посмотрим на ваш сайт, рекламу и то, как вы отвечаете на заявки, и скажем, что чинить первым. Если мы вам не нужны, тоже скажем.",
-    uk: "За 20 хвилин подивимося на ваш сайт, рекламу й те, як ви відповідаєте на заявки, і скажемо, що лагодити першим. Якщо ми вам не потрібні, теж скажемо.",
+    en: "Give us 20 minutes. We'll look at your website, your ads and how fast you answer enquiries, then tell you what we'd fix first. If you don't need us, you'll hear that too.",
+    ru: "Созвонимся на 20 минут, посмотрим ваш сайт, рекламу и то, как быстро вы отвечаете на заявки. Скажем, что чинили бы первым. Если мы вам не нужны, тоже скажем.",
+    uk: "Поговоримо 20 хвилин, подивимося ваш сайт, рекламу й те, як швидко ви відповідаєте на заявки. Скажемо, що лагодили б першим. Якщо ми вам не потрібні, теж скажемо.",
   },
   price: null,
   priceNote: {
@@ -84,24 +84,24 @@ const brief: Offer = {
   },
   bullets: [
     {
-      en: "A straight answer on where your quickest growth lever is",
-      ru: "Прямой ответ, где ваш самый быстрый рычаг роста",
-      uk: "Пряма відповідь, де ваш найшвидший важіль зростання",
+      en: "Where enquiries get lost right now: the website, the ads or the phone nobody picks up",
+      ru: "Где сейчас теряются заявки: на сайте, в рекламе или на телефоне, который никто не берёт",
+      uk: "Де зараз губляться заявки: на сайті, у рекламі чи на телефоні, який ніхто не бере",
     },
     {
-      en: "What we would launch first in your case — and what we wouldn't",
-      ru: "Что мы запускали бы первым в вашем случае — и что не стали бы",
-      uk: "Що ми запускали б першим у вашому випадку — і чого не стали б",
+      en: "What we'd do first in your place, and what we wouldn't spend money on yet",
+      ru: "Что мы бы сделали первым на вашем месте и на что пока не тратили бы деньги",
+      uk: "Що ми зробили б першим на вашому місці й на що поки не витрачали б гроші",
     },
     {
-      en: "A clear next step: a plan with numbers if the fit is right",
-      ru: "Понятный следующий шаг: план с цифрами, если совпадаем",
-      uk: "Зрозумілий наступний крок: план із цифрами, якщо збігаємося",
+      en: "If you want to work with us, we'll send a plan with timelines and a price",
+      ru: "Если захотите работать с нами, пришлём план со сроками и ценой",
+      uk: "Якщо захочете працювати з нами, надішлемо план із термінами й ціною",
     },
     {
-      en: "Zero pressure — if we're not the right fit, we say so",
-      ru: "Ноль давления: если мы не подходим — так и скажем",
-      uk: "Нуль тиску: якщо ми не підходимо — так і скажемо",
+      en: "Nobody will chase you with calls afterwards",
+      ru: "Названивать после разговора никто не будет",
+      uk: "Надзвонювати після розмови ніхто не буде",
     },
   ],
   cta: {
@@ -140,9 +140,9 @@ const brief: Offer = {
     },
   ],
   proofNote: {
-    en: "These are two clients' results, not a promise. We'll work out your numbers from your business.",
-    ru: "Это результаты двух клиентов, а не обещание. Ваши цифры посчитаем по вашему бизнесу.",
-    uk: "Це результати двох клієнтів, а не обіцянка. Ваші цифри порахуємо за вашим бізнесом.",
+    en: "These are two clients' results. We can't promise you the same, your numbers will be your own.",
+    ru: "Это результаты двух клиентов. Обещать вам такие же не можем, цифры у каждого свои.",
+    uk: "Це результати двох клієнтів. Обіцяти вам такі самі не можемо, цифри в кожного свої.",
   },
   faq: [
     {
@@ -152,9 +152,9 @@ const brief: Offer = {
         uk: "Це справді безплатно?",
       },
       a: {
-        en: "Yes. It's 20 minutes of conversation, not a sales webinar. If there's a fit, the next step is a concrete plan; if not, you still leave with an honest outside view.",
-        ru: "Да. Это 20 минут разговора, а не продающий вебинар. Если совпадаем — следующий шаг конкретный план; если нет, у вас всё равно остаётся честный взгляд со стороны.",
-        uk: "Так. Це 20 хвилин розмови, а не продажний вебінар. Якщо збігаємося — наступний крок конкретний план; якщо ні, у вас усе одно залишається чесний погляд збоку.",
+        en: "Yes. We talk for 20 minutes, and you can use whatever we suggest without us.",
+        ru: "Да. Поговорим 20 минут, а всё, что мы посоветуем, можете сделать и без нас.",
+        uk: "Так. Поговоримо 20 хвилин, а все, що ми порадимо, можете зробити й без нас.",
       },
     },
     {
@@ -164,9 +164,9 @@ const brief: Offer = {
         uk: "Хто проводить розбір?",
       },
       a: {
-        en: "A specialist from the team — a human, not a bot. Vanessa (our AI assistant) may take your request, but the call itself is with a person.",
-        ru: "Специалист команды — человек, не бот. Vanessa (наш AI-ассистент) может принять заявку, но сам разбор проводит человек.",
-        uk: "Спеціаліст команди — людина, не бот. Vanessa (наш AI-асистент) може прийняти заявку, але сам розбір проводить людина.",
+        en: "Someone from our team. Vanessa, our AI assistant, can take your request on the site, but you'll be talking to a person.",
+        ru: "Человек из нашей команды. Заявку на сайте может принять Ванесса, наш AI-ассистент, но созваниваться будете с живым человеком.",
+        uk: "Людина з нашої команди. Заявку на сайті може прийняти Ванесса, наш AI-асистент, але говорити будете з живою людиною.",
       },
     },
     {
@@ -176,9 +176,9 @@ const brief: Offer = {
         uk: "Що буде після розбору?",
       },
       a: {
-        en: "If it makes sense to go deeper, the team prepares a plan with scope, timeline and budget for your case. No packages, no pressure — you decide with the numbers in front of you.",
-        ru: "Если есть смысл идти глубже, команда готовит план с составом работ, сроками и бюджетом под ваш случай. Без пакетов и давления — вы решаете, глядя на цифры.",
-        uk: "Якщо є сенс іти глибше, команда готує план зі складом робіт, термінами й бюджетом під ваш випадок. Без пакетів і тиску — ви вирішуєте, дивлячись на цифри.",
+        en: "If you're interested, we'll put together a plan: what we do, how long it takes and what it costs. Then you take your time and decide.",
+        ru: "Если вам интересно, соберём план: что делаем, за какой срок и сколько это стоит. Дальше спокойно думаете и решаете.",
+        uk: "Якщо вам цікаво, складемо план: що робимо, за який термін і скільки це коштує. Далі спокійно думаєте й вирішуєте.",
       },
     },
   ],
@@ -200,9 +200,9 @@ const newyear: Offer = {
     uk: "−40% на сайт і рекламу першим 10 клієнтам",
   },
   sub: {
-    en: "Order by December 31 and start in January. First we talk for 20 minutes, free of charge, and tell you honestly what your business needs and what it doesn't.",
-    ru: "Закажите до 31 декабря, а начнём в январе. Сначала бесплатно созвонимся на 20 минут и честно скажем, что вашему бизнесу нужно, а что нет.",
-    uk: "Замовте до 31 грудня, а почнемо в січні. Спершу безплатно поговоримо 20 хвилин і чесно скажемо, що вашому бізнесу потрібно, а що ні.",
+    en: "Order by December 31 and we start in January, once the holidays are over. Before that we talk for 20 minutes, free. Sometimes it turns out you don't need ads yet, and we'll say so.",
+    ru: "Заказать нужно до 31 декабря, а работать начнём в январе, когда все отойдут от праздников. Сначала созвонимся на 20 минут, это бесплатно. Бывает, что реклама вам пока не нужна, тогда так и скажем.",
+    uk: "Замовити треба до 31 грудня, а працювати почнемо в січні, коли всі відійдуть від свят. Спершу поговоримо 20 хвилин, це безплатно. Буває, що реклама вам поки не потрібна, тоді так і скажемо.",
   },
   priceNote: {
     en: "10 places · until December 31",
@@ -211,24 +211,24 @@ const newyear: Offer = {
   },
   bullets: [
     {
-      en: "40% off building your website",
-      ru: "Скидка 40% на создание сайта",
-      uk: "Знижка 40% на створення сайту",
+      en: "We build your website for 40% less",
+      ru: "Сайт делаем на 40% дешевле",
+      uk: "Сайт робимо на 40% дешевше",
     },
     {
-      en: "40% off the first month of running your ads. The ad budget itself is not discounted",
-      ru: "Скидка 40% на первый месяц ведения рекламы. Рекламный бюджет в скидку не входит",
-      uk: "Знижка 40% на перший місяць ведення реклами. Рекламний бюджет у знижку не входить",
+      en: "The first month of running your ads is 40% off too. What you pay Meta or Google goes to them, so there's no discount on that",
+      ru: "Первый месяц ведения рекламы тоже минус 40%. Бюджет, который вы платите Meta или Google, идёт им, на него скидки нет",
+      uk: "Перший місяць ведення реклами теж мінус 40%. Бюджет, який ви платите Meta чи Google, іде їм, на нього знижки немає",
     },
     {
-      en: "You lock in the terms now, and we start in January",
-      ru: "Условия закрепляем сейчас, а начинаем в январе",
-      uk: "Умови закріплюємо зараз, а починаємо в січні",
+      en: "The discount goes into the contract now, even though we start in January",
+      ru: "Скидку записываем в договор сейчас, хотя начинаем в январе",
+      uk: "Знижку записуємо в договір зараз, хоча починаємо в січні",
     },
     {
-      en: "If you don't need a website or ads, we'll tell you on the call",
-      ru: "Если сайт или реклама вам не нужны, скажем об этом на созвоне",
-      uk: "Якщо сайт чи реклама вам не потрібні, скажемо про це на дзвінку",
+      en: "If you don't need ads, we'll talk you out of them. We've done it before, see Lantana below",
+      ru: "Если реклама вам не нужна, отговорим. Одного клиента уже отговорили, его история ниже",
+      uk: "Якщо реклама вам не потрібна, відмовимо від неї. Одного клієнта вже відмовили, його історія нижче",
     },
   ],
   cta: {
@@ -244,9 +244,9 @@ const newyear: Offer = {
         uk: "На що діє знижка?",
       },
       a: {
-        en: "Our work: building the website and the first month of running your ads. You can take both or just one. The budget that goes to Meta or Google is not discounted.",
-        ru: "На нашу работу: создание сайта и первый месяц ведения рекламы. Можно взять и то и другое или что-то одно. На бюджет, который уходит в Meta или Google, скидки нет.",
-        uk: "На нашу роботу: створення сайту та перший місяць ведення реклами. Можна взяти і те, і інше або щось одне. На бюджет, який іде в Meta чи Google, знижки немає.",
+        en: "On what we do ourselves: building the website and the first month of running your ads. Take both or just one. From the second month, ad management is at the regular price. There's no discount on the budget that goes to Meta or Google.",
+        ru: "На то, что делаем мы: сайт и первый месяц ведения рекламы. Можно взять всё сразу или что-то одно. Со второго месяца реклама идёт по обычной цене. На бюджет, который уходит в Meta или Google, скидки нет.",
+        uk: "На те, що робимо ми: сайт і перший місяць ведення реклами. Можна взяти все одразу або щось одне. З другого місяця реклама йде за звичайною ціною. На бюджет, який іде в Meta чи Google, знижки немає.",
       },
     },
     {
@@ -256,9 +256,9 @@ const newyear: Offer = {
         uk: "Що треба встигнути до 31 грудня?",
       },
       a: {
-        en: "Leave a request, talk to us for 20 minutes and sign the contract. The work itself can start in January.",
-        ru: "Оставить заявку, созвониться с нами на 20 минут и подписать договор. Саму работу можно начать в январе.",
-        uk: "Залишити заявку, поговорити з нами 20 хвилин і підписати договір. Саму роботу можна почати в січні.",
+        en: "Leave a request, talk to us and sign the contract. That's all, the work itself is in January.",
+        ru: "Оставить заявку, созвониться с нами и подписать договор. Больше ничего, вся работа уже в январе.",
+        uk: "Залишити заявку, поговорити з нами й підписати договір. Більше нічого, вся робота вже в січні.",
       },
     },
     {
@@ -268,9 +268,9 @@ const newyear: Offer = {
         uk: "А якщо десять місць займуть раніше?",
       },
       a: {
-        en: "Then the discount ends earlier. We'll tell you right away on the call whether a place is still open.",
-        ru: "Тогда скидка закончится раньше. На созвоне сразу скажем, есть ли ещё место.",
-        uk: "Тоді знижка закінчиться раніше. На дзвінку одразу скажемо, чи є ще місце.",
+        en: "Then the discount is over. We'll tell you at the start of the call whether there's still a place, so you don't waste your time.",
+        ru: "Тогда скидка закончится. Есть ли ещё место, скажем в начале созвона, чтобы вы не тратили время.",
+        uk: "Тоді знижка закінчиться. Чи є ще місце, скажемо на початку дзвінка, щоб ви не витрачали час.",
       },
     },
     {
@@ -280,9 +280,9 @@ const newyear: Offer = {
         uk: "Скільки це коштуватиме?",
       },
       a: {
-        en: "We work out the price for your project after the call. The discount is shown in the plan as a separate line.",
-        ru: "Цену считаем под вашу задачу после созвона. Скидка будет в плане отдельной строкой.",
-        uk: "Ціну рахуємо під вашу задачу після дзвінка. Знижка буде в плані окремим рядком.",
+        en: "Depends on what you need: a one-page site and an online store are very different jobs. We'll work it out after the call, and you'll see the discount as a separate line.",
+        ru: "Зависит от того, что вам нужно: одна страница и интернет-магазин стоят по-разному. Посчитаем после созвона, скидку покажем отдельной строкой.",
+        uk: "Залежить від того, що вам потрібно: одна сторінка й інтернет-магазин коштують по-різному. Порахуємо після дзвінка, знижку покажемо окремим рядком.",
       },
     },
   ],
