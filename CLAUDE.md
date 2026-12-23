@@ -33,6 +33,8 @@ src/
 │   │   ├── chat/route.ts         /api/chat — streaming Anthropic proxy for
 │   │   │                         Vanessa + tool use (submit_lead /
 │   │   │                         open_lead_form) so she can close & hand off
+│   │   ├── dm/webhook/route.ts   /api/dm/webhook — Meta webhook: Vanessa in
+│   │   │                         Instagram Direct / Messenger (lib/dm/)
 │   │   ├── lead/route.ts         /api/lead — lead + callback form → Telegram
 │   │   │                         + email
 │   │   ├── lead/details/route.ts /api/lead/details — optional quiz answers,
@@ -179,6 +181,9 @@ src/
 │   ├── core.ts                   Seventy Times core (crm-core) client: leads,
 │   │                             reviews, events, published reviews (ISR)
 │   ├── coreBeacon.ts             Browser queue → /api/track (no cookie)
+│   ├── dm/                       Vanessa in DMs: conversation.ts (flow),
+│   │                             meta.ts (webhook + Send API), store.ts
+│   │                             (Redis), schedule.ts, vanessa.ts (Claude)
 │   ├── leadDelivery.ts           Shared deliverLead() fan-out (core +
 │   │                             Telegram + email) used by /api/lead and the
 │   │                             /api/chat submit_lead tool
@@ -318,6 +323,12 @@ at `MAX_TOOL_ROUNDS`):
 Vanessa's sales behaviour (qualify → pain → result → soft hand-off, never
 quote a price) lives in `lib/systemPrompt.ts`.
 
+### Vanessa in Instagram Direct / Messenger
+`/api/dm/webhook` answers DMs when the team doesn't; behaviour, setup and
+switches are in `docs/VANESSA-DM.md`. It has no origin check (Meta calls it):
+the HMAC signature is the guard. Off unless `VANESSA_DM_MODE` is set, silent
+without Redis. A teammate's message always wins and pauses her for 3 hours.
+
 ### Lead delivery (shared fan-out)
 `lib/leadDelivery.ts` owns the Telegram + email fan-out via
 `deliverLead(lead, { duplicate, kind, locale, source })`. Both `/api/lead`
@@ -431,6 +442,7 @@ All optional except `ANTHROPIC_API_KEY`. See `.env.example` for full setup.
 | `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` | Forward leads/reviews to Telegram |
 | `RESEND_API_KEY` + `LEAD_NOTIFY_EMAIL` (+ `RESEND_FROM`) | Email fallback channel |
 | `CORE_API_URL` + `CORE_API_KEY` (+ `CORE_WORKSPACE_ID`) | Seventy Times core = the site's admin: leads → CRM deals, review moderation, visitor analytics («Сайт» tab) |
+| `VANESSA_DM_MODE` + `META_*` / `INSTAGRAM_*` / `MESSENGER_PAGE_TOKEN` / `DM_*` | Vanessa in DMs, see `docs/VANESSA-DM.md` |
 | `VERCEL_URL` / `VERCEL_BRANCH_URL` / `VERCEL_PROJECT_PRODUCTION_URL` | Auto-set by Vercel; origin checks trust these hostnames |
 | `VERCEL_GIT_COMMIT_SHA` / `NEXT_PUBLIC_BUILD_ID` | Auto-set / optional; versions the service-worker cache |
 
