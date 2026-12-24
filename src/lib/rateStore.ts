@@ -17,7 +17,7 @@
  * about the user-visible limit behaviour changes when Redis is enabled.
  */
 
-import { fetchWithTimeout } from "./fetchWithTimeout";
+import { readRedisConfig, redisPipeline, type RedisConfig } from "./redis";
 
 export interface RateStore {
   /**
@@ -85,23 +85,6 @@ class InMemoryRateStore implements RateStore {
 /* Upstash / Vercel KV REST store.                                        */
 /* ---------------------------------------------------------------------- */
 
-type RedisConfig = { url: string; token: string };
-
-/**
- * Read Redis REST credentials from env. Supports both Upstash's native
- * names and the Vercel KV aliases (Vercel KV is Upstash under the hood
- * and exposes a compatible REST API). Returns null when neither pair is
- * fully set, which is the signal to fall back to in-memory.
- */
-function readRedisConfig(): RedisConfig | null {
-  const url =
-    process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
-  const token =
-    process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
-  if (url && token) return { url: url.replace(/\/$/, ""), token };
-  return null;
-}
-
 class UpstashRateStore implements RateStore {
   // Keep a tiny timeout: a slow Redis must never add noticeable latency
   // to a user request. On timeout we fail open via the in-memory backup.
@@ -116,34 +99,8 @@ class UpstashRateStore implements RateStore {
     private readonly fallback: RateStore,
   ) {}
 
-  /**
-   * Run a single Upstash REST command (pipeline of one). The REST API
-   * accepts the command as a path: /INCR/<key> etc. We POST the command
-   * as a JSON array body to /pipeline so multiple commands share one
-   * round-trip. Throws on any non-ok response so callers fall back.
-   */
-  private async pipeline(commands: string[][]): Promise<unknown[]> {
-    const res = await fetchWithTimeout(`${this.config.url}/pipeline`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${this.config.token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(commands),
-      timeoutMs: UpstashRateStore.TIMEOUT_MS,
-    });
-    if (!res.ok) {
-      throw new Error(`Upstash pipeline failed: ${res.status}`);
-    }
-    // Pipeline responses are an array of { result } | { error } objects.
-    const data = (await res.json()) as Array<{
-      result?: unknown;
-      error?: string;
-    }>;
-    return data.map((entry) => {
-      if (entry.error) throw new Error(`Upstash command error: ${entry.error}`);
-      return entry.result;
-    });
+  private pipeline(commands: string[][]): Promise<unknown[]> {
+    return redisPipeline(this.config, commands, UpstashRateStore.TIMEOUT_MS);
   }
 
   async incrWithExpiry(key: string, windowMs: number): Promise<number> {

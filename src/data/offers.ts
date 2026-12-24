@@ -10,7 +10,7 @@
 // Rules these pages live by (knowledge-base doc 12 §4.1):
 //   - They sit OUTSIDE the navigation and OUTSIDE the sitemap, and are
 //     noindexed — traffic arrives only from ads and from the sales team.
-//   - No prices anywhere on the site.
+//   - No prices anywhere on the site (NEW_YEAR_AD_PRICES is for DMs only).
 //   - Every lead from these pages is tagged (landing=brief|newyear) so the
 //     source reaches Telegram with the lead.
 
@@ -25,6 +25,16 @@ export const NEW_YEAR_OFFER_ENDS = Date.parse("2027-01-01T08:00:00Z");
 
 export const isNewYearOfferLive = (now: number = Date.now()): boolean =>
   now < NEW_YEAR_OFFER_ENDS;
+
+/**
+ * Prices printed on our own December 2026 Meta ads (owner's decision).
+ * Vanessa may repeat them in Direct / Messenger, where people arrive from
+ * those ads. Never shown on the site or in the site chat.
+ */
+export const NEW_YEAR_AD_PRICES = {
+  landing: { full: "$1000", now: "$600" },
+  adsFirstMonth: { full: "$750", now: "$450" },
+} as const;
 
 export type Offer = {
   /** Tag stored with the lead (utm-style `landing` key). */

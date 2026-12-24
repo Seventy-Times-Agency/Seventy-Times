@@ -1,9 +1,10 @@
 /**
- * Shared lead fan-out. One lead can arrive from two places:
+ * Shared lead fan-out. One lead can arrive from several places:
  *   - the website forms (`/api/lead`), or
- *   - Vanessa capturing a contact mid-conversation (`/api/chat` tool use).
+ *   - Vanessa capturing a contact mid-conversation (`/api/chat` tool use,
+ *     or `/api/dm/webhook` in Instagram Direct / Messenger).
  *
- * Both funnel through `deliverLead`, so the team gets identical Telegram /
+ * All funnel through `deliverLead`, so the team gets identical Telegram /
  * email notifications no matter where the lead came from — the
  * only difference is the `source` tag, which lets you see at a glance that
  * Vanessa closed it.
@@ -40,7 +41,14 @@ import {
 } from "@/lib/leadDraft";
 
 export type LeadKind = "lead" | "callback";
-export type LeadSource = "website" | "chat";
+export type LeadSource = "website" | "chat" | "instagram" | "messenger";
+
+/** Everything except the website forms is a lead Vanessa took in a chat. */
+const VANESSA_SOURCES: Partial<Record<LeadSource, { ru: string; en: string }>> = {
+  chat: { ru: "чата с Венессой", en: "Vanessa chat" },
+  instagram: { ru: "Instagram Direct, вела Vanessa", en: "Vanessa, Instagram" },
+  messenger: { ru: "Messenger, вела Vanessa", en: "Vanessa, Messenger" },
+};
 
 export type DeliverableLead = {
   name: string;
@@ -103,7 +111,8 @@ export function isAnyLeadChannelConfigured(): boolean {
 }
 
 function telegramHeader(source: LeadSource, kind: LeadKind): string {
-  if (source === "chat") return "🤖 *Лид из чата с Венессой*";
+  const vanessa = VANESSA_SOURCES[source];
+  if (vanessa) return `🤖 *Лид из ${escapeMarkdown(vanessa.ru)}*`;
   return kind === "callback"
     ? "📞 *Заявка на звонок*"
     : "📩 *Новая заявка с сайта Seventy Times*";
@@ -196,9 +205,10 @@ export async function deliverLead(
   opts: DeliverOptions,
 ): Promise<boolean> {
   const { duplicate, kind, locale, source } = opts;
-  const sourceLabel = source === "chat" ? "Vanessa chat" : "Website";
   const subjectKind = kind === "callback" ? "Callback" : "Lead";
-  const subjectSource = source === "chat" ? " (Vanessa)" : "";
+  const subjectSource = VANESSA_SOURCES[source]
+    ? ` (${VANESSA_SOURCES[source].en})`
+    : "";
 
   // Delivery channels — these are what actually get the lead to the team.
   // The core (crm-core) turns the lead into a company + contact + deal in
@@ -207,7 +217,7 @@ export async function deliverLead(
     pushSubmissionToCore(
       {
         kind,
-        channel: source === "chat" ? "chat" : "form",
+        channel: VANESSA_SOURCES[source] ? "chat" : "form",
         name: lead.name,
         contact: lead.contact,
         phone: lead.phone,

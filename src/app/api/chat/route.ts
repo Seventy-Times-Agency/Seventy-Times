@@ -21,21 +21,11 @@ import {
   rateLimitResponse,
 } from "@/lib/apiGuard";
 import { deliverLead, isAnyLeadChannelConfigured } from "@/lib/leadDelivery";
-import { isLeadBudget, isLeadPackage } from "@/lib/leadDraft";
-import { isPlausibleContact } from "@/lib/contactValidation";
+import { getAnthropic, pickModel } from "@/lib/anthropicClient";
+import { parseChatLead, SUBMIT_LEAD_TOOL } from "@/lib/chatLead";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-// Reuse one SDK client across requests rather than constructing a new
-// one per call. Keyed on the API key so a rotated env var still applies.
-let cachedAnthropic: { key: string; client: Anthropic } | null = null;
-function getAnthropic(apiKey: string): Anthropic {
-  if (!cachedAnthropic || cachedAnthropic.key !== apiKey) {
-    cachedAnthropic = { key: apiKey, client: new Anthropic({ apiKey }) };
-  }
-  return cachedAnthropic.client;
-}
 
 type IncomingMessage = {
   role: "user" | "assistant";
@@ -48,27 +38,6 @@ const MAX_CONTENT_LENGTH = 4000;
 // misbehaving model can't loop the lead pipeline indefinitely.
 const MAX_TOOL_ROUNDS = 3;
 
-// Default model + allow-list of cheap chat-tier models. A typo or an
-// accidental Opus/Fable in ANTHROPIC_MODEL would silently multiply the
-// per-token bill, so anything outside this set is ignored in favour of
-// the default. Keep this to Sonnet/Haiku-tier ids only.
-const DEFAULT_MODEL = "claude-sonnet-4-6";
-const ALLOWED_MODELS = new Set([
-  "claude-sonnet-4-6",
-  "claude-haiku-4-5",
-]);
-
-function pickModel(): string {
-  const requested = process.env.ANTHROPIC_MODEL;
-  if (!requested) return DEFAULT_MODEL;
-  if (ALLOWED_MODELS.has(requested)) return requested;
-  console.warn(
-    `[CHAT] ignoring ANTHROPIC_MODEL="${requested}" — not in the allowed ` +
-      `cheap-model set; falling back to ${DEFAULT_MODEL}`,
-  );
-  return DEFAULT_MODEL;
-}
-
 // Lead spam guard for the submit_lead tool: 3/hour/IP — deliberately
 // stricter than /api/lead's 5/hour form budget, since a prompt-injected
 // Vanessa is the cheaper spam vector. Keeps a visitor from fanning out
@@ -76,64 +45,10 @@ function pickModel(): string {
 const CHAT_LEAD_LIMIT = 3;
 const CHAT_LEAD_WINDOW_MS = 60 * 60_000;
 
-const LEAD_LIMITS = {
-  name: 100,
-  contact: 200,
-  business: 500,
-  request: 2000,
-};
-
 // Tools Vanessa can call to actually move a lead to the team instead of
 // just telling the visitor to fill a form herself.
 const TOOLS: Anthropic.Tool[] = [
-  {
-    name: "submit_lead",
-    description:
-      "Send a qualified lead straight to the Seventy Times team (Telegram + " +
-      "CRM + email). Call this ONLY after the visitor has explicitly given " +
-      "their name and a contact (email, @username, or phone) and agreed to " +
-      "be contacted. Never invent contact details. After it succeeds, " +
-      "confirm to the visitor that the team will reach out.",
-    input_schema: {
-      type: "object",
-      properties: {
-        name: {
-          type: "string",
-          description: "The visitor's name, as they gave it.",
-        },
-        contact: {
-          type: "string",
-          description:
-            "Best way to reach them: email, @username (Telegram/Instagram), " +
-            "or phone number — exactly as the visitor provided it.",
-        },
-        business: {
-          type: "string",
-          description:
-            "What the visitor does — niche / company / product. Summarise " +
-            "from the conversation.",
-        },
-        request: {
-          type: "string",
-          description:
-            "A concise summary of what the visitor wants and any relevant " +
-            "context surfaced in the chat (goals, channels, geo).",
-        },
-        package: {
-          type: "string",
-          enum: ["not_sure", "standalone", "ads", "site", "ai_bot"],
-          description:
-            "Which service interest fits best, if it became clear in the chat.",
-        },
-        budget: {
-          type: "string",
-          enum: ["not_sure", "under_1k", "1k_3k", "3k_10k", "10k_plus"],
-          description: "Monthly budget range, if the visitor indicated one.",
-        },
-      },
-      required: ["name", "contact", "request"],
-    },
-  },
+  SUBMIT_LEAD_TOOL,
   {
     name: "open_lead_form",
     description:
@@ -294,42 +209,16 @@ export async function POST(req: Request) {
       return { text: "Unknown tool.", isError: true };
     }
 
-    const inp = (input ?? {}) as Record<string, unknown>;
-    const leadName = typeof inp.name === "string" ? inp.name.trim() : "";
-    const contact = typeof inp.contact === "string" ? inp.contact.trim() : "";
-    const business =
-      typeof inp.business === "string" ? inp.business.trim() : "";
-    const request = typeof inp.request === "string" ? inp.request.trim() : "";
-    const leadPackage = isLeadPackage(inp.package) ? inp.package : undefined;
-    const leadBudget = isLeadBudget(inp.budget) ? inp.budget : undefined;
-
-    if (!leadName || !contact) {
-      return {
-        text:
-          "Cannot submit: the name or contact is missing. Ask the visitor " +
-          "for the missing detail — do not make it up.",
-        isError: true,
-      };
-    }
-    if (!isPlausibleContact(contact)) {
-      return {
-        text:
-          "The contact doesn't look valid (need an email, an @username, or a " +
-          "phone with at least 5 digits). Ask the visitor to confirm it.",
-        isError: true,
-      };
-    }
-    if (
-      leadName.length > LEAD_LIMITS.name ||
-      contact.length > LEAD_LIMITS.contact ||
-      business.length > LEAD_LIMITS.business ||
-      request.length > LEAD_LIMITS.request
-    ) {
-      return {
-        text: "One of the fields is too long — shorten the summary and retry.",
-        isError: true,
-      };
-    }
+    const parsed = parseChatLead(input);
+    if ("error" in parsed) return { text: parsed.error, isError: true };
+    const {
+      name: leadName,
+      contact,
+      business,
+      request,
+      package: leadPackage,
+      budget: leadBudget,
+    } = parsed.lead;
     if (!isAnyLeadChannelConfigured()) {
       return {
         text:
