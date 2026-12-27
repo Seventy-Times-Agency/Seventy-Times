@@ -194,8 +194,9 @@ const brief: Offer = {
   ],
 };
 
-// Maksym's offer, 23 Dec 2026: 10 clients, 40% off website and ads, order
-// before the New Year, work may start in January.
+// Maksym's offer (terms of 25 Dec 2026): 40% off a website and the first month
+// of ads for everyone who orders or just writes to us before January 1. No
+// limit on places; work can start right away.
 const newyear: Offer = {
   ...brief,
   id: "newyear",
@@ -205,19 +206,19 @@ const newyear: Offer = {
     uk: "— Новорічна пропозиція",
   },
   title: {
-    en: "40% off a website and ads for the first 10 clients",
-    ru: "−40% на сайт и рекламу первым 10 клиентам",
-    uk: "−40% на сайт і рекламу першим 10 клієнтам",
+    en: "40% off a website and ads until December 31",
+    ru: "−40% на сайт и рекламу до 31 декабря",
+    uk: "−40% на сайт і рекламу до 31 грудня",
   },
   sub: {
-    en: "Order by December 31 and we start in January, once the holidays are over. Before that we talk for 20 minutes, free. Sometimes it turns out you don't need ads yet, and we'll say so.",
-    ru: "Заказать нужно до 31 декабря, а работать начнём в январе, когда все отойдут от праздников. Сначала созвонимся на 20 минут, это бесплатно. Бывает, что реклама вам пока не нужна, тогда так и скажем.",
-    uk: "Замовити треба до 31 грудня, а працювати почнемо в січні, коли всі відійдуть від свят. Спершу поговоримо 20 хвилин, це безплатно. Буває, що реклама вам поки не потрібна, тоді так і скажемо.",
+    en: "Write to us before the New Year and the discount is yours. We can start right away, and you'll see the result after the holidays. First we talk for 20 minutes, free. Sometimes it turns out you don't need ads yet, and we'll say so.",
+    ru: "Напишите нам до Нового года, и скидка ваша. Начать можем сразу, результат увидите после праздников. Сначала созвонимся на 20 минут, это бесплатно. Бывает, что реклама вам пока не нужна, тогда так и скажем.",
+    uk: "Напишіть нам до Нового року, і знижка ваша. Почати можемо одразу, результат побачите після свят. Спершу поговоримо 20 хвилин, це безплатно. Буває, що реклама вам поки не потрібна, тоді так і скажемо.",
   },
   priceNote: {
-    en: "10 places · until December 31",
-    ru: "10 мест · до 31 декабря",
-    uk: "10 місць · до 31 грудня",
+    en: "For everyone who writes by December 31",
+    ru: "Для всех, кто напишет до 31 декабря",
+    uk: "Для всіх, хто напише до 31 грудня",
   },
   bullets: [
     {
@@ -231,9 +232,9 @@ const newyear: Offer = {
       uk: "Перший місяць ведення реклами теж мінус 40%. Бюджет, який ви платите Meta чи Google, іде їм, на нього знижки немає",
     },
     {
-      en: "The discount goes into the contract now, even though we start in January",
-      ru: "Скидку записываем в договор сейчас, хотя начинаем в январе",
-      uk: "Знижку записуємо в договір зараз, хоча починаємо в січні",
+      en: "It's enough to write to us by December 31. You can sign the contract later, the discount stays",
+      ru: "Достаточно написать нам до 31 декабря. Договор можно подписать позже, скидка останется",
+      uk: "Досить написати нам до 31 грудня. Договір можна підписати пізніше, знижка залишиться",
     },
     {
       en: "If you don't need ads, we'll talk you out of them. We've done it before, see Lantana below",
@@ -266,21 +267,21 @@ const newyear: Offer = {
         uk: "Що треба встигнути до 31 грудня?",
       },
       a: {
-        en: "Leave a request, talk to us and sign the contract. That's all, the work itself is in January.",
-        ru: "Оставить заявку, созвониться с нами и подписать договор. Больше ничего, вся работа уже в январе.",
-        uk: "Залишити заявку, поговорити з нами й підписати договір. Більше нічого, вся робота вже в січні.",
+        en: "Leave a request or send us a message. That's all: we can talk and sign the contract after the New Year too.",
+        ru: "Оставить заявку или просто написать нам. Созвониться и подписать договор можно и после Нового года.",
+        uk: "Залишити заявку або просто написати нам. Поговорити й підписати договір можна і після Нового року.",
       },
     },
     {
       q: {
-        en: "What if all ten places go earlier?",
-        ru: "А если десять мест займут раньше?",
-        uk: "А якщо десять місць займуть раніше?",
+        en: "When do you start?",
+        ru: "Когда начнёте работать?",
+        uk: "Коли почнете працювати?",
       },
       a: {
-        en: "Then the discount is over. We'll tell you at the start of the call whether there's still a place, so you don't waste your time.",
-        ru: "Тогда скидка закончится. Есть ли ещё место, скажем в начале созвона, чтобы вы не тратили время.",
-        uk: "Тоді знижка закінчиться. Чи є ще місце, скажемо на початку дзвінка, щоб ви не витрачали час.",
+        en: "As soon as we agree on the plan, even before the New Year. You'll see the result after the holidays.",
+        ru: "Как только договоримся о плане, можно и до Нового года. Результат увидите уже после праздников.",
+        uk: "Щойно домовимося про план, можна й до Нового року. Результат побачите вже після свят.",
       },
     },
     {
