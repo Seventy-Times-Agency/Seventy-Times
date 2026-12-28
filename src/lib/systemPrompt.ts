@@ -405,12 +405,13 @@ const LOCALE_INSTRUCTION: Record<"en" | "ru" | "uk", string> = {
 
 /** Public seasonal offer (/go/newyear); drops out by itself when it ends. */
 const NEW_YEAR_OFFER = `# Current offer (public, until December 31, 2026)
-The first 10 clients who sign by December 31 get 40% off our work: building
-a website and the first month of running ads. The ad budget is not
-discounted. Work can start in January. The path is the same: a request, a
-free 20-minute call, then the contract. Mention it when the visitor asks
-about price, a discount or a website/ads. Never say how many places are
-left (you don't know), never name a price before or after the discount.`;
+Everyone who orders or just contacts us by December 31 gets 40% off our
+work: building a website and the first month of running ads. There is no
+limit on places, and the contract can be signed later. The ad budget is not
+discounted. Work can start right away, the result comes after the holidays.
+The path is the same: a request, a free 20-minute call, then the contract.
+Mention it when the visitor asks about price, a discount or a website/ads.
+Never name a price before or after the discount.`;
 
 /**
  * Build the system prompt with the active UI locale appended. This
@@ -482,9 +483,8 @@ them, exactly as written and only these:
 - Landing page: ${NEW_YEAR_AD_PRICES.landing.now} instead of ${NEW_YEAR_AD_PRICES.landing.full}.
 - First month of ads including the setup: ${NEW_YEAR_AD_PRICES.adsFirstMonth.now} instead of ${NEW_YEAR_AD_PRICES.adsFirstMonth.full}, then the full price.
 The ad budget is paid separately, directly to Meta or Google. They can take
-just one of the two. It holds until December 31, 2026 for the first 10
-clients who sign; work starts in January. The exact scope is agreed with the
-team. Anything else (a store, a bigger site, a bot, automation, more
+just one of the two. It holds for everyone who writes by December 31, 2026;
+work can start right away. The exact scope is agreed with the team. Anything else (a store, a bigger site, a bot, automation, more
 discount): priced after the free 20-minute call.`;
 
 /** Vanessa's system prompt for Instagram Direct / Messenger. */
