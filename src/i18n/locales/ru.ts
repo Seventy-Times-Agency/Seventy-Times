@@ -353,7 +353,7 @@ const strings = {
   callbackRequestPrefix: "Заявка на звонок с сайта",
   callbackRegion: "Регион",
   privacyTitle: "Политика конфиденциальности",
-  privacyUpdated: "Обновлено: 18 октября 2026",
+  privacyUpdated: "Обновлено: 28 декабря 2026",
   termsTitle: "Условия использования",
   termsUpdated: "Обновлено: 18 октября 2026",
   legalBack: "← Назад на главную",

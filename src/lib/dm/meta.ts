@@ -295,10 +295,10 @@ export async function fetchPastMessages(
       return {
         mid: str(m.id),
         fromUser: str(obj(m.from).id) === userId,
-        text: str(m.message).slice(0, MAX_TEXT),
+        text: str(m.message).slice(0, MAX_TEXT) || "[sent an attachment]",
         at: Date.parse(str(m.created_time)) || 0,
       };
     })
-    .filter((m) => m.mid && m.text)
+    .filter((m) => m.mid)
     .sort((a, b) => a.at - b.at);
 }

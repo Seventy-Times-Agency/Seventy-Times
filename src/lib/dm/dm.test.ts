@@ -212,6 +212,31 @@ describe("Vanessa in DMs", () => {
     ]);
   });
 
+  const earlier = (from: "u1" | "page", secondsAgo: number, message: string) => ({
+    id: `p${++n}`,
+    from: { id: from },
+    message,
+    created_time: new Date(clock - secondsAgo * 1000).toISOString(),
+  });
+
+  it("stays out of a conversation a teammate was already having", async () => {
+    // Meta lists the newest first; an empty text is a voice message or a photo.
+    past = [earlier("page", 3600, ""), earlier("u1", 7200, "Сколько стоит?")];
+    await handleEvent(inbound("Ну что там?"), deps);
+    expect(sent).toHaveLength(0);
+    expect(telegram[0]).toContain("клиент ждёт вашего ответа");
+
+    clock += HUMAN_PAUSE_MS - 3600_000 + 1;
+    await handleEvent(inbound("Вы тут?"), deps);
+    expect(sent).toHaveLength(1);
+  });
+
+  it("does not take an earlier Meta auto-reply for a teammate", async () => {
+    past = [earlier("page", 599, "Спасибо, что написали"), earlier("u1", 600, "Привет")];
+    await handleEvent(inbound("Нужен сайт"), deps);
+    expect(sent).toHaveLength(1);
+  });
+
   it("sends a lead once, tagged with the channel and the ad", async () => {
     const lead = { name: "Olena", contact: "@olena.shop", request: "Лендинг для салона" };
     create

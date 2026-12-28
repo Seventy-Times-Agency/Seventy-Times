@@ -353,7 +353,7 @@ const strings = {
   callbackRequestPrefix: "Callback request from website",
   callbackRegion: "Region",
   privacyTitle: "Privacy Policy",
-  privacyUpdated: "Last updated: October 18, 2026",
+  privacyUpdated: "Last updated: December 28, 2026",
   termsTitle: "Terms of Use",
   termsUpdated: "Last updated: October 18, 2026",
   legalBack: "← Back to home",

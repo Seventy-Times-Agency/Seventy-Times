@@ -21,6 +21,7 @@ For any privacy request, write to **legal@seventy-times.com**.
 - **Callback form:** your name, phone number and any note you add.
 - **Request form:** your name, contact details (email, phone or Telegram), business name and a description of your task.
 - **Chat with our AI assistant (Vanessa):** the messages you type. If you choose to share them in the chat, this may include your name, phone, business niche, location, budget range and similar details about your request.
+- **Instagram Direct and Messenger:** when you write to our accounts, your messages, your public profile name and username, and the ad you came from, if any. Our AI assistant may answer when the team is away; it says that it is an AI.
 - **Review form:** your name, role, location, review text and the personal client code we issued to you.
 - **Calls and e-mails:** what you tell us when you contact us directly. Calls may be recorded for quality and record-keeping; we always announce this at the start of the call.
 
@@ -51,8 +52,9 @@ We do not use your data for automated decisions that have legal or similarly sig
 We share personal data only with service providers that help us run the Site and our business, and only as much as they need:
 
 - **Vercel Inc.** (USA): website hosting, logs and analytics.
-- **Anthropic PBC** (USA): processes chat messages so the AI assistant can reply.
-- **Telegram** and **Resend** (email delivery): deliver form submissions to our team.
+- **Anthropic PBC** (USA): processes chat, Instagram Direct and Messenger messages so the AI assistant can reply.
+- **Upstash, Inc.** (USA): stores recent Instagram Direct and Messenger conversations so the AI assistant remembers what was said.
+- **Telegram** and **Resend** (email delivery): deliver form submissions and alerts about Instagram Direct and Messenger conversations to our team.
 - **Google LLC** (Google Workspace): our business email.
 - **Meta Platforms, Inc.** and **Google LLC**: advertising measurement and remarketing, **only if you consent**.
 - **Our team and contractors** who handle your request, bound by confidentiality.
@@ -68,6 +70,7 @@ We are based in the United States, and our service providers process data mainly
 ## 6. How long we keep data
 
 - **Requests, chats and calls that do not lead to a contract:** up to 12 months after our last contact, then deleted.
+- **The AI assistant's copy of an Instagram Direct or Messenger conversation:** up to 30 days after the last message. The conversation itself stays in Instagram or Messenger under Meta's terms.
 - **Client data:** for the term of the agreement and up to 7 years after it ends, as required for business and tax records.
 - **Reviews:** while published, or until you ask us to remove them.
 - **Chat history in your browser:** stored only on your device (local storage) until you clear it.
