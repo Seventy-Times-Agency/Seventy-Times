@@ -374,6 +374,7 @@ concept on the site.
 | About | `/<locale>/about` | Team / mission |
 | Team | `/<locale>/team` | Team bios |
 | Service | `/<locale>/services/<slug>` | Each service offering |
+| Service landing | `/<locale>/services/<slug>/<topic>` | One commercial query each (Meta Ads, Google Ads in the US); data in `data/landings/`, listed on the parent service page and in the sitemap |
 | Legal | `/<locale>/{privacy,terms}` | Trust signals |
 | Locations | `/<locale>/locations/<region>/<city>` | City / state / country pages for the Ukrainian and Russian-speaking business community (US + EU) |
 | Blog | `/<locale>/blog/<slug>` | Articles; hreflang only for written locales |

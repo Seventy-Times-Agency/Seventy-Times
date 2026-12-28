@@ -59,7 +59,7 @@ export const metaAdsLanguageTargeting: Article = {
           ],
         },
         {
-          p: "Мы настраиваем такую рекламу под ключ: креативы, аудитории, пиксель с Conversions API и отчёт по реальным заявкам. Подробнее на странице [реклама](/services/ads), а как сделать то же самое в поиске, в статье про [Google Ads на русском и украинском](/blog/google-ads-in-your-language).",
+          p: "Мы настраиваем такую рекламу под ключ: креативы, аудитории, пиксель с Conversions API и отчёт по реальным заявкам. Подробнее на странице [реклама в Facebook и Instagram в США](/services/ads/meta-ads), а как сделать то же самое в поиске, в статье про [Google Ads на русском и украинском](/blog/google-ads-in-your-language).",
         },
       ],
     },
@@ -116,7 +116,7 @@ export const metaAdsLanguageTargeting: Article = {
           ],
         },
         {
-          p: "Ми налаштовуємо таку рекламу під ключ: креативи, аудиторії, піксель із Conversions API і звіт за реальними заявками. Детальніше на сторінці [реклама](/services/ads), а як зробити те саме в пошуку, у статті про [Google Ads українською та російською](/blog/google-ads-in-your-language).",
+          p: "Ми налаштовуємо таку рекламу під ключ: креативи, аудиторії, піксель із Conversions API і звіт за реальними заявками. Детальніше на сторінці [реклама у Facebook та Instagram у США](/services/ads/meta-ads), а як зробити те саме в пошуку, у статті про [Google Ads українською та російською](/blog/google-ads-in-your-language).",
         },
       ],
     },
