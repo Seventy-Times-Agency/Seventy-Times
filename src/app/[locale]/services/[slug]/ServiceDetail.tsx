@@ -8,12 +8,16 @@ import Reveal from "@/components/ui/Reveal";
 import ServiceVisual from "@/components/sections/services/ServiceVisual";
 import { FLOW, FLOW_COPY, flowNumber } from "@/components/sections/services/flow";
 import styles from "./ServiceDetail.module.css";
+import seo from "@/components/seo/SeoPage.module.css";
 
 type Props = {
   item: ServiceItem;
+  /** Deeper landings under this service (Meta Ads, Google Ads...). */
+  related?: { href: string; label: string }[];
+  relatedTitle?: string;
 };
 
-export default function ServiceDetail({ item }: Props) {
+export default function ServiceDetail({ item, related = [], relatedTitle }: Props) {
   const { t, localePath } = useT();
   const home = localePath("/");
 
@@ -107,6 +111,19 @@ export default function ServiceDetail({ item }: Props) {
         </section>
 
         {/* ── Position in the machine ── */}
+        {related.length > 0 && (
+          <section className={styles.block}>
+            <h2 className={styles.label}>{relatedTitle}</h2>
+            <div className={seo.chips}>
+              {related.map((r) => (
+                <Link key={r.href} href={r.href} className={seo.chip}>
+                  {r.label}
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section className={styles.block}>
           <h2 className={styles.label}>{t.svcDetailMachine}</h2>
           <div className={styles.machine}>

@@ -6,6 +6,7 @@ import { SERVICES } from "@/data/services";
 import { REGIONS } from "@/data/geo/regions";
 import { CITIES } from "@/data/geo/cities";
 import { ARTICLES, articleLocales } from "@/data/blog";
+import { LANDINGS } from "@/data/landings";
 import { TEAM } from "@/data/team";
 
 const PAGES = [
@@ -59,6 +60,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   for (const service of SERVICES) {
     push(`/services/${service.slug}`, 0.7, "monthly");
+  }
+
+  for (const landing of LANDINGS) {
+    push(`/services/${landing.parent}/${landing.slug}`, 0.8, "monthly");
   }
 
   for (const region of REGIONS) {

@@ -10,6 +10,9 @@ import { SERVICE_SEO } from "@/data/serviceSeo";
 import Nav from "@/components/chrome/Nav";
 import Footer from "@/components/chrome/Footer";
 import ServiceDetail from "./ServiceDetail";
+import { localizedPath } from "@/i18n/config";
+import { landingsFor } from "@/data/landings";
+import { BLOG_COPY } from "@/data/blog/copy";
 
 export function generateStaticParams() {
   return LOCALES.flatMap((locale) =>
@@ -136,7 +139,14 @@ export default async function ServicePage(
         dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema) }}
       />
       <Nav />
-      <ServiceDetail item={item} />
+      <ServiceDetail
+        item={item}
+        related={landingsFor(item.slug).map((l) => ({
+          href: localizedPath(locale, `/services/${l.parent}/${l.slug}`),
+          label: l.body[locale].h1,
+        }))}
+        relatedTitle={BLOG_COPY.servicesTitle[locale]}
+      />
       <Footer />
     </>
   );
