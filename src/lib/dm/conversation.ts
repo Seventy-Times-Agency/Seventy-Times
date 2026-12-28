@@ -5,7 +5,8 @@
  *     teammate answers in the meantime;
  *   - after a teammate's message she leaves the conversation to them for
  *     HUMAN_PAUSE_MS, and the team gets a Telegram ping if the client
- *     writes again during that time.
+ *     writes again during that time. This also covers conversations people
+ *     were already having when she was switched on.
  *
  * VANESSA_DM_MODE: "off" (default) | "test" (only DM_TEST_USERS) | "on".
  */
@@ -196,6 +197,7 @@ async function handleInbound(
     await store.set(keys.referral, JSON.stringify(event.referral), 30 * DAY);
   }
 
+  await loadEarlierMessages(channel, userId, deps);
   if (await store.get(keys.paused)) {
     if (await store.setIfAbsent(keys.noted, "1", 30 * MINUTE)) {
       await notifyTeam(`${CHANNEL_NAME[channel]}: клиент ждёт вашего ответа`, [
@@ -237,35 +239,51 @@ async function handleInbound(
   }
 }
 
-/** Messages from before Vanessa was switched on, loaded once per person. */
-async function loadHistory(
+/**
+ * Messages from before Vanessa was switched on, loaded once per person. If a
+ * teammate was talking to them within HUMAN_PAUSE_MS, the conversation is
+ * theirs, exactly as if she had seen that message arrive.
+ */
+async function loadEarlierMessages(
   channel: DmChannel,
   userId: string,
-  store: DmStore,
-): Promise<DmEntry[]> {
+  { store, now }: DmDeps,
+): Promise<void> {
   const keys = keysFor(channel, userId);
-  if (await store.setIfAbsent(keys.seeded, "1", HISTORY_TTL)) {
-    try {
-      const known = (await store.list(keys.log)).map((r) => JSON.parse(r) as DmEntry);
-      const mids = new Set(known.map((e) => e.mid));
-      const firstAt = Math.min(...known.map((e) => e.at));
-      const older = (await fetchPastMessages(channel, store, userId))
-        .filter((m) => !mids.has(m.mid) && m.at < firstAt)
-        .map(
-          (m): DmEntry => ({
-            mid: m.mid,
-            from: m.fromUser ? "client" : "team",
-            text: m.text,
-            at: m.at,
-          }),
-        );
-      await store.prepend(keys.log, older.map((e) => JSON.stringify(e)), HISTORY_TTL);
-    } catch (err) {
-      console.warn("[DM] earlier messages not loaded", { reason: reason(err) });
+  if (!(await store.setIfAbsent(keys.seeded, "1", HISTORY_TTL))) return;
+  try {
+    const known = await readLog(store, keys.log);
+    const mids = new Set(known.map((e) => e.mid));
+    const firstAt = Math.min(...known.map((e) => e.at));
+    const older = (await fetchPastMessages(channel, store, userId))
+      .filter((m) => !mids.has(m.mid) && m.at < firstAt)
+      .map(
+        (m): DmEntry => ({
+          mid: m.mid,
+          from: m.fromUser ? "client" : "team",
+          text: m.text,
+          at: m.at,
+        }),
+      );
+    await store.prepend(keys.log, older.map((e) => JSON.stringify(e)), HISTORY_TTL);
+
+    const byPerson = older.filter((e, i) => {
+      const before = older[i - 1];
+      const isAutoReply = before?.from === "client" && e.at - before.at < AUTO_REPLY_MS;
+      return e.from === "team" && !isAutoReply;
+    });
+    const pausedUntil = (byPerson.at(-1)?.at ?? 0) + HUMAN_PAUSE_MS;
+    if (pausedUntil > now()) {
+      await store.set(keys.paused, String(pausedUntil), pausedUntil - now());
     }
+  } catch (err) {
+    await store.del(keys.seeded); // try again with the next message
+    console.warn("[DM] earlier messages not loaded", { reason: reason(err) });
   }
-  return (await store.list(keys.log)).map((r) => JSON.parse(r) as DmEntry);
 }
+
+const readLog = async (store: DmStore, key: string): Promise<DmEntry[]> =>
+  (await store.list(key)).map((raw) => JSON.parse(raw) as DmEntry);
 
 /** Profile fields are typed by the person: one short line, no more. */
 const oneLine = (s: string) => s.replace(/\s+/g, " ").slice(0, 80);
@@ -311,7 +329,7 @@ async function answer(
   const keys = keysFor(channel, userId);
 
   await sendTyping(channel, store, userId);
-  const entries = await loadHistory(channel, userId, store);
+  const entries = await readLog(store, keys.log);
   const locale = detectLocale(
     entries
       .filter((e) => e.from === "client")

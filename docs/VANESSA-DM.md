@@ -10,6 +10,7 @@ the site chat, plus a block that tells her which messenger she is in.
 | Team hours (Mon-Fri 9:00-19:00 New York) | waits 3 minutes for a person, then answers |
 | Any other time | answers in about 20 seconds |
 | A teammate writes in the conversation | silent there for 3 hours; if the client writes meanwhile, Telegram pings the team |
+| A person was already talking to the client when she was switched on | the same: silent until 3 hours after their last message |
 | First reply in a conversation (and after a teammate) | says she is an AI assistant; the team gets a Telegram note |
 | Client is ready | `submit_lead`: Telegram + email + CRM, tagged Instagram / Messenger and with the ad id |
 | Client needs a person | `call_teammate`: Telegram ping with the reason |
