@@ -71,6 +71,8 @@ export default function Footer() {
           <Link href={localePath("/faq")}>{t.ftFaq}</Link>
           <Link href={localePath("/blog")}>{t.ftBlog}</Link>
           <Link href={localePath("/locations")}>{t.ftLocations}</Link>
+          {/* Industry pages are written in Russian and Ukrainian only. */}
+          {locale !== "en" && <Link href={localePath("/industries")}>{t.ftIndustries}</Link>}
           <a href={`${onHome ? "" : home}#review`} title={t.ftReviewNote}>
             {t.ftReview}
           </a>

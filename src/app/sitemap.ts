@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/siteConfig";
-import { LOCALES } from "@/i18n/config";
+import { LOCALES, type Locale } from "@/i18n/config";
 import { languageAlternates, languageAlternatesFor } from "@/lib/localizedMeta";
 import { SERVICES } from "@/data/services";
 import { REGIONS } from "@/data/geo/regions";
 import { CITIES } from "@/data/geo/cities";
 import { ARTICLES, articleLocales } from "@/data/blog";
 import { LANDINGS } from "@/data/landings";
+import { INDUSTRIES, HUB_LOCALES, industryLocales } from "@/data/industries";
 import { TEAM } from "@/data/team";
 
 const PAGES = [
@@ -71,6 +72,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   for (const city of CITIES) {
     push(`/locations/${city.region}/${city.slug}`, 0.7, "monthly");
+  }
+
+  // Industry pages (and their hub) exist only in the locales written.
+  const industryEntries: Array<{ path: string; locales: Locale[]; priority: number }> = [
+    { path: "/industries", locales: HUB_LOCALES, priority: 0.7 },
+    ...INDUSTRIES.map((i) => ({ path: `/industries/${i.slug}`, locales: industryLocales(i), priority: 0.8 })),
+  ];
+  for (const { path, locales, priority } of industryEntries) {
+    for (const locale of locales) {
+      entries.push({
+        url: `${siteConfig.url}/${locale}${path}`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority,
+        alternates: { languages: languageAlternatesFor(path, locales) },
+      });
+    }
   }
 
   // Articles exist only in the locales they were written in.

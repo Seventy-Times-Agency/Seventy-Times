@@ -8,6 +8,7 @@ import { siteConfig } from "@/data/siteConfig";
 import { getRegion } from "@/data/geo/regions";
 import { CITIES, getCity, citiesBySlug } from "@/data/geo/cities";
 import { NICHES } from "@/data/geo/niches";
+import { industryForNiche } from "@/data/industries";
 import { GEO_COPY, SERVICE_PITCH, channels, cityFaq, clip } from "@/data/geo/copy";
 import { SERVICES } from "@/data/services";
 import { articlesFor } from "@/data/blog";
@@ -150,12 +151,21 @@ export default async function CityPage(props: { params: Params }) {
           <section className={styles.section}>
             <h2 className={styles.h2}>{GEO_COPY.nichesTitle[locale]}</h2>
             <div className={`${styles.grid} ${styles.three}`}>
-              {city.niches.map((n) => (
-                <div key={n} className={styles.card}>
-                  <h3>{NICHES[n].name[locale]}</h3>
-                  <p>{NICHES[n].angle[locale]}</p>
-                </div>
-              ))}
+              {city.niches.map((n) => {
+                const industry = industryForNiche(n, locale);
+                return industry ? (
+                  <Link key={n} href={localizedPath(locale, `/industries/${industry.slug}`)} className={styles.card}>
+                    <h3>{NICHES[n].name[locale]}</h3>
+                    <p>{NICHES[n].angle[locale]}</p>
+                    <span className={styles.cardLink}>{GEO_COPY.more[locale]} →</span>
+                  </Link>
+                ) : (
+                  <div key={n} className={styles.card}>
+                    <h3>{NICHES[n].name[locale]}</h3>
+                    <p>{NICHES[n].angle[locale]}</p>
+                  </div>
+                );
+              })}
             </div>
           </section>
 
