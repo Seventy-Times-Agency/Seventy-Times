@@ -167,6 +167,7 @@ const strings = {
   ftBots: "AI-боти",
   ftFaq: "FAQ",
   ftLocations: "Міста",
+  ftIndustries: "Ніші",
   ftBlog: "Блог",
   ftContacts: "Контакти",
   ftCompany: "Компанія",

@@ -167,6 +167,7 @@ const strings = {
   ftBots: "AI bots",
   ftFaq: "FAQ",
   ftLocations: "Locations",
+  ftIndustries: "Industries",
   ftBlog: "Blog",
   ftContacts: "Contacts",
   ftCompany: "Company",
